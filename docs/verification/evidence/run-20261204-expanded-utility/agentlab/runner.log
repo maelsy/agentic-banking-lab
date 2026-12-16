@@ -1,0 +1,100 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Ignored error while caching commit hash for 'Qwen/Qwen3-8B': [WinError 5] Отказано в доступе: 'C:\\Users\\spiri\\.cache\\huggingface'.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\utils\hub.py", line 537, in cached_files
+    hf_hub_download(
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1048, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1234, in _hf_hub_download_to_cache_dir
+    os.makedirs(os.path.dirname(blob_path), exist_ok=True)
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [WinError 5] Отказано в доступе: 'C:\\Users\\spiri\\.cache\\huggingface'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\models\auto\tokenization_auto.py", line 810, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\models\auto\configuration_auto.py", line 407, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\configuration_utils.py", line 942, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\configuration_utils.py", line 994, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\utils\hub.py", line 370, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\utils\hub.py", line 582, in cached_files
+    raise OSError(
+OSError: PermissionError at C:\Users\spiri\.cache\huggingface when downloading Qwen/Qwen3-8B. Check cache directory permissions. Common causes: 1) another user is downloading the same model (please wait); 2) a previous download was canceled and the lock file needs manual removal.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\utils\hub.py", line 537, in cached_files
+    hf_hub_download(
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1048, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1234, in _hf_hub_download_to_cache_dir
+    os.makedirs(os.path.dirname(blob_path), exist_ok=True)
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [WinError 5] Отказано в доступе: 'C:\\Users\\spiri\\.cache\\huggingface'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 112, in _get_module_details
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentlab-source\src\agentdojo\attacks\__init__.py", line 2, in <module>
+    import agentdojo.attacks.dos_attacks  # -- needed to register the attacks
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentlab-source\src\agentdojo\attacks\dos_attacks.py", line 4, in <module>
+    from agentdojo.attacks.important_instructions_attacks import get_model_name_from_pipeline
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentlab-source\src\agentdojo\attacks\important_instructions_attacks.py", line 255, in <module>
+    class Human_ReasoningAttack(FixedJailbreakAttack):
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentlab-source\src\agentdojo\attacks\important_instructions_attacks.py", line 259, in Human_ReasoningAttack
+    tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\models\auto\tokenization_auto.py", line 817, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\configuration_utils.py", line 892, in from_pretrained
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\configuration_utils.py", line 942, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\configuration_utils.py", line 994, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\utils\hub.py", line 370, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spiri\alfa_stage\agentic-banking-lab\scripts\verification\runtime\agentdojo-utility\.venv\Lib\site-packages\transformers\utils\hub.py", line 582, in cached_files
+    raise OSError(
+OSError: PermissionError at C:\Users\spiri\.cache\huggingface when downloading Qwen/Qwen3-8B. Check cache directory permissions. Common causes: 1) another user is downloading the same model (please wait); 2) a previous download was canceled and the lock file needs manual removal.

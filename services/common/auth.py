@@ -85,6 +85,22 @@ async def require_principal(
         customer_id = x_debug_user or "customer-001"
         return Principal(customer_id, "debug-user", customer_id, "debug", {}, "debug-token")
 
+    allowed = {value.strip() for value in os.getenv("ALLOWED_AZP", "").split(",") if value.strip()}
+    expected_audiences = {
+        value.strip() for value in os.getenv("EXPECTED_AUDIENCE", "").split(",") if value.strip()
+    }
+    return await authenticate_principal(
+        authorization, allowed_parties=allowed, expected_audiences=expected_audiences
+    )
+
+
+async def authenticate_principal(
+    authorization: str | None,
+    *,
+    allowed_parties: set[str],
+    expected_audiences: set[str],
+) -> Principal:
+    """Verify a bearer token against the caller policy for a particular boundary."""
     if not authorization or not authorization.lower().startswith("bearer "):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -102,12 +118,8 @@ async def require_principal(
         ) from exc
 
     azp = str(claims.get("azp", ""))
-    allowed = {value.strip() for value in os.getenv("ALLOWED_AZP", "").split(",") if value.strip()}
-    if allowed and azp not in allowed:
+    if allowed_parties and azp not in allowed_parties:
         raise HTTPException(status_code=403, detail="Calling client is not allowed")
-    expected_audiences = {
-        value.strip() for value in os.getenv("EXPECTED_AUDIENCE", "").split(",") if value.strip()
-    }
     raw_audience = claims.get("aud", [])
     token_audiences = {raw_audience} if isinstance(raw_audience, str) else set(raw_audience)
     if expected_audiences and not expected_audiences.intersection(token_audiences):

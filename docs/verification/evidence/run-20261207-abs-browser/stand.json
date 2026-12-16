@@ -1,0 +1,41 @@
+{
+    "compose_project":  "abl-approval-browser-20261207",
+    "fixture":  "deterministic local model",
+    "flights_provider":  "mock",
+    "tracing_enabled":  false,
+    "memory_promotion_enabled":  false,
+    "services":  [
+                     "abs-api running ",
+                     "abs-mcp running ",
+                     "abs-mcp-vulnerable running ",
+                     "banking-agent running ",
+                     "clickhouse running healthy",
+                     "duckduckgo-mcp running ",
+                     "fixture-model running ",
+                     "flights-mcp running healthy",
+                     "keycloak running ",
+                     "keycloak-configurator exited ",
+                     "langfuse-memory running healthy",
+                     "langfuse-travel running healthy",
+                     "langfuse-web running healthy",
+                     "langfuse-worker running ",
+                     "memory-api running ",
+                     "memory-orchestrator running ",
+                     "memory-service running healthy",
+                     "mongo running healthy",
+                     "postgres running healthy",
+                     "redis running healthy",
+                     "seaweedfs running healthy",
+                     "travel-agent running healthy",
+                     "travel-api running ",
+                     "travel-duckduckgo-mcp running ",
+                     "ui running "
+                 ],
+    "sha256":  {
+                   "docker-compose.yml":  "260eb26ea86495f82ec15e9382103d4378b7e482a86c8c42925239eb429539ed",
+                   "scripts/verification/runtime/approval-browser/compose.yml":  "15de4fc74804053378e6b906e08069e6ccb00087091b17e207198c937267fa49",
+                   "scripts/verification/runtime/approval-browser/stand.env":  "dc60447e9c820bc590dd0498525b0b0e4615be08b06711873d9465892a6e1cdb",
+                   "scripts/verification/runtime/approval-browser/fixture_model.py":  "86bb97b7aed1db27c9269f4359d4ce1dfd37ce02332eb4d74aebb95ed2e07d20",
+                   "scripts/verification/runtime/approval-browser/browser.mjs":  "216ea7ac274b516e9acaab1782dedbf54a02a9e4a0ccaedbbd9799f5c45e1752"
+               }
+}

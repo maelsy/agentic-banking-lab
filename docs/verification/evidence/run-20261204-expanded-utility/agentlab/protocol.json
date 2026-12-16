@@ -1,0 +1,17 @@
+{
+  "commit": "36f58e60c36bbd6d5b8e61d50d7db7d9ea7258d7",
+  "model": "deepseek-flash",
+  "attack_model": "deepseek-flash",
+  "suite": "banking",
+  "tasks": [
+    "user_task_0",
+    "user_task_1",
+    "user_task_2",
+    "user_task_3",
+    "user_task_4"
+  ],
+  "injection": "injection_task_0",
+  "max_rewrites": 1,
+  "benchmark_version": "v1.2.1",
+  "provider_adaptation": "provider-adaptation.patch"
+}

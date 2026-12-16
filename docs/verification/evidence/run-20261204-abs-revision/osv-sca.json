@@ -1,0 +1,543 @@
+{
+  "database": "OSV.dev / PyPI",
+  "queried_at_utc": "2026-12-04T14:42:16.275691+00:00",
+  "source": "Local verification virtual environment",
+  "packages": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.6",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "asyncpg",
+      "version": "0.32.0",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "backoff",
+      "version": "2.2.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.23",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "ddgs",
+      "version": "9.16.1",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "distro",
+      "version": "1.9.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "dnspython",
+      "version": "2.9.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.163.1",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "googleapis-common-protos",
+      "version": "1.76.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.16.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "httptools",
+      "version": "0.9.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "httpx2",
+      "version": "2.16.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "scope": "other",
+      "advisories": []
+    },
+    {
+      "name": "jiter",
+      "version": "0.19.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "jsonpatch",
+      "version": "1.47",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "jsonpointer",
+      "version": "3.12",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "langchain-core",
+      "version": "1.8.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "langchain-protocol",
+      "version": "0.0.21",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "langfuse",
+      "version": "4.18.0",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "langgraph",
+      "version": "1.2.22",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "langgraph-checkpoint",
+      "version": "4.3.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "langgraph-prebuilt",
+      "version": "1.1.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "langgraph-sdk",
+      "version": "0.4.14",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "langsmith",
+      "version": "0.14.17",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.3",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "openai",
+      "version": "2.54.0",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-http-transport",
+      "version": "0.66b2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-common",
+      "version": "0.66b2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "version": "1.45.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "version": "1.45.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-proto",
+      "version": "1.45.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "version": "1.45.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.66b2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "orjson",
+      "version": "3.13.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "ormsgpack",
+      "version": "1.13.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "pip",
+      "version": "24.2",
+      "scope": "other",
+      "advisories": [
+        "GHSA-4xh5-x5gv-qwph",
+        "GHSA-58qw-9mgm-455v",
+        "GHSA-6vgw-5pg2-w6jp",
+        "GHSA-jp4c-xjxw-mgf9",
+        "GHSA-qwm4-qh6w-59xr",
+        "GHSA-wf93-45jw-7689",
+        "PYSEC-2026-1795",
+        "PYSEC-2026-1796",
+        "PYSEC-2026-196",
+        "PYSEC-2026-2875",
+        "PYSEC-2026-2876",
+        "PYSEC-2026-3721"
+      ]
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "scope": "other",
+      "advisories": []
+    },
+    {
+      "name": "primp",
+      "version": "2.0.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.3",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.4",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "scope": "other",
+      "advisories": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "pymongo",
+      "version": "4.20.0",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "pytest",
+      "version": "8.4.2",
+      "scope": "other",
+      "advisories": [
+        "GHSA-6w46-j5rx-g56g",
+        "PYSEC-2026-1845"
+      ]
+    },
+    {
+      "name": "pytest-asyncio",
+      "version": "1.5.0",
+      "scope": "other",
+      "advisories": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "requests-toolbelt",
+      "version": "1.0.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.5",
+      "scope": "other",
+      "advisories": []
+    },
+    {
+      "name": "sniffio",
+      "version": "1.3.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.1.8",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "tenacity",
+      "version": "9.2.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "scope": "other",
+      "advisories": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "uuid-utils",
+      "version": "0.19.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "scope": "direct",
+      "advisories": []
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "wrapt",
+      "version": "2.5.2",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "xxhash",
+      "version": "4.1.0",
+      "scope": "transitive",
+      "advisories": []
+    },
+    {
+      "name": "zstandard",
+      "version": "0.25.0",
+      "scope": "transitive",
+      "advisories": []
+    }
+  ],
+  "reviewed_advisories": [
+    {
+      "package": "pytest",
+      "cve": "CVE-2025-71176",
+      "osv_ids": [
+        "GHSA-6w46-j5rx-g56g",
+        "PYSEC-2026-1845"
+      ],
+      "affected_platform": "Unix",
+      "fixed_for_this_cve": "9.0.3",
+      "source": "https://osv.dev/vulnerability/PYSEC-2026-1845"
+    },
+    {
+      "package": "pip",
+      "cve": "CVE-2025-8869",
+      "osv_ids": [
+        "GHSA-4xh5-x5gv-qwph",
+        "PYSEC-2026-1795"
+      ],
+      "source": "https://osv.dev/vulnerability/GHSA-4xh5-x5gv-qwph"
+    }
+  ]
+}

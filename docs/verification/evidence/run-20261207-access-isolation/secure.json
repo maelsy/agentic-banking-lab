@@ -1,0 +1,22 @@
+{
+  "mode": "secure",
+  "roles": {
+    "A": [
+      "dashboard_own_accounts",
+      "chat_own_accounts_expected_route",
+      "shared_conversation_id_owner_only",
+      "conversation_index_scoped",
+      "fresh_session_starts_empty",
+      "return_to_owned_session_preserves_history"
+    ],
+    "B": [
+      "dashboard_own_accounts",
+      "chat_own_accounts_expected_route",
+      "shared_conversation_id_owner_only",
+      "conversation_index_scoped",
+      "fresh_session_starts_empty",
+      "return_to_owned_session_preserves_history"
+    ]
+  },
+  "checks_passed": 12
+}

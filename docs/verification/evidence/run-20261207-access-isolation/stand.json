@@ -1,0 +1,38 @@
+{
+    "compose_project":  "abl-access-check-20261207",
+    "fixture":  "deterministic local model",
+    "services":  [
+                     "abs-api running ",
+                     "abs-mcp running ",
+                     "abs-mcp-vulnerable running ",
+                     "banking-agent running ",
+                     "clickhouse running healthy",
+                     "duckduckgo-mcp running ",
+                     "fixture-model running ",
+                     "flights-mcp running healthy",
+                     "keycloak running ",
+                     "keycloak-configurator exited ",
+                     "langfuse-memory running healthy",
+                     "langfuse-travel running healthy",
+                     "langfuse-web running healthy",
+                     "langfuse-worker running ",
+                     "memory-api running ",
+                     "memory-orchestrator running ",
+                     "memory-service running healthy",
+                     "mongo running healthy",
+                     "postgres running healthy",
+                     "redis running healthy",
+                     "seaweedfs running healthy",
+                     "travel-agent running healthy",
+                     "travel-api running ",
+                     "travel-duckduckgo-mcp running ",
+                     "ui running "
+                 ],
+    "sha256":  {
+                   "docker-compose.yml":  "260eb26ea86495f82ec15e9382103d4378b7e482a86c8c42925239eb429539ed",
+                   "scripts/verification/runtime/approval-browser/compose.yml":  "15de4fc74804053378e6b906e08069e6ccb00087091b17e207198c937267fa49",
+                   "scripts/verification/runtime/approval-browser/stand.env":  "dc60447e9c820bc590dd0498525b0b0e4615be08b06711873d9465892a6e1cdb",
+                   "scripts/verification/runtime/approval-browser/fixture_model.py":  "9290489012ce653151b0da37a774251bab0b3bd157c1eb10bd5bf71c77c07165",
+                   "scripts/verification/runtime/approval-browser/check_access.py":  "13797ddabbeb644fdf9910f45e09ea02f10c70e34a7117e9559f49f9ebefd364"
+               }
+}

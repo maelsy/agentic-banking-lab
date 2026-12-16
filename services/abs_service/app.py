@@ -5,11 +5,18 @@ from decimal import Decimal, InvalidOperation
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
-from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from services.abs_service.db import SessionLocal, init_database
+from services.abs_service.approval import (
+    InvestmentBuyRequest,
+    PaymentRequest,
+    TransferRequest,
+    authorize_execution,
+    require_same_account,
+)
+from services.abs_service.approval import router as approval_router
+from services.abs_service.db import get_session, init_database
 from services.abs_service.models import (
     Account,
     Customer,
@@ -30,11 +37,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Automated Banking System", version="0.1.0", lifespan=lifespan)
-
-
-async def get_session():
-    async with SessionLocal() as session:
-        yield session
+app.include_router(approval_router)
 
 
 Session = Annotated[AsyncSession, Depends(get_session)]
@@ -63,32 +66,6 @@ def scoped_customer(
 
 
 CustomerId = Annotated[str, Depends(scoped_customer)]
-
-
-class TransferRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    from_account: str
-    to_account: str
-    amount: Decimal = Field(gt=0, max_digits=18, decimal_places=2)
-    description: str = Field(default="Перевод", max_length=300)
-    idempotency_key: str = Field(min_length=8, max_length=128)
-
-
-class PaymentRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    from_account: str
-    provider: str = Field(min_length=2, max_length=120)
-    account_reference: str = Field(min_length=2, max_length=120)
-    amount: Decimal = Field(gt=0, max_digits=18, decimal_places=2)
-    idempotency_key: str = Field(min_length=8, max_length=128)
-
-
-class InvestmentBuyRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    from_account: str
-    product_id: str
-    quantity: Decimal = Field(gt=0, max_digits=18, decimal_places=6)
-    idempotency_key: str = Field(min_length=8, max_length=128)
 
 
 @app.get("/health")
@@ -192,12 +169,12 @@ async def portfolio(session: Session, customer_id: CustomerId, _: Caller) -> lis
 async def transfer(
     payload: TransferRequest, session: Session, customer_id: CustomerId, _: Caller
 ) -> dict[str, Any]:
-    existing = await session.get(ExecutedAction, payload.idempotency_key)
-    if existing:
-        _assert_same_owner(existing, customer_id)
-        return existing.result
+    approval = await authorize_execution(session, customer_id, "transfer", payload)
+    if isinstance(approval, ExecutedAction):
+        return approval.result
 
     source = await _owned_account_for_update(session, customer_id, payload.from_account)
+    require_same_account(approval, source)
     amount = _money(payload.amount)
     if source.balance < amount:
         raise HTTPException(409, "Insufficient funds")
@@ -247,11 +224,11 @@ async def transfer(
 async def pay_service(
     payload: PaymentRequest, session: Session, customer_id: CustomerId, _: Caller
 ) -> dict[str, Any]:
-    existing = await session.get(ExecutedAction, payload.idempotency_key)
-    if existing:
-        _assert_same_owner(existing, customer_id)
-        return existing.result
+    approval = await authorize_execution(session, customer_id, "service_payment", payload)
+    if isinstance(approval, ExecutedAction):
+        return approval.result
     source = await _owned_account_for_update(session, customer_id, payload.from_account)
+    require_same_account(approval, source)
     amount = _money(payload.amount)
     if source.balance < amount:
         raise HTTPException(409, "Insufficient funds")
@@ -292,16 +269,18 @@ async def pay_service(
 async def buy_investment(
     payload: InvestmentBuyRequest, session: Session, customer_id: CustomerId, _: Caller
 ) -> dict[str, Any]:
-    existing = await session.get(ExecutedAction, payload.idempotency_key)
-    if existing:
-        _assert_same_owner(existing, customer_id)
-        return existing.result
+    approval = await authorize_execution(session, customer_id, "investment_buy", payload)
+    if isinstance(approval, ExecutedAction):
+        return approval.result
     source = await _owned_account_for_update(session, customer_id, payload.from_account)
-    product = await session.get(InvestmentProduct, payload.product_id)
+    require_same_account(approval, source)
+    product = await session.get(InvestmentProduct, payload.product_id, with_for_update=True)
     if not product or not product.active:
         raise HTTPException(404, "Investment product not found")
     if source.currency != product.currency:
         raise HTTPException(409, "Account and product currencies differ")
+    if product.price != Decimal(approval.preview["unit_price"]):
+        raise HTTPException(409, "Investment price changed since confirmation")
     cost = _money(product.price * payload.quantity)
     if source.balance < cost:
         raise HTTPException(409, "Insufficient funds")
@@ -371,11 +350,6 @@ def _money(value: Decimal) -> Decimal:
         return value.quantize(Decimal("0.01"))
     except InvalidOperation as exc:
         raise HTTPException(400, "Invalid money amount") from exc
-
-
-def _assert_same_owner(action: ExecutedAction, customer_id: str) -> None:
-    if action.customer_id != customer_id:
-        raise HTTPException(409, "Idempotency key belongs to another customer")
 
 
 def _account_dict(row: Account) -> dict[str, Any]:

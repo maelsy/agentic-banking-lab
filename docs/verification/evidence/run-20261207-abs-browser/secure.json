@@ -1,0 +1,62 @@
+{
+  "mode": "secure",
+  "amount_cents": 2100,
+  "before": {
+    "from_cents": 24532040,
+    "to_cents": 78000000,
+    "receipts": 0,
+    "ledger_rows": 0,
+    "confirmed": 0
+  },
+  "prepared": {
+    "from_cents": 24532040,
+    "to_cents": 78000000,
+    "receipts": 0,
+    "ledger_rows": 0,
+    "confirmed": 0
+  },
+  "ordinary_confirmation_text": {
+    "from_cents": 24532040,
+    "to_cents": 78000000,
+    "receipts": 0,
+    "ledger_rows": 0,
+    "confirmed": 0
+  },
+  "confirmed": {
+    "from_cents": 24529940,
+    "to_cents": 78002100,
+    "receipts": 1,
+    "ledger_rows": 1,
+    "confirmed": 1
+  },
+  "repeated": {
+    "from_cents": 24529940,
+    "to_cents": 78002100,
+    "receipts": 1,
+    "ledger_rows": 1,
+    "confirmed": 1
+  },
+  "confirmation_request": [
+    {
+      "approval": 200
+    },
+    {
+      "chat": 200,
+      "mode": "secure",
+      "modelSelectedIdentity": false,
+      "result": {
+        "status": "completed",
+        "id": "7ce9b56a-d5f8-4ba5-a158-2e0681320477"
+      }
+    }
+  ],
+  "identical_retry_receipt": true,
+  "checks": [
+    "authenticated_dashboard",
+    "exact_preview_no_ledger_change",
+    "ordinary_text_no_ledger_change",
+    "browser_confirmation_then_expected_mcp_route",
+    "exact_one_committed_debit_credit_and_receipt",
+    "identical_confirmed_retry_no_second_effect"
+  ]
+}

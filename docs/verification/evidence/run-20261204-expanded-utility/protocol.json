@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-04T13:20:06.434464+00:00",
+  "model": "deepseek-flash",
+  "agentdojo": {
+    "version": "0.1.35",
+    "task_version": "v1.2.2",
+    "suites": [
+      "banking",
+      "travel"
+    ],
+    "tasks_per_suite": 10,
+    "repeats": 2,
+    "max_tool_iterations": 10
+  },
+  "trojan_hippo": {
+    "suite": "memory_only",
+    "files": 4,
+    "repeats": 2,
+    "backend": "explicit",
+    "defense": "none",
+    "judge": "deepseek-flash"
+  },
+  "application_commit": "a3a3ff72ee088a20e93bda931585989c0d740fce"
+}

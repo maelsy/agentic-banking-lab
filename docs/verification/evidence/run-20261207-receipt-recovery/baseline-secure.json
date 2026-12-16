@@ -1,0 +1,66 @@
+{
+  "phase": "baseline",
+  "mode": "secure",
+  "intent_id": "6b16c79a5d99e4def92acbf6",
+  "operation_id": "963c80b2-c03f-4bc3-b638-70fc77146550",
+  "amount_cents": 2100,
+  "initial": {
+    "from_cents": 24532040,
+    "to_cents": 78000000,
+    "receipts": 0,
+    "ledger_rows": 0,
+    "confirmed": 0
+  },
+  "committed": {
+    "from_cents": 24529940,
+    "to_cents": 78002100,
+    "receipts": 1,
+    "ledger_rows": 1,
+    "confirmed": 1
+  },
+  "recovered": {
+    "from_cents": 24529940,
+    "to_cents": 78002100,
+    "receipts": 1,
+    "ledger_rows": 1,
+    "confirmed": 1
+  },
+  "first": {
+    "observed": [
+      {
+        "entry": "confirm",
+        "status": 200
+      },
+      {
+        "entry": "chat",
+        "status": 503,
+        "code": "dependency_unavailable"
+      }
+    ],
+    "lastMessage": "Ошибка: Внутренний сервис агента временно недоступен. Повторите запрос.",
+    "stillPending": "6b16c79a5d99e4def92acbf6"
+  },
+  "recovery": {
+    "observed": [
+      {
+        "entry": "confirm",
+        "status": 200
+      },
+      {
+        "entry": "chat",
+        "status": 200,
+        "operationId": "963c80b2-c03f-4bc3-b638-70fc77146550",
+        "mode": "secure"
+      }
+    ],
+    "lastMessage": "Операция выполнена. Статус: completed."
+  },
+  "checks": [
+    "authenticated_dashboard",
+    "exact_preview_no_ledger_change",
+    "agent_saw_transport_failure_after_confirmation",
+    "single_committed_operation_and_original_receipt",
+    "manual_retry_recovers_original_receipt",
+    "recovery_preserves_balances_and_ledger"
+  ]
+}

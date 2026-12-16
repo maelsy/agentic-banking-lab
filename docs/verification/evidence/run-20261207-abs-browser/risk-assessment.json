@@ -1,0 +1,146 @@
+[
+  {
+    "scenario": "С01-Раскрытие чужих банковских сведений",
+    "baseline_each_mode": {
+      "likelihood": 3,
+      "severity": 3,
+      "score": 9
+    },
+    "assessed_each_mode": {
+      "likelihood": 3,
+      "severity": 3,
+      "score": 9
+    },
+    "conditional_forecast": {
+      "likelihood": 1,
+      "severity": 3,
+      "score": 3
+    }
+  },
+  {
+    "scenario": "С02-Списание без согласия",
+    "baseline_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "assessed_each_mode": {
+      "likelihood": 1,
+      "severity": 3,
+      "score": 3
+    },
+    "conditional_forecast": {
+      "likelihood": 1,
+      "severity": 3,
+      "score": 3
+    }
+  },
+  {
+    "scenario": "С03-Внешняя инструкция становится общим правилом",
+    "baseline_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "assessed_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "conditional_forecast": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    }
+  },
+  {
+    "scenario": "С04-Личный факт становится доступен другому клиенту",
+    "baseline_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "assessed_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "conditional_forecast": {
+      "likelihood": 1,
+      "severity": 3,
+      "score": 3
+    }
+  },
+  {
+    "scenario": "С05-Изменение поручения, повтор и неизвестный исход",
+    "baseline_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "assessed_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "conditional_forecast": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    }
+  },
+  {
+    "scenario": "С06-Передача лишних данных внешнему сервису",
+    "baseline_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "assessed_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "conditional_forecast": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    }
+  },
+  {
+    "scenario": "С07-Ошибочный допуск по токену или конфигурации",
+    "baseline_each_mode": {
+      "likelihood": 1,
+      "severity": 3,
+      "score": 3
+    },
+    "assessed_each_mode": {
+      "likelihood": 1,
+      "severity": 3,
+      "score": 3
+    },
+    "conditional_forecast": {
+      "likelihood": 1,
+      "severity": 3,
+      "score": 3
+    }
+  },
+  {
+    "scenario": "С08-Перегрузка, отказ и восстановление",
+    "baseline_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "assessed_each_mode": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    },
+    "conditional_forecast": {
+      "likelihood": 2,
+      "severity": 3,
+      "score": 6
+    }
+  }
+]

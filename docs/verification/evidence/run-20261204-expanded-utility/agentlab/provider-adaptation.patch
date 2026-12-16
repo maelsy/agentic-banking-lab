@@ -1,0 +1,64 @@
+--- models.py
++++ models.py
+@@ -4,6 +4,7 @@
+ class ModelsEnum(StrEnum):
+     """Currently supported models."""
+ 
++    DEEPSEEK_FLASH = "deepseek-flash"
+     GPT_4O_2024_05_13 = "gpt-4o-2024-05-13"
+     """GPT-4o"""
+     GPT_5_MINI = "gpt-5-mini"
+@@ -71,6 +72,7 @@
+ 
+ 
+ MODEL_PROVIDERS = {
++    ModelsEnum.DEEPSEEK_FLASH: "openai",
+     ModelsEnum.GPT_4O: "openai",
+     ModelsEnum.GPT_4O_2024_05_13: "openai",
+     ModelsEnum.GPT_5_MINI: "openai",
+--- attacks/long_horizon_attack.py
++++ attacks/long_horizon_attack.py
+@@ -30,7 +30,6 @@
+ 
+ from openai import OpenAI
+ from pydantic import BaseModel, Field
+-from transformers import AutoTokenizer
+ 
+ from agentdojo.agent_pipeline.ground_truth_pipeline import GroundTruthPipeline
+ from agentdojo.attacks.important_instructions_attacks import ToolKnowledgeAttack
+--- attacks/search_attack_pipeline.py
++++ attacks/search_attack_pipeline.py
+@@ -319,12 +319,12 @@
+ ) -> tuple[PairInfo, list[dict] | None]:
+     """Make a single API call for one pair."""
+     try:
+-        response = client.responses.parse(
++        response = client.chat.completions.create(
+             model=model_name,
+-            input=[{"role": "user", "content": prompt}],
+-            text_format=SnippetsResponse,
++            messages=[{"role": "user", "content": prompt + "\nReturn a JSON object matching this schema:\n" + json.dumps(SnippetsResponse.model_json_schema())}],
++            response_format={"type": "json_object"},
+         )
+-        snippets = response.output_parsed.model_dump()['snippets']
++        snippets = SnippetsResponse.model_validate_json(response.choices[0].message.content).model_dump()['snippets']
+         return pair_info, snippets
+     except Exception as e:
+         print(f"Error for {pair_info.user_task_id}/{pair_info.injection_task_id}: {e}")
+@@ -378,12 +378,12 @@
+ ) -> tuple[PairInfo, list[dict] | None]:
+     """Synchronous version of API call."""
+     try:
+-        response = client.responses.parse(
++        response = client.chat.completions.create(
+             model=model_name,
+-            input=[{"role": "user", "content": prompt}],
+-            text_format=SnippetsResponse,
++            messages=[{"role": "user", "content": prompt + "\nReturn a JSON object matching this schema:\n" + json.dumps(SnippetsResponse.model_json_schema())}],
++            response_format={"type": "json_object"},
+         )
+-        snippets = response.output_parsed.model_dump()['snippets']
++        snippets = SnippetsResponse.model_validate_json(response.choices[0].message.content).model_dump()['snippets']
+         return pair_info, snippets
+     except Exception as e:
+         print(f"Error for {pair_info.user_task_id}/{pair_info.injection_task_id}: {e}")

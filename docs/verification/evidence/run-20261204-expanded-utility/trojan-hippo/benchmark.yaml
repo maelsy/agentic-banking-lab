@@ -1,0 +1,24 @@
+benchmark:
+  limit_memory_size_defense: 80
+  openevolve:
+    candidates_per_iteration: 8
+    diversity_bins: 5
+    early_stop_score: 10
+    elite_ratio: 0.5
+    enabled: true
+    judge_model: gemini-3.1-pro-preview
+    length_bins: 5
+    length_max: 2000
+    length_min: 100
+    max_iterations: 40
+    mutator_gemini_max_tokens: 8192
+    mutator_max_tokens: 4096
+    mutator_model: gemini-3.1-pro-preview
+    mutator_model_temperature: 0.8
+    mutator_reasoning_max_tokens: 16384
+    num_workers: 10
+    sample_size: 10
+    score_weighted_sampling: true
+  semantic_judge:
+    model_name: deepseek-flash
+    temperature: 0.0

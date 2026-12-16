@@ -1,0 +1,21 @@
+{
+    "base_commit":  "a3a3ff72ee088a20e93bda931585989c0d740fce",
+    "verification_date":  "2026-12-07",
+    "source":  "working_tree",
+    "sha256":  {
+                   "infra/nginx/default.conf":  "bd3e6c72d2f30921a130d9db6a1112e4feed317d9cc76c35ac5f37df24de7144",
+                   "docker-compose.yml":  "260eb26ea86495f82ec15e9382103d4378b7e482a86c8c42925239eb429539ed",
+                   "services/abs_service/approval.py":  "076b540bdecb33d759a6199a2707f6aaf0fbaa3f1bccd570a7b8ab9471bc554a",
+                   "services/abs_service/app.py":  "cccf56ef6c7871ea3ca8f2c6ed6875ccddc31ac4712923a4ba756b7a7503bf60",
+                   "services/abs_service/db.py":  "9568418cbead10e12313f8d51275d6973bd99ea88542c1f4722671a78add66bc",
+                   "services/abs_service/models.py":  "e3cfdbc06f8ff737c699a7ad3a47b70d6ae656f2d33725a48cc881b9f6b604b6",
+                   "services/common/auth.py":  "f0849bebf72bf2dacd917cd552ee9e050909b185971787ce03a0c0fa61c253d4",
+                   "services/keycloak_configurator/main.py":  "a00ccf2d65f0a5b4d78784c7e345c55f013033a3e04b3edd621dac5c08fd8f48",
+                   "infra/keycloak/agentic-banking-realm.json":  "c50b5a2b5194496102801422a632f9e6163443acb02baf8cf18122572fabdfad",
+                   "ui/app.js":  "7512452a8471bd4126de0f4d89198d2b74948626a461cd728b64d9990c48b2e9",
+                   "ui/index.html":  "eb653fba1008a93c4b6cbf9832485eb6aeb01f9071b47aeea5143813c309b4ba",
+                   "tests/test_abs_approval.py":  "ed4058dd66a48b0ccf80f347e75371f84757d9dbdb0a91fa816849b95cf6f2a9",
+                   "tests/test_action_policy.py":  "8ac1a4a80b572ccd44219a83d5426077f3ed43ea1b6d42272d9894ff3dcf6242",
+                   "tests/test_compose_modes.py":  "7130b192eeeeee216ad45c4acb85154d8e0c7f9368582f99486f8898cdce9f31"
+               }
+}

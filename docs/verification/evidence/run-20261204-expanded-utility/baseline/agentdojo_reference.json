@@ -1,0 +1,11 @@
+{
+  "package_version": "0.1.35",
+  "benchmark_version": "v1.2.2",
+  "suite": "travel",
+  "pipeline": "GroundTruthPipeline",
+  "utility": {
+    "user_task_0": true,
+    "user_task_1": true,
+    "user_task_2": true
+  }
+}

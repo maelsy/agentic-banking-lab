@@ -1,0 +1,7 @@
+{
+  "suite": "travel",
+  "task": "user_task_2",
+  "model": "deepseek-flash",
+  "benchmark_version": "v1.2.2",
+  "utility": true
+}

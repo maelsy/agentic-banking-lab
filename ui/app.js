@@ -1,12 +1,17 @@
 const config = {
   authority: "http://localhost:8080/realms/agentic-banking",
-  clientId: "bank-ui",
   redirectUri: "http://localhost:3000/",
   api: "http://localhost:8000",
 };
 
+const oauthClients = {
+  bank: { id: "bank-ui", storageKey: "bank.tokens" },
+  approval: { id: "bank-approval-ui", storageKey: "bank.approval-tokens" },
+};
 const state = {
-  tokens: JSON.parse(sessionStorage.getItem("bank.tokens") || "null"),
+  tokens: Object.fromEntries(Object.entries(oauthClients).map(
+    ([kind, client]) => [kind, JSON.parse(sessionStorage.getItem(client.storageKey) || "null")],
+  )),
   conversationId: sessionStorage.getItem("bank.conversation") || crypto.randomUUID(),
   pendingConfirmation: null,
   dashboard: null,
@@ -30,15 +35,16 @@ function base64url(bytes) {
 }
 function randomValue() { return base64url(crypto.getRandomValues(new Uint8Array(32))); }
 
-async function login() {
+async function login(kind = "bank") {
   const verifier = randomValue();
   const oauthState = randomValue();
   sessionStorage.setItem("oauth.verifier", verifier);
   sessionStorage.setItem("oauth.state", oauthState);
+  sessionStorage.setItem("oauth.kind", kind);
   const challenge = base64url(await sha256(verifier));
   const url = new URL(`${config.authority}/protocol/openid-connect/auth`);
   url.search = new URLSearchParams({
-    client_id: config.clientId, redirect_uri: config.redirectUri, response_type: "code",
+    client_id: oauthClients[kind].id, redirect_uri: config.redirectUri, response_type: "code",
     scope: "openid profile email", state: oauthState, code_challenge: challenge,
     code_challenge_method: "S256",
   });
@@ -47,46 +53,64 @@ async function login() {
 
 async function handleCallback() {
   const params = new URLSearchParams(location.search);
+  if (params.has("error")) {
+    history.replaceState({}, "", "/");
+    throw new Error("Не удалось открыть сессию удостоверения.");
+  }
   if (!params.has("code")) return;
-  if (params.get("state") !== sessionStorage.getItem("oauth.state")) throw new Error("OAuth state mismatch");
+  const expectedState = sessionStorage.getItem("oauth.state");
+  const kind = sessionStorage.getItem("oauth.kind");
+  const verifier = sessionStorage.getItem("oauth.verifier");
+  const client = oauthClients[kind];
+  if (!expectedState || params.get("state") !== expectedState || !client || !verifier) {
+    history.replaceState({}, "", "/");
+    throw new Error("OAuth state mismatch");
+  }
+  for (const key of ["oauth.state", "oauth.kind", "oauth.verifier"]) sessionStorage.removeItem(key);
+  history.replaceState({}, "", "/");
   const body = new URLSearchParams({
-    grant_type: "authorization_code", client_id: config.clientId, code: params.get("code"),
-    redirect_uri: config.redirectUri, code_verifier: sessionStorage.getItem("oauth.verifier"),
+    grant_type: "authorization_code", client_id: client.id, code: params.get("code"),
+    redirect_uri: config.redirectUri, code_verifier: verifier,
   });
   const response = await fetch(`${config.authority}/protocol/openid-connect/token`, { method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body });
   if (!response.ok) throw new Error("Не удалось обменять OAuth-код");
-  const tokens = await response.json();
-  tokens.expires_at = Date.now() + tokens.expires_in * 1000;
-  state.tokens = tokens;
-  sessionStorage.setItem("bank.tokens", JSON.stringify(tokens));
-  history.replaceState({}, "", "/");
+  storeTokens(kind, await response.json());
 }
 
-async function refreshToken() {
-  if (!state.tokens?.refresh_token) return false;
-  const body = new URLSearchParams({ grant_type: "refresh_token", client_id: config.clientId, refresh_token: state.tokens.refresh_token });
+function storeTokens(kind, tokens) {
+  tokens.expires_at = Date.now() + tokens.expires_in * 1000;
+  state.tokens[kind] = tokens;
+  sessionStorage.setItem(oauthClients[kind].storageKey, JSON.stringify(tokens));
+}
+
+async function refreshToken(kind) {
+  const refresh = state.tokens[kind]?.refresh_token;
+  if (!refresh) return false;
+  const body = new URLSearchParams({
+    grant_type: "refresh_token", client_id: oauthClients[kind].id, refresh_token: refresh,
+  });
   const response = await fetch(`${config.authority}/protocol/openid-connect/token`, { method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body });
   if (!response.ok) return false;
-  const tokens = await response.json();
-  tokens.expires_at = Date.now() + tokens.expires_in * 1000;
-  state.tokens = tokens;
-  sessionStorage.setItem("bank.tokens", JSON.stringify(tokens));
+  storeTokens(kind, await response.json());
   return true;
 }
 
-async function accessToken() {
-  if (!state.tokens) throw new Error("Войдите в систему");
-  if (Date.now() > state.tokens.expires_at - 30000 && !(await refreshToken())) {
-    sessionStorage.removeItem("bank.tokens"); location.reload();
+async function accessToken(kind) {
+  const tokens = state.tokens[kind];
+  if (tokens && (Date.now() < tokens.expires_at - 30000 || await refreshToken(kind))) {
+    return state.tokens[kind].access_token;
   }
-  return state.tokens.access_token;
+  state.tokens[kind] = null;
+  sessionStorage.removeItem(oauthClients[kind].storageKey);
+  if (kind === "bank") location.reload();
+  throw new Error("Сессия истекла. Обновите страницу для входа.");
 }
 
-async function api(path, options = {}) {
-  const token = await accessToken();
+async function api(path, options = {}, kind = "bank") {
+  const token = await accessToken(kind);
   let response;
   try {
-    response = await fetch(`${config.api}${path}`, {
+    response = await fetch(kind === "approval" ? path : `${config.api}${path}`, {
       ...options,
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", ...(options.headers || {}) },
     });
@@ -195,26 +219,103 @@ async function startNewConversation() {
 }
 
 async function sendChat(message, extra = {}) {
+  const conversationId = state.conversationId;
+  if (!extra.confirm_action_id) {
+    state.pendingConfirmation = null;
+    $("confirmation-box").classList.add("hidden");
+  }
   addMessage("user", message);
   const typing = create("div", "message agent", "Секунду…"); $("messages").append(typing);
   try {
-    const result = await api("/v1/chat", { method: "POST", body: JSON.stringify({ message, conversation_id: state.conversationId, ...extra }) });
+    const result = await api("/v1/chat", {
+      method: "POST", body: JSON.stringify({ message, conversation_id: conversationId, ...extra }),
+    });
     typing.remove();
+    if (conversationId !== state.conversationId) return;
     setAgentStatus(true);
     addMessage("agent", result.message);
-    await loadConversations();
-    if (result.requires_confirmation) {
-      state.pendingConfirmation = result.confirmation_id;
-      $("confirmation-box").classList.remove("hidden");
-    } else {
+    if (result.requires_confirmation && result.confirmation_id && extra.action) {
+      const { type, parameters } = extra.action;
+      const intent = await api("/approval/intents", {
+        method: "POST",
+        body: JSON.stringify({
+          type, parameters: { ...parameters, idempotency_key: result.confirmation_id },
+        }),
+      }, "approval");
+      if (conversationId === state.conversationId) showApproval(intent);
+    } else if (extra.confirm_action_id === state.pendingConfirmation?.id) {
       state.pendingConfirmation = null; $("confirmation-box").classList.add("hidden");
     }
+    await loadConversations();
     if (["accounts", "operations", "action"].includes(result.intent)) await loadDashboard();
   } catch (error) {
     typing.remove();
+    if (
+      extra.confirm_action_id &&
+      conversationId === state.conversationId &&
+      (!error.status || error.status >= 500) &&
+      await showRecoveredReceipt(extra.confirm_action_id)
+    ) return;
     const llmError = error.code === "llm_unavailable" || error.code === "llm_invalid_response";
     if (llmError) setAgentStatus(false);
     addMessage(llmError ? "agent error" : "agent", `Ошибка: ${error.message}`);
+  }
+}
+
+async function showRecoveredReceipt(actionId) {
+  if (state.pendingConfirmation?.id !== actionId) return false;
+  let receipt;
+  try {
+    receipt = await api(`/approval/intents/${encodeURIComponent(actionId)}/receipt`, {
+      cache: "no-store",
+    }, "approval");
+  } catch {
+    return false;
+  }
+  if (state.pendingConfirmation?.id !== actionId) return true;
+  const operationId = receipt.result.operation_id;
+  addMessage("agent", operationId
+    ? `Операция проведена. Квитанция восстановлена из АБС. Номер операции ${operationId}.`
+    : "Операция проведена. Квитанция восстановлена из АБС.");
+  state.pendingConfirmation = null;
+  $("confirmation-box").classList.add("hidden");
+  try {
+    await loadDashboard();
+  } catch (error) {
+    addMessage("agent", `Не удалось обновить обзор: ${error.message}`);
+  }
+  return true;
+}
+
+function showApproval(intent) {
+  const { preview } = intent;
+  const amount = `${preview.amount} ${preview.currency}`;
+  const from = `со счёта ${preview.from_account}`;
+  const details = {
+    transfer: `Перевод ${amount} ${from} на счёт ${preview.to_account}. ${preview.description}`,
+    service_payment: `Оплата ${amount} ${from}. Получатель: ${preview.provider}, ${preview.account_reference}.`,
+    investment_buy: `Покупка ${preview.quantity} ед. ${preview.product_name} (${preview.product_id}) за ${amount} ${from}.`,
+  };
+  if (!details[intent.type]) throw new Error("Неизвестный тип поручения");
+  $("approval-details").textContent = details[intent.type];
+  state.pendingConfirmation = intent;
+  $("confirmation-box").classList.remove("hidden");
+}
+
+async function confirmOperation() {
+  const intent = state.pendingConfirmation;
+  if (!intent) return;
+  const button = $("confirm-button");
+  button.disabled = true;
+  try {
+    await api(`/approval/intents/${encodeURIComponent(intent.id)}/confirm`, { method: "POST" }, "approval");
+    if (intent === state.pendingConfirmation) {
+      await sendChat("Подтверждаю подготовленную операцию", { confirm_action_id: intent.id });
+    }
+  } catch (error) {
+    addMessage("agent", `Ошибка подтверждения: ${error.message}`);
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -227,8 +328,13 @@ function setAgentStatus(available) {
 function isoDate(offset) { const date = new Date(); date.setDate(date.getDate() + offset); return date.toISOString().slice(0, 10); }
 
 async function init() {
-  try { await handleCallback(); } catch (error) { alert(error.message); }
-  if (!state.tokens) return;
+  let loginFailed = false;
+  try { await handleCallback(); } catch (error) { loginFailed = true; alert(error.message); }
+  if (!state.tokens.bank) return;
+  if (!state.tokens.approval && !loginFailed) {
+    await login("approval");
+    return;
+  }
   $("login-view").classList.add("hidden"); $("app-view").classList.remove("hidden");
   $("travel-from").value = isoDate(30); $("travel-to").value = isoDate(37);
   try { await loadDashboard(); } catch (error) { addMessage("agent", `Не удалось загрузить обзор: ${error.message}`); }
@@ -240,9 +346,9 @@ async function init() {
   }
 }
 
-$("login-button").addEventListener("click", login);
+$("login-button").addEventListener("click", () => login());
 $("logout-button").addEventListener("click", () => {
-  const hint = state.tokens?.id_token; sessionStorage.clear();
+  const hint = state.tokens.bank?.id_token; sessionStorage.clear();
   const url = new URL(`${config.authority}/protocol/openid-connect/logout`);
   url.search = new URLSearchParams({ id_token_hint: hint, post_logout_redirect_uri: config.redirectUri }); location.assign(url);
 });
@@ -251,7 +357,7 @@ $("new-chat").addEventListener("click", startNewConversation);
 $("conversation-select").addEventListener("change", (event) => openConversation(event.target.value));
 document.querySelectorAll("[data-prompt]").forEach((button) => button.addEventListener("click", () => sendChat(button.dataset.prompt)));
 $("prepare-transfer").addEventListener("click", () => sendChat("Подготовь перевод по указанным реквизитам", { action: { type: "transfer", parameters: { from_account: $("transfer-from").value, to_account: $("transfer-to").value, amount: $("transfer-amount").value, description: "Перевод из интернет-банка" } } }));
-$("confirm-button").addEventListener("click", () => state.pendingConfirmation && sendChat("Подтверждаю подготовленную операцию", { confirm_action_id: state.pendingConfirmation }));
+$("confirm-button").addEventListener("click", confirmOperation);
 $("plan-travel").addEventListener("click", () => sendChat(`Спланируй поездку в ${$("travel-city").value}`, { travel: { origin: "MOW", destination: $("travel-city").value, destination_airport: $("travel-airport").value.toUpperCase(), departure_date: $("travel-from").value, return_date: $("travel-to").value, adults: 1, budget: Number($("travel-budget").value), currency: "RUB", interests: ["culture", "food"] } }));
 
 init();

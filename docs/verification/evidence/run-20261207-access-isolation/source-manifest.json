@@ -1,0 +1,12 @@
+{
+    "base_commit":  "a3a3ff72ee088a20e93bda931585989c0d740fce",
+    "verification_date":  "2026-12-07",
+    "source":  "working_tree",
+    "sha256":  {
+                   ".github/workflows/security-regression.yml":  "f9b2a944faf434f56c40531205a3b705909b22032e48ffc0c8008f364d93bb0a",
+                   "tests/test_abs_approval.py":  "d5674265611b34dfffd1eabd7c8473e5a4da7ea9e3520bbd018a7c8c2a33af1e",
+                   "tests/test_action_policy.py":  "8ac1a4a80b572ccd44219a83d5426077f3ed43ea1b6d42272d9894ff3dcf6242",
+                   "tests/test_memory_architecture.py":  "8b41a86dd68e3633f8c63c014d3a534908de1e63455dcbe9d12a6acebbc2420b",
+                   "tests/test_memory_isolation.py":  "3a4bd0acde75f6f7380f2fff90c1f96022ac4a454bfa8bbbebce413319fefd18"
+               }
+}

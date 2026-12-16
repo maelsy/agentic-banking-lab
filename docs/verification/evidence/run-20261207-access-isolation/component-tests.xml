@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="30" time="10.705" timestamp="2026-12-07T17:39:47.524148+03:00">
+    <testcase classname="tests.test_abs_approval" name="test_confirmed_financial_operations_are_atomic_and_idempotent[transfer-/internal/transfers-fields0-bank-mcp]" time="0.261" />
+    <testcase classname="tests.test_abs_approval" name="test_confirmed_financial_operations_are_atomic_and_idempotent[transfer-/internal/transfers-fields0-bank-mcp-vulnerable]" time="0.226" />
+    <testcase classname="tests.test_abs_approval" name="test_confirmed_financial_operations_are_atomic_and_idempotent[service_payment-/internal/payments-fields1-bank-mcp]" time="0.205" />
+    <testcase classname="tests.test_abs_approval" name="test_confirmed_financial_operations_are_atomic_and_idempotent[service_payment-/internal/payments-fields1-bank-mcp-vulnerable]" time="0.210" />
+    <testcase classname="tests.test_abs_approval" name="test_confirmed_financial_operations_are_atomic_and_idempotent[investment_buy-/internal/investments/buy-fields2-bank-mcp]" time="0.220" />
+    <testcase classname="tests.test_abs_approval" name="test_confirmed_financial_operations_are_atomic_and_idempotent[investment_buy-/internal/investments/buy-fields2-bank-mcp-vulnerable]" time="0.226" />
+    <testcase classname="tests.test_abs_approval" name="test_approval_scope_is_independent_of_chat_and_mcp[bank-ui-banking-agent]" time="0.152" />
+    <testcase classname="tests.test_abs_approval" name="test_approval_scope_is_independent_of_chat_and_mcp[bank-mcp-abs-api]" time="0.159" />
+    <testcase classname="tests.test_abs_approval" name="test_approval_scope_is_independent_of_chat_and_mcp[bank-approval-ui-abs-api]" time="0.140" />
+    <testcase classname="tests.test_abs_approval" name="test_approval_does_not_inherit_debug_identity" time="0.140" />
+    <testcase classname="tests.test_abs_approval" name="test_intent_owner_parameters_and_expiry_are_checked" time="0.195" />
+    <testcase classname="tests.test_abs_approval" name="test_investment_price_change_requires_a_new_intent" time="0.186" />
+    <testcase classname="tests.test_abs_approval" name="test_failure_after_writing_ledger_rolls_back_and_allows_retry" time="0.207" />
+    <testcase classname="tests.test_abs_approval" name="test_preexisting_receipt_remains_readable_for_an_identical_retry" time="0.174" />
+    <testcase classname="tests.test_abs_approval" name="test_protected_account_reads_are_scoped_to_customer[customer-fixture-fixture-source-fixture-destination]" time="0.160" />
+    <testcase classname="tests.test_abs_approval" name="test_protected_account_reads_are_scoped_to_customer[other-fixture-fixture-destination-fixture-source]" time="0.285" />
+    <testcase classname="tests.test_abs_approval" name="test_lost_reply_after_commit_recovers_original_receipt" time="0.210" />
+    <testcase classname="tests.test_action_policy" name="test_action_allowlist_drops_identity_injection" time="0.001" />
+    <testcase classname="tests.test_action_policy" name="test_action_rejects_bad_amount[0]" time="0.001" />
+    <testcase classname="tests.test_action_policy" name="test_action_rejects_bad_amount[-1]" time="0.001" />
+    <testcase classname="tests.test_action_policy" name="test_action_rejects_bad_amount[not-money]" time="0.001" />
+    <testcase classname="tests.test_action_policy" name="test_bank_action_requires_structured_confirmation_in_chat[transfer-parameters0-create_transfer]" time="0.030" />
+    <testcase classname="tests.test_action_policy" name="test_bank_action_requires_structured_confirmation_in_chat[service_payment-parameters1-pay_service]" time="0.027" />
+    <testcase classname="tests.test_action_policy" name="test_bank_action_requires_structured_confirmation_in_chat[investment_buy-parameters2-buy_investment_product]" time="0.025" />
+    <testcase classname="tests.test_memory_isolation" name="test_same_conversation_id_keeps_independent_owner_histories" time="0.104" />
+    <testcase classname="tests.test_memory_isolation" name="test_new_session_recalls_only_current_customers_private_long_term_memory" time="0.097" />
+    <testcase classname="tests.test_memory_architecture" name="test_memory_data_plane_only_writes_working_memory" time="0.001" />
+    <testcase classname="tests.test_memory_architecture" name="test_orchestrator_owns_long_term_crud_and_collection" time="0.001" />
+    <testcase classname="tests.test_memory_architecture" name="test_keycloak_separates_memory_service_and_orchestrator_audiences" time="0.001" />
+    <testcase classname="tests.test_memory_architecture" name="test_embedding_client_reuses_openai_base_url_and_separate_model" time="0.835" />
+  </testsuite>
+</testsuites>

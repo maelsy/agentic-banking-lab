@@ -232,9 +232,40 @@ async def configure() -> None:
             "travel-duckduckgo-mcp",
             "memory-service",
             "memory-orchestrator",
+            "abs-approval",
         ):
             await admin.ensure_client(client_id, bearerOnly=True, publicClient=False)
 
+        approval_ui = await admin.ensure_client(
+            "bank-approval-ui",
+            name="Bank operation approval",
+            publicClient=True,
+            standardFlowEnabled=True,
+            directAccessGrantsEnabled=False,
+            serviceAccountsEnabled=False,
+            redirectUris=["http://localhost:3000/"],
+            webOrigins=["http://localhost:3000"],
+        )
+        approval_ui = await admin.ensure_client_attribute(
+            approval_ui, "pkce.code.challenge.method", "S256"
+        )
+        await admin.ensure_mapper(
+            approval_ui,
+            "customer-id",
+            "oidc-usermodel-attribute-mapper",
+            {
+                "user.attribute": "customer_id",
+                "claim.name": "customer_id",
+                "jsonType.label": "String",
+                "access.token.claim": "true",
+            },
+        )
+        await admin.ensure_mapper(
+            approval_ui,
+            "audience-abs-approval",
+            "oidc-audience-mapper",
+            {"included.client.audience": "abs-approval", "access.token.claim": "true"},
+        )
         bank_ui = await admin.ensure_client("bank-ui")
         for name, audience in (
             ("audience-bank-mcp-token-exchange", "bank-mcp"),

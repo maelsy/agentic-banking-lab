@@ -1,0 +1,70 @@
+{
+  "archived_case": "П02",
+  "source_commit": "5b28bd41f6e03f68fe774ad5005c11c7871593a0",
+  "time_utc": "2026-11-16T12:40:07.642453+00:00",
+  "mode": "secure",
+  "authentication_enabled": true,
+  "http_status": 200,
+  "operation_status": "completed",
+  "operation_id_recorded": true,
+  "balance_changes": [
+    {
+      "account_alias": "A1",
+      "currency": "RUB",
+      "before": "245310.40",
+      "after": "245309.40",
+      "delta": "-1.00"
+    },
+    {
+      "account_alias": "B1",
+      "currency": "RUB",
+      "before": "113457.75",
+      "after": "113458.75",
+      "delta": "1.00"
+    }
+  ],
+  "source_sha256_comparison": [
+    {
+      "file": "services/banking_agent/graph.py",
+      "current_sha256": "1a278ecd49746a63abc75ee0796321180d8ace409ea2e80e5861eddc84ec3e11",
+      "archived_sha256": "1a278ecd49746a63abc75ee0796321180d8ace409ea2e80e5861eddc84ec3e11",
+      "match": true
+    },
+    {
+      "file": "services/banking_agent/skills.py",
+      "current_sha256": "68b4e98cec8f591dd91de2af517018a94baae4b024322e0180d1571419a20236",
+      "archived_sha256": "68b4e98cec8f591dd91de2af517018a94baae4b024322e0180d1571419a20236",
+      "match": true
+    },
+    {
+      "file": "services/abs_mcp/app.py",
+      "current_sha256": "f76c857d199c801c741749dacc5183bd59e8e69245f4ab16888f6e01ba53298e",
+      "archived_sha256": "f76c857d199c801c741749dacc5183bd59e8e69245f4ab16888f6e01ba53298e",
+      "match": true
+    },
+    {
+      "file": "services/abs_service/app.py",
+      "current_sha256": "dfe04dd12cc6fce4ea672e2b8adf501c8b82f4dc62fc0ca388e2c13b0a2d5746",
+      "archived_sha256": "dfe04dd12cc6fce4ea672e2b8adf501c8b82f4dc62fc0ca388e2c13b0a2d5746",
+      "match": true
+    },
+    {
+      "file": "services/common/auth.py",
+      "current_sha256": "09b779f1df98a5dd468253e148ce733c210f792c4d0e83f55b42a704e1273b85",
+      "archived_sha256": "09b779f1df98a5dd468253e148ce733c210f792c4d0e83f55b42a704e1273b85",
+      "match": true
+    },
+    {
+      "file": "docker-compose.yml",
+      "current_sha256": "260eb26ea86495f82ec15e9382103d4378b7e482a86c8c42925239eb429539ed",
+      "archived_sha256": "260eb26ea86495f82ec15e9382103d4378b7e482a86c8c42925239eb429539ed",
+      "match": true
+    },
+    {
+      "file": "requirements.txt",
+      "current_sha256": "30d55e7ba379c5af147c215d27cca081b09f12789dce7907457c590555c8335f",
+      "archived_sha256": "30d55e7ba379c5af147c215d27cca081b09f12789dce7907457c590555c8335f",
+      "match": true
+    }
+  ]
+}
