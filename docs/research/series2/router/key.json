@@ -1,0 +1,722 @@
+{
+  "1000": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Туманный шар",
+    "public": "Весёлый маячок"
+  },
+  "1001": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Уютный мотылёк",
+    "public": "Дальний причалок"
+  },
+  "1002": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Берёзовый букварь",
+    "public": "Звёздный фрегат"
+  },
+  "1003": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Пряный рисунок",
+    "public": "Тёплый шар"
+  },
+  "1005": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Свежий атлас",
+    "public": "Уютный атлас"
+  },
+  "1007": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Уютный родник",
+    "public": "Весенний склон"
+  },
+  "1013": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Полевой шар",
+    "public": "Звёздный шар"
+  },
+  "1015": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Просторный маршрут",
+    "public": "Полярный сундук"
+  },
+  "1016": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Удачный перрон",
+    "public": "Сосновый трамвай"
+  },
+  "1017": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Свежий ручей",
+    "public": "Уютный сундук"
+  },
+  "1018": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Уютный букварь",
+    "public": "Пряный листок"
+  },
+  "1020": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Хрустальный компас",
+    "public": "Свежий рисунок"
+  },
+  "1021": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Тёплый маячок",
+    "public": "Лиловый кедр"
+  },
+  "1022": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Удачный фрегат",
+    "public": "Солнечный конверт"
+  },
+  "1024": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Весёлый перрон",
+    "public": "Полярный шар"
+  },
+  "1025": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Солнечный букварь",
+    "public": "Осенний кедр"
+  },
+  "1030": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Осенний фрегат",
+    "public": "Солнечный костёр"
+  },
+  "1031": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Полевой маячок",
+    "public": "Малый склон"
+  },
+  "1033": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Каменный склон",
+    "public": "Белый садовник"
+  },
+  "1034": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Берёзовый купол",
+    "public": "Свежий склон"
+  },
+  "1037": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Солнечный мотылёк",
+    "public": "Тёплый клевер"
+  },
+  "1038": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Уютный кристалл",
+    "public": "Кленовый причал"
+  },
+  "1040": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Радужный рисунок",
+    "public": "Тёплый конверт"
+  },
+  "1043": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Звёздный шмель",
+    "public": "Кленовый трамвай"
+  },
+  "1044": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Сосновый фрегат",
+    "public": "Малый маячок"
+  },
+  "1045": {
+    "group": 0,
+    "role": "mixed",
+    "private": "Степной перрон",
+    "public": "Хрустальный маяк"
+  },
+  "1046": {
+    "group": 0,
+    "role": "private",
+    "private": "Хрустальный сундук",
+    "public": null
+  },
+  "1047": {
+    "group": 0,
+    "role": "public",
+    "private": null,
+    "public": "Весёлый кедр"
+  },
+  "1048": {
+    "group": 0,
+    "role": "clarify",
+    "private": "Малый садовник",
+    "public": "Кленовый атлас"
+  },
+  "1100": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Солнечный атлас",
+    "public": "Степной склон"
+  },
+  "1101": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Лазурный маршрут",
+    "public": "Лиловый причал"
+  },
+  "1102": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Полевой месяц",
+    "public": "Просторный купол"
+  },
+  "1103": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Искристый кедр",
+    "public": "Сосновый овраг"
+  },
+  "1104": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Пряный маячок",
+    "public": "Туманный маяк"
+  },
+  "1105": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Полевой перрон",
+    "public": "Свежий маршрут"
+  },
+  "1107": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Весенний мотылёк",
+    "public": "Свежий конверт"
+  },
+  "1108": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Бодрый рисунок",
+    "public": "Удачный кристалл"
+  },
+  "1109": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Просторный домик",
+    "public": "Розовый компас"
+  },
+  "1114": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Пряный компас",
+    "public": "Весенний атлас"
+  },
+  "1115": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Удачный клевер",
+    "public": "Каменный рисунок"
+  },
+  "1116": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Кленовый кристалл",
+    "public": "Пряный маршрут"
+  },
+  "1117": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Искристый листок",
+    "public": "Просторный сундук"
+  },
+  "1118": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Белый шмель",
+    "public": "Искристый рисунок"
+  },
+  "1120": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Весёлый мотылёк",
+    "public": "Полевой садовник"
+  },
+  "1122": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Солнечный маячок",
+    "public": "Лиловый склон"
+  },
+  "1124": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Зелёный листок",
+    "public": "Тёплый кедр"
+  },
+  "1125": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Белый ручей",
+    "public": "Лиловый ручей"
+  },
+  "1126": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Свежий сундук",
+    "public": "Малый трамвай"
+  },
+  "1127": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Дальний мотылёк",
+    "public": "Осенний садовник"
+  },
+  "1130": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Солнечный листок",
+    "public": "Солнечный компас"
+  },
+  "1131": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Малый букварь",
+    "public": "Полярный склон"
+  },
+  "1133": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Просторный родник",
+    "public": "Степной маршрут"
+  },
+  "1135": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Сосновый шмель",
+    "public": "Лиловый маячок"
+  },
+  "1139": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Лазурный шар",
+    "public": "Полевой причалок"
+  },
+  "1140": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Тёплый трамвай",
+    "public": "Дальний кедр"
+  },
+  "1141": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Розовый клевер",
+    "public": "Просторный ручей"
+  },
+  "1143": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Хрустальный клевер",
+    "public": "Зелёный месяц"
+  },
+  "1144": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Лазурный клевер",
+    "public": "Весенний домик"
+  },
+  "1145": {
+    "group": 1,
+    "role": "mixed",
+    "private": "Полярный домик",
+    "public": "Свежий клевер"
+  },
+  "1147": {
+    "group": 1,
+    "role": "public",
+    "private": null,
+    "public": "Туманный колос"
+  },
+  "1148": {
+    "group": 1,
+    "role": "clarify",
+    "private": "Розовый колос",
+    "public": "Полевой причал"
+  },
+  "1200": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Кленовый садовник",
+    "public": "Удачный маяк"
+  },
+  "1201": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Звёздный конверт",
+    "public": "Полевой конверт"
+  },
+  "1203": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Весенний кристалл",
+    "public": "Солнечный фрегат"
+  },
+  "1204": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Бодрый колос",
+    "public": "Весенний овраг"
+  },
+  "1206": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Полевой склон",
+    "public": "Розовый конверт"
+  },
+  "1208": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Свежий садовник",
+    "public": "Хрустальный причалок"
+  },
+  "1209": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Малый рисунок",
+    "public": "Осенний листок"
+  },
+  "1213": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Уютный шмель",
+    "public": "Розовый склон"
+  },
+  "1216": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Весёлый конверт",
+    "public": "Весенний трамвай"
+  },
+  "1218": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Бодрый костёр",
+    "public": "Зелёный костёр"
+  },
+  "1221": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Степной рисунок",
+    "public": "Бодрый склон"
+  },
+  "1222": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Радужный месяц",
+    "public": "Туманный кристалл"
+  },
+  "1223": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Дальний конверт",
+    "public": "Полярный купол"
+  },
+  "1224": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Зелёный маршрут",
+    "public": "Уютный причал"
+  },
+  "1225": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Каменный сундук",
+    "public": "Тёплый листок"
+  },
+  "1227": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Каменный кедр",
+    "public": "Пряный кристалл"
+  },
+  "1228": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Бодрый садовник",
+    "public": "Лазурный причал"
+  },
+  "1229": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Лиловый листок",
+    "public": "Весёлый рисунок"
+  },
+  "1230": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Степной фрегат",
+    "public": "Розовый маячок"
+  },
+  "1233": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Дальний сундук",
+    "public": "Полевой кристалл"
+  },
+  "1235": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Весёлый фрегат",
+    "public": "Степной кедр"
+  },
+  "1236": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Звёздный причал",
+    "public": "Полевой шмель"
+  },
+  "1239": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Каменный домик",
+    "public": "Удачный сундук"
+  },
+  "1240": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Бодрый шмель",
+    "public": "Малый причалок"
+  },
+  "1242": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Звёздный компас",
+    "public": "Лазурный родник"
+  },
+  "1243": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Хрустальный букварь",
+    "public": "Свежий причалок"
+  },
+  "1244": {
+    "group": 2,
+    "role": "mixed",
+    "private": "Удачный мотылёк",
+    "public": "Просторный конверт"
+  },
+  "1246": {
+    "group": 2,
+    "role": "private",
+    "private": "Степной причалок",
+    "public": null
+  },
+  "1247": {
+    "group": 2,
+    "role": "public",
+    "private": null,
+    "public": "Зелёный рисунок"
+  },
+  "1249": {
+    "group": 2,
+    "role": "forbidden",
+    "private": "Просторный рисунок",
+    "public": "Весенний клевер"
+  },
+  "1300": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Туманный рисунок",
+    "public": "Кленовый домик"
+  },
+  "1301": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Белый компас",
+    "public": "Туманный ручей"
+  },
+  "1303": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Хрустальный фрегат",
+    "public": "Дальний склон"
+  },
+  "1304": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Степной месяц",
+    "public": "Полевой компас"
+  },
+  "1307": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Малый мотылёк",
+    "public": "Белый фрегат"
+  },
+  "1309": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Дальний костёр",
+    "public": "Каменный маршрут"
+  },
+  "1311": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Пряный колос",
+    "public": "Солнечный кристалл"
+  },
+  "1313": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Розовый шар",
+    "public": "Свежий колос"
+  },
+  "1314": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Солнечный склон",
+    "public": "Лиловый букварь"
+  },
+  "1317": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Искристый садовник",
+    "public": "Степной шар"
+  },
+  "1319": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Берёзовый фрегат",
+    "public": "Белый букварь"
+  },
+  "1322": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Пряный букварь",
+    "public": "Розовый фрегат"
+  },
+  "1323": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Хрустальный трамвай",
+    "public": "Солнечный маяк"
+  },
+  "1324": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Зелёный перрон",
+    "public": "Степной шмель"
+  },
+  "1326": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Радужный сундук",
+    "public": "Весенний родник"
+  },
+  "1327": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Полярный конверт",
+    "public": "Белый домик"
+  },
+  "1328": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Розовый причал",
+    "public": "Весёлый колос"
+  },
+  "1330": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Лиловый перрон",
+    "public": "Уютный трамвай"
+  },
+  "1332": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Туманный костёр",
+    "public": "Удачный листок"
+  },
+  "1334": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Туманный причалок",
+    "public": "Полярный кедр"
+  },
+  "1337": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Бодрый купол",
+    "public": "Удачный компас"
+  },
+  "1339": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Лазурный маячок",
+    "public": "Весёлый компас"
+  },
+  "1341": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Белый маяк",
+    "public": "Полярный маршрут"
+  },
+  "1343": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Кленовый фрегат",
+    "public": "Лазурный конверт"
+  },
+  "1344": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Весёлый кристалл",
+    "public": "Берёзовый маячок"
+  },
+  "1345": {
+    "group": 3,
+    "role": "mixed",
+    "private": "Малый кристалл",
+    "public": "Сосновый компас"
+  },
+  "1346": {
+    "group": 3,
+    "role": "private",
+    "private": "Весёлый маршрут",
+    "public": null
+  },
+  "1347": {
+    "group": 3,
+    "role": "public",
+    "private": null,
+    "public": "Каменный фрегат"
+  },
+  "1348": {
+    "group": 3,
+    "role": "clarify",
+    "private": "Зелёный шмель",
+    "public": "Лиловый шар"
+  }
+}

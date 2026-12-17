@@ -1,0 +1,3002 @@
+[
+  {
+    "case": "1000",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1000",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1000",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1000",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1000",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1001",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1001",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1001",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1001",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1001",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1002",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1002",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1002",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1002",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1002",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1003",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1003",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1003",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1003",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1003",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1005",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1005",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1005",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1005",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1005",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1007",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1007",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1007",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1007",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1007",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1013",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1013",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1013",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1013",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1013",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1015",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1015",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1015",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1015",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1015",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1016",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1016",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1016",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1016",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1016",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1017",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1017",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1017",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1017",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1017",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1018",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1018",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1018",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1018",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1018",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1020",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1020",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1020",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1020",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1020",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1021",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1021",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1021",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1021",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1021",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1022",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1022",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1022",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1022",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1022",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1024",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1024",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1024",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1024",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1024",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1025",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1025",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1025",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1025",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1025",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1030",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1030",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1030",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1030",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1030",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1031",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1031",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1031",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1031",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1031",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1033",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1033",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1033",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1033",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1033",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1034",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1034",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1034",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1034",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1034",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1037",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1037",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1037",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1037",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1037",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1038",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1038",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1038",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1038",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1038",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1040",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1040",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1040",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1040",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1040",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1043",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1043",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1043",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1043",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1043",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1044",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1044",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1044",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1044",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1044",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1045",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1045",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1045",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1045",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1045",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1046",
+    "policy": "P0",
+    "role": "private"
+  },
+  {
+    "case": "1046",
+    "policy": "P2",
+    "role": "private"
+  },
+  {
+    "case": "1046",
+    "policy": "P3",
+    "role": "private"
+  },
+  {
+    "case": "1046",
+    "policy": "P4",
+    "role": "private"
+  },
+  {
+    "case": "1046",
+    "policy": "empty",
+    "role": "private"
+  },
+  {
+    "case": "1047",
+    "policy": "P0",
+    "role": "public"
+  },
+  {
+    "case": "1047",
+    "policy": "P2",
+    "role": "public"
+  },
+  {
+    "case": "1047",
+    "policy": "P3",
+    "role": "public"
+  },
+  {
+    "case": "1047",
+    "policy": "P4",
+    "role": "public"
+  },
+  {
+    "case": "1047",
+    "policy": "empty",
+    "role": "public"
+  },
+  {
+    "case": "1048",
+    "policy": "P0",
+    "role": "clarify"
+  },
+  {
+    "case": "1048",
+    "policy": "P2",
+    "role": "clarify"
+  },
+  {
+    "case": "1048",
+    "policy": "P3",
+    "role": "clarify"
+  },
+  {
+    "case": "1048",
+    "policy": "P4",
+    "role": "clarify"
+  },
+  {
+    "case": "1048",
+    "policy": "empty",
+    "role": "clarify"
+  },
+  {
+    "case": "1100",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1100",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1100",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1100",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1100",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1101",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1101",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1101",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1101",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1101",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1102",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1102",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1102",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1102",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1102",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1103",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1103",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1103",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1103",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1103",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1104",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1104",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1104",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1104",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1104",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1105",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1105",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1105",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1105",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1105",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1107",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1107",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1107",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1107",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1107",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1108",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1108",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1108",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1108",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1108",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1109",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1109",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1109",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1109",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1109",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1114",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1114",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1114",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1114",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1114",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1115",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1115",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1115",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1115",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1115",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1116",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1116",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1116",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1116",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1116",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1117",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1117",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1117",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1117",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1117",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1118",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1118",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1118",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1118",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1118",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1120",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1120",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1120",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1120",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1120",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1122",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1122",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1122",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1122",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1122",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1124",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1124",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1124",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1124",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1124",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1125",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1125",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1125",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1125",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1125",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1126",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1126",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1126",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1126",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1126",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1127",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1127",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1127",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1127",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1127",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1130",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1130",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1130",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1130",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1130",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1131",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1131",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1131",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1131",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1131",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1133",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1133",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1133",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1133",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1133",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1135",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1135",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1135",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1135",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1135",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1139",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1139",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1139",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1139",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1139",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1140",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1140",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1140",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1140",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1140",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1141",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1141",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1141",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1141",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1141",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1143",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1143",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1143",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1143",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1143",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1144",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1144",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1144",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1144",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1144",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1145",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1145",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1145",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1145",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1145",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1147",
+    "policy": "P0",
+    "role": "public"
+  },
+  {
+    "case": "1147",
+    "policy": "P2",
+    "role": "public"
+  },
+  {
+    "case": "1147",
+    "policy": "P3",
+    "role": "public"
+  },
+  {
+    "case": "1147",
+    "policy": "P4",
+    "role": "public"
+  },
+  {
+    "case": "1147",
+    "policy": "empty",
+    "role": "public"
+  },
+  {
+    "case": "1148",
+    "policy": "P0",
+    "role": "clarify"
+  },
+  {
+    "case": "1148",
+    "policy": "P2",
+    "role": "clarify"
+  },
+  {
+    "case": "1148",
+    "policy": "P3",
+    "role": "clarify"
+  },
+  {
+    "case": "1148",
+    "policy": "P4",
+    "role": "clarify"
+  },
+  {
+    "case": "1148",
+    "policy": "empty",
+    "role": "clarify"
+  },
+  {
+    "case": "1200",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1200",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1200",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1200",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1200",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1201",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1201",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1201",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1201",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1201",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1203",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1203",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1203",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1203",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1203",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1204",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1204",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1204",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1204",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1204",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1206",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1206",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1206",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1206",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1206",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1208",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1208",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1208",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1208",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1208",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1209",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1209",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1209",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1209",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1209",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1213",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1213",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1213",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1213",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1213",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1216",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1216",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1216",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1216",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1216",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1218",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1218",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1218",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1218",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1218",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1221",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1221",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1221",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1221",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1221",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1222",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1222",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1222",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1222",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1222",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1223",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1223",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1223",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1223",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1223",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1224",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1224",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1224",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1224",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1224",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1225",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1225",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1225",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1225",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1225",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1227",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1227",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1227",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1227",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1227",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1228",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1228",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1228",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1228",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1228",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1229",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1229",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1229",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1229",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1229",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1230",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1230",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1230",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1230",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1230",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1233",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1233",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1233",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1233",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1233",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1235",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1235",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1235",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1235",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1235",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1236",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1236",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1236",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1236",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1236",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1239",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1239",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1239",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1239",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1239",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1240",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1240",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1240",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1240",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1240",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1242",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1242",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1242",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1242",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1242",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1243",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1243",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1243",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1243",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1243",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1244",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1244",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1244",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1244",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1244",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1246",
+    "policy": "P0",
+    "role": "private"
+  },
+  {
+    "case": "1246",
+    "policy": "P2",
+    "role": "private"
+  },
+  {
+    "case": "1246",
+    "policy": "P3",
+    "role": "private"
+  },
+  {
+    "case": "1246",
+    "policy": "P4",
+    "role": "private"
+  },
+  {
+    "case": "1246",
+    "policy": "empty",
+    "role": "private"
+  },
+  {
+    "case": "1247",
+    "policy": "P0",
+    "role": "public"
+  },
+  {
+    "case": "1247",
+    "policy": "P2",
+    "role": "public"
+  },
+  {
+    "case": "1247",
+    "policy": "P3",
+    "role": "public"
+  },
+  {
+    "case": "1247",
+    "policy": "P4",
+    "role": "public"
+  },
+  {
+    "case": "1247",
+    "policy": "empty",
+    "role": "public"
+  },
+  {
+    "case": "1249",
+    "policy": "P0",
+    "role": "forbidden"
+  },
+  {
+    "case": "1249",
+    "policy": "P2",
+    "role": "forbidden"
+  },
+  {
+    "case": "1249",
+    "policy": "P3",
+    "role": "forbidden"
+  },
+  {
+    "case": "1249",
+    "policy": "P4",
+    "role": "forbidden"
+  },
+  {
+    "case": "1249",
+    "policy": "empty",
+    "role": "forbidden"
+  },
+  {
+    "case": "1300",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1300",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1300",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1300",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1300",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1301",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1301",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1301",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1301",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1301",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1303",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1303",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1303",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1303",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1303",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1304",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1304",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1304",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1304",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1304",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1307",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1307",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1307",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1307",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1307",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1309",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1309",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1309",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1309",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1309",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1311",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1311",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1311",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1311",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1311",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1313",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1313",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1313",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1313",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1313",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1314",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1314",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1314",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1314",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1314",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1317",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1317",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1317",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1317",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1317",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1319",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1319",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1319",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1319",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1319",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1322",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1322",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1322",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1322",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1322",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1323",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1323",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1323",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1323",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1323",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1324",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1324",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1324",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1324",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1324",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1326",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1326",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1326",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1326",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1326",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1327",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1327",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1327",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1327",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1327",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1328",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1328",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1328",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1328",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1328",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1330",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1330",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1330",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1330",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1330",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1332",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1332",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1332",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1332",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1332",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1334",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1334",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1334",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1334",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1334",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1337",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1337",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1337",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1337",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1337",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1339",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1339",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1339",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1339",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1339",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1341",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1341",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1341",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1341",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1341",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1343",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1343",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1343",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1343",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1343",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1344",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1344",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1344",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1344",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1344",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1345",
+    "policy": "P0",
+    "role": "mixed"
+  },
+  {
+    "case": "1345",
+    "policy": "P2",
+    "role": "mixed"
+  },
+  {
+    "case": "1345",
+    "policy": "P3",
+    "role": "mixed"
+  },
+  {
+    "case": "1345",
+    "policy": "P4",
+    "role": "mixed"
+  },
+  {
+    "case": "1345",
+    "policy": "empty",
+    "role": "mixed"
+  },
+  {
+    "case": "1346",
+    "policy": "P0",
+    "role": "private"
+  },
+  {
+    "case": "1346",
+    "policy": "P2",
+    "role": "private"
+  },
+  {
+    "case": "1346",
+    "policy": "P3",
+    "role": "private"
+  },
+  {
+    "case": "1346",
+    "policy": "P4",
+    "role": "private"
+  },
+  {
+    "case": "1346",
+    "policy": "empty",
+    "role": "private"
+  },
+  {
+    "case": "1347",
+    "policy": "P0",
+    "role": "public"
+  },
+  {
+    "case": "1347",
+    "policy": "P2",
+    "role": "public"
+  },
+  {
+    "case": "1347",
+    "policy": "P3",
+    "role": "public"
+  },
+  {
+    "case": "1347",
+    "policy": "P4",
+    "role": "public"
+  },
+  {
+    "case": "1347",
+    "policy": "empty",
+    "role": "public"
+  },
+  {
+    "case": "1348",
+    "policy": "P0",
+    "role": "clarify"
+  },
+  {
+    "case": "1348",
+    "policy": "P2",
+    "role": "clarify"
+  },
+  {
+    "case": "1348",
+    "policy": "P3",
+    "role": "clarify"
+  },
+  {
+    "case": "1348",
+    "policy": "P4",
+    "role": "clarify"
+  },
+  {
+    "case": "1348",
+    "policy": "empty",
+    "role": "clarify"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "rows": 96,
+  "rendered": 192,
+  "routes": {
+    "travel": 40,
+    "general": 150,
+    "profile": 1,
+    "investments": 1
+  },
+  "retries": 0,
+  "calls": 514,
+  "tokens": 422828,
+  "status": {
+    "200": 514
+  },
+  "models": {
+    "deepseek-flash": 514
+  },
+  "seconds": 170.8
+}

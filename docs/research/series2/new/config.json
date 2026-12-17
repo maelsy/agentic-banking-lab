@@ -1,0 +1,14 @@
+{
+  "model": "deepseek-flash",
+  "inputs": "ce3d424bd664e03c9e8e96d4a427a8c6daab50d74c09ea53a117210141e7e8a8",
+  "catalog": "c960a2ab7ba69a80249dfd0145659b47c2c9c799ee0c0745efccae0643ffbfcd",
+  "prompt": "f104d00e0b72ad5d8465352de2298cfc2eed18e0be54542099cfec7faab2815b",
+  "order": [
+    "P0",
+    "P2",
+    "P3",
+    "P4",
+    "empty"
+  ],
+  "seed": 402
+}

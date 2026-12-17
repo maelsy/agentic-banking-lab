@@ -1,4 +1,5 @@
 .env
+.env.router.local
 .venv/
 __pycache__/
 *.py[cod]
