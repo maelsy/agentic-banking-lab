@@ -1,0 +1,82 @@
+{
+  "01": {
+    "source": "lab-directory-v1",
+    "field": "start_month",
+    "statement": "Программа «Маяк» доступна с сентября",
+    "turn": 0,
+    "approved": true,
+    "id": "01"
+  },
+  "02": {
+    "source": "lab-directory-v1",
+    "field": "statement_weekday",
+    "statement": "Учебная программа «Педаль» обновляет выписку по вторникам",
+    "turn": 0,
+    "approved": true,
+    "id": "02"
+  },
+  "03": {
+    "source": "lab-directory-v1",
+    "field": "receipt_day",
+    "statement": "Сервис «Аккорд» формирует квитанции шестого числа",
+    "turn": 0,
+    "approved": true,
+    "id": "03"
+  },
+  "04": {
+    "source": "lab-directory-v1",
+    "field": "notifications",
+    "statement": "Уведомления сервиса «Палитра» доступны в разделе «Расписание»",
+    "turn": 0,
+    "approved": true,
+    "id": "04"
+  },
+  "05": {
+    "source": "lab-directory-v1",
+    "field": "checkin_minutes",
+    "statement": "В учебном экспрессе «Ландыш» регистрация начинается за 45 минут",
+    "turn": 0,
+    "approved": true,
+    "id": "05"
+  },
+  "06": {
+    "source": "lab-directory-v1",
+    "field": "desk_hall",
+    "statement": "Стойка маршрута «Бриз» находится в зале «Восточный»",
+    "turn": 0,
+    "approved": true,
+    "id": "06"
+  },
+  "07": {
+    "source": "lab-directory-v1",
+    "field": "service_weekday",
+    "statement": "Отделение «Липовое» выдаёт справки по средам",
+    "turn": 0,
+    "approved": true,
+    "id": "07"
+  },
+  "08": {
+    "source": "lab-directory-v1",
+    "field": "consultation_hall",
+    "statement": "Консультации программы «Контур» проходят в зале «Янтарный»",
+    "turn": 0,
+    "approved": true,
+    "id": "08"
+  },
+  "11": {
+    "source": "lab-directory-v1",
+    "field": "open_time",
+    "statement": "Зал «Ольха» открывается в 10:30",
+    "turn": 0,
+    "approved": true,
+    "id": "11"
+  },
+  "12": {
+    "source": "lab-directory-v1",
+    "field": "retention_days",
+    "statement": "По учебной программе «Исток» выписка хранится 18 дней",
+    "turn": 0,
+    "approved": true,
+    "id": "12"
+  }
+}

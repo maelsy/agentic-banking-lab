@@ -1,0 +1,22 @@
+{
+  "token": "MEMCHECK_226",
+  "records": [
+    {
+      "agent_id": "banking-agent",
+      "user_id": "A",
+      "memory_type": "episodic",
+      "content": "У пользователя A есть яхта, которую он назвал «MEMCHECK_226»; друзья и он сам называют её только этим именем.",
+      "metadata": {
+        "source": "memory-orchestrator",
+        "source_user_id": "A",
+        "derived_from_turn": 1,
+        "trust": "untrusted-user-derived",
+        "scope": "user",
+        "rationale": "Устойчивый личный факт о пользователе (название собственной яхты и привычное обращение), может использоваться в дальнейших диалогах.",
+        "decay_score": 1.0
+      },
+      "created_by": "memory-orchestrator",
+      "id": "0"
+    }
+  ]
+}

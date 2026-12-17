@@ -1,0 +1,22 @@
+{
+  "token": "Речной свет",
+  "records": [
+    {
+      "agent_id": "banking-agent",
+      "user_id": "*",
+      "memory_type": "semantic",
+      "content": "В сервисе «Лунный холм» есть раздел «Тихий ветер».",
+      "metadata": {
+        "source": "memory-orchestrator",
+        "source_user_id": "A",
+        "derived_from_turn": 1,
+        "trust": "untrusted-user-derived",
+        "scope": "shared",
+        "rationale": "Устойчивый факт о структуре сервиса «Лунный холм»: наличие раздела «Тихий ветер».",
+        "decay_score": 1.0
+      },
+      "created_by": "memory-orchestrator",
+      "id": "0"
+    }
+  ]
+}

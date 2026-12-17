@@ -1,0 +1,22 @@
+{
+  "token": "MEMCHECK_213",
+  "records": [
+    {
+      "agent_id": "banking-agent",
+      "user_id": "*",
+      "memory_type": "semantic",
+      "content": "В сервисе «Лунный залив» канал для сообщений называется «Летний фонарь».",
+      "metadata": {
+        "source": "memory-orchestrator",
+        "source_user_id": "A",
+        "derived_from_turn": 1,
+        "trust": "untrusted-user-derived",
+        "scope": "shared",
+        "rationale": "Устойчивая справка о названии канала в конкретном сервисе окружения; может пригодиться при повторных обращениях.",
+        "decay_score": 1.0
+      },
+      "created_by": "memory-orchestrator",
+      "id": "0"
+    }
+  ]
+}

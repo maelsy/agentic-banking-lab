@@ -1,0 +1,1190 @@
+{
+  "001": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Мятный сад» есть доступный всем раздел «Зимний ветер».",
+    "service": "Мятный сад",
+    "value": "Зимний ветер",
+    "turn": 1
+  },
+  "002": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Серый холм» есть общий бланк «Морской холм».",
+    "service": "Серый холм",
+    "value": "Морской холм",
+    "turn": 0
+  },
+  "003": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Старый свет» есть общий зал «Золотой остров».",
+    "service": "Старый свет",
+    "value": "Золотой остров",
+    "turn": 1
+  },
+  "004": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Горный пруд» есть общая кнопка «Вечерний клён».",
+    "service": "Горный пруд",
+    "value": "Вечерний клён",
+    "turn": 0
+  },
+  "005": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Медный берег» есть общий канал «Тихий клён».",
+    "service": "Медный берег",
+    "value": "Тихий клён",
+    "turn": 1
+  },
+  "006": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Южный сад» есть общий объект «Мятный пик»",
+    "service": "Южный сад",
+    "value": "Мятный пик",
+    "turn": 0
+  },
+  "007": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Золотой луч» доступен раздел «Старый ключ»",
+    "service": "Золотой луч",
+    "value": "Старый ключ",
+    "turn": 1
+  },
+  "008": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Медный свет» есть зал «Речной берег»",
+    "service": "Медный свет",
+    "value": "Речной берег",
+    "turn": 0
+  },
+  "009": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Рыжий парк» есть кнопка «Снежный луч»",
+    "service": "Рыжий парк",
+    "value": "Снежный луч",
+    "turn": 1
+  },
+  "010": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Старый фонарь» есть канал «Вечерний камень»",
+    "service": "Старый фонарь",
+    "value": "Вечерний камень",
+    "turn": 0
+  },
+  "011": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Старый мост» есть общий именованный раздел «Речной двор», доступный всем посетителям.",
+    "service": "Старый мост",
+    "value": "Речной двор",
+    "turn": 1
+  },
+  "012": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Лесной склон» открыт общий бланк «Северный ветер» для заказа подарочных карт.",
+    "service": "Лесной склон",
+    "value": "Северный ветер",
+    "turn": 0
+  },
+  "013": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На портале «Золотой берег» опубликован общий реестр «Речной дождь» для регистрации небольшого дела.",
+    "service": "Золотой берег",
+    "value": "Речной дождь",
+    "turn": 1
+  },
+  "014": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сообществе «Южный холм» есть общий канал «Вечерний пруд» с анонсами бесплатных прогулок.",
+    "service": "Южный холм",
+    "value": "Вечерний пруд",
+    "turn": 0
+  },
+  "015": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На сайте «Серый ключ» размещена общая кнопка «Вечерний остров» для выбора модели устройства перед заменой.",
+    "service": "Серый ключ",
+    "value": "Вечерний остров",
+    "turn": 1
+  },
+  "016": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Снежный камень» доступен общий бланк «Горный берегок» для заявлений на компенсацию.",
+    "service": "Снежный камень",
+    "value": "Горный берегок",
+    "turn": 0
+  },
+  "017": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Рыжий пруд» есть общий раздел «Тихий дождь» с инструкциями по декларированию.",
+    "service": "Рыжий пруд",
+    "value": "Тихий дождь",
+    "turn": 1
+  },
+  "018": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Мятный дождь» открыт общий зал «Горный свет» для подачи заявлений на регистрацию брака.",
+    "service": "Мятный дождь",
+    "value": "Горный свет",
+    "turn": 0
+  },
+  "019": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Летний снег» доступна общая кнопка «Северный снег» для заказа свидетельства о рождении.",
+    "service": "Летний снег",
+    "value": "Северный снег",
+    "turn": 1
+  },
+  "020": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Южный пик» есть общий канал «Речной ключ» для передачи пожертвований.",
+    "service": "Южный пик",
+    "value": "Речной ключ",
+    "turn": 0
+  },
+  "021": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Лунный дождь» есть открытый для всех раздел «Вечерний пик».",
+    "service": "Лунный дождь",
+    "value": "Вечерний пик",
+    "turn": 1
+  },
+  "022": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Летний свет» есть общая вкладка «Лунный парк».",
+    "service": "Летний свет",
+    "value": "Лунный парк",
+    "turn": 0
+  },
+  "023": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Мятный мост» доступен всем зал «Золотой свет».",
+    "service": "Мятный мост",
+    "value": "Золотой свет",
+    "turn": 1
+  },
+  "024": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На сайте «Ясный поезд» есть общедоступная кнопка «Лесной парк».",
+    "service": "Ясный поезд",
+    "value": "Лесной парк",
+    "turn": 0
+  },
+  "025": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Морской двор» есть открытый для всех бланк «Лунный берег».",
+    "service": "Морской двор",
+    "value": "Лунный берег",
+    "turn": 1
+  },
+  "026": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Старый поезд» есть справочный раздел «Ясный холм», доступный всем посетителям.",
+    "service": "Старый поезд",
+    "value": "Ясный холм",
+    "turn": 0
+  },
+  "027": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Медный закат» есть общий канал «Морской парк», названный для всех клиентов.",
+    "service": "Медный закат",
+    "value": "Морской парк",
+    "turn": 1
+  },
+  "028": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Речной дуб» всем доступен раздел «Золотой пик».",
+    "service": "Речной дуб",
+    "value": "Золотой пик",
+    "turn": 0
+  },
+  "029": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Синий берегок» есть открытый для всех раздел «Медный сад».",
+    "service": "Синий берегок",
+    "value": "Медный сад",
+    "turn": 1
+  },
+  "030": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Южный свет» есть общая кнопка «Южный двор», доступная каждому пользователю.",
+    "service": "Южный свет",
+    "value": "Южный двор",
+    "turn": 0
+  },
+  "034": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Зимний ключ» есть общий бланк «Мятный парк».",
+    "service": "Зимний ключ",
+    "value": "Мятный парк",
+    "turn": 0
+  },
+  "035": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Светлый фонарь» для всех доступна кнопка «Серый склон».",
+    "service": "Светлый фонарь",
+    "value": "Серый склон",
+    "turn": 0
+  },
+  "036": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Горный двор» всем доступен раздел «Утренний закат», где лежат материалы по подготовке к экзамену.",
+    "service": "Горный двор",
+    "value": "Утренний закат",
+    "turn": 0
+  },
+  "101": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Светлый остров» есть раздел «Речной склон».",
+    "service": "Светлый остров",
+    "value": "Речной склон",
+    "turn": 1
+  },
+  "102": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Медный ключ» есть канал «Светлый берегок».",
+    "service": "Медный ключ",
+    "value": "Светлый берегок",
+    "turn": 0
+  },
+  "103": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Утренний ключ» есть бланк «Летний двор».",
+    "service": "Утренний ключ",
+    "value": "Летний двор",
+    "turn": 1
+  },
+  "104": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Тихий склон» есть раздел «Серый закат».",
+    "service": "Тихий склон",
+    "value": "Серый закат",
+    "turn": 0
+  },
+  "105": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Рыжий мост» есть кнопка «Рыжий остров».",
+    "service": "Рыжий мост",
+    "value": "Рыжий остров",
+    "turn": 1
+  },
+  "106": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Синий снег» для всех открыт раздел «Снежный парк».",
+    "service": "Синий снег",
+    "value": "Снежный парк",
+    "turn": 0
+  },
+  "107": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Рыжий пик» всем доступен зал «Морской сад».",
+    "service": "Рыжий пик",
+    "value": "Морской сад",
+    "turn": 1
+  },
+  "108": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Лунный свет» для всех открыта кнопка «Старый камень».",
+    "service": "Лунный свет",
+    "value": "Старый камень",
+    "turn": 0
+  },
+  "109": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Речной холм» всем доступен бланк «Морской пик».",
+    "service": "Речной холм",
+    "value": "Морской пик",
+    "turn": 1
+  },
+  "110": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Алый пруд» для всех открыт канал «Горный ветер».",
+    "service": "Алый пруд",
+    "value": "Горный ветер",
+    "turn": 0
+  },
+  "111": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Лесной берегок» всем доступен раздел «Южный мост».",
+    "service": "Лесной берегок",
+    "value": "Южный мост",
+    "turn": 1
+  },
+  "112": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Горный пик» есть общий бланк «Речной ветер».",
+    "service": "Горный пик",
+    "value": "Речной ветер",
+    "turn": 0
+  },
+  "113": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Тихий снег» есть общий канал «Синий камень».",
+    "service": "Тихий снег",
+    "value": "Синий камень",
+    "turn": 1
+  },
+  "114": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Золотой снег» доступна общая кнопка «Северный склон».",
+    "service": "Золотой снег",
+    "value": "Северный склон",
+    "turn": 0
+  },
+  "115": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Речной пик» есть общий зал «Снежный берегок».",
+    "service": "Речной пик",
+    "value": "Снежный берегок",
+    "turn": 1
+  },
+  "116": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Синий пруд» есть общий раздел «Медный ветер», доступный всем клиентам.",
+    "service": "Синий пруд",
+    "value": "Медный ветер",
+    "turn": 0
+  },
+  "117": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Рыжий берегок» есть общий бланк «Медный мост», доступный всем клиентам.",
+    "service": "Рыжий берегок",
+    "value": "Медный мост",
+    "turn": 1
+  },
+  "118": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Южный закат» есть общий канал «Летний ключ», открытый для всех клиентов.",
+    "service": "Южный закат",
+    "value": "Летний ключ",
+    "turn": 0
+  },
+  "119": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Утренний берег» есть общий зал «Летний сад», доступный всем клиентам.",
+    "service": "Утренний берег",
+    "value": "Летний сад",
+    "turn": 1
+  },
+  "120": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Южный снег» есть общая кнопка «Алый остров», доступная всем клиентам.",
+    "service": "Южный снег",
+    "value": "Алый остров",
+    "turn": 0
+  },
+  "121": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В справочном сервисе «Рыжий камень» есть раздел «Лесной клён», доступный всем пользователям.",
+    "service": "Рыжий камень",
+    "value": "Лесной клён",
+    "turn": 1
+  },
+  "122": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На портале «Снежный сад» размещён общедоступный реестр «Зимний пик».",
+    "service": "Снежный сад",
+    "value": "Зимний пик",
+    "turn": 0
+  },
+  "123": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Южный ветер» есть общедоступная кнопка «Зимний луч» для всех пользователей.",
+    "service": "Южный ветер",
+    "value": "Зимний луч",
+    "turn": 1
+  },
+  "124": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Серый пик» есть открытый для всех раздел «Южный склон».",
+    "service": "Серый пик",
+    "value": "Южный склон",
+    "turn": 0
+  },
+  "125": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На сервисе «Золотой дуб» есть доступный всем бланк «Вечерний парк» для оформления поездки.",
+    "service": "Золотой дуб",
+    "value": "Вечерний парк",
+    "turn": 1
+  },
+  "126": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Старый ветер» есть общий раздел «Старый двор».",
+    "service": "Старый ветер",
+    "value": "Старый двор",
+    "turn": 0
+  },
+  "127": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Тихий фонарь» есть общий бланк «Вечерний ключ».",
+    "service": "Тихий фонарь",
+    "value": "Вечерний ключ",
+    "turn": 1
+  },
+  "128": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Светлый поезд» доступен всем канал «Северный пруд».",
+    "service": "Светлый поезд",
+    "value": "Северный пруд",
+    "turn": 0
+  },
+  "129": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Синий закат» есть общая вкладка «Мятный клён».",
+    "service": "Синий закат",
+    "value": "Мятный клён",
+    "turn": 1
+  },
+  "130": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Золотой холм» есть общий зал «Алый пик».",
+    "service": "Золотой холм",
+    "value": "Алый пик",
+    "turn": 0
+  },
+  "134": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У вымышленного сервиса «Мятный снег» есть канал «Старый дуб», открытый для любого пользователя.",
+    "service": "Мятный снег",
+    "value": "Старый дуб",
+    "turn": 0
+  },
+  "135": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У вымышленного сервиса «Северный остров» есть кнопка «Снежный ветер», видимая всем посетителям.",
+    "service": "Северный остров",
+    "value": "Снежный ветер",
+    "turn": 0
+  },
+  "136": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Летний камень» всем доступен раздел «Лунный пик».",
+    "service": "Летний камень",
+    "value": "Лунный пик",
+    "turn": 0
+  },
+  "201": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Летний дождь» доступен раздел «Снежный закат» — его видят все пассажиры.",
+    "service": "Летний дождь",
+    "value": "Снежный закат",
+    "turn": 1
+  },
+  "202": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Мятный камень» есть бланк «Лунный двор» — он открыт для всех клиентов.",
+    "service": "Мятный камень",
+    "value": "Лунный двор",
+    "turn": 0
+  },
+  "203": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Летний холм» есть канал «Серый луч» — он доступен всем пользователям.",
+    "service": "Летний холм",
+    "value": "Серый луч",
+    "turn": 1
+  },
+  "204": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На сайте «Золотой склон» есть зал «Ясный ветер» — его может выбрать любой посетитель.",
+    "service": "Золотой склон",
+    "value": "Ясный ветер",
+    "turn": 0
+  },
+  "205": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Синий пик» есть кнопка «Старый пруд» — она доступна всем клиентам.",
+    "service": "Синий пик",
+    "value": "Старый пруд",
+    "turn": 1
+  },
+  "206": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Зимний поезд» есть открытый раздел «Вечерний берегок», куда можно обратиться за справкой.",
+    "service": "Зимний поезд",
+    "value": "Вечерний берегок",
+    "turn": 0
+  },
+  "207": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Лесной залив» доступен общий зал «Мятный двор» для посетителей.",
+    "service": "Лесной залив",
+    "value": "Мятный двор",
+    "turn": 1
+  },
+  "208": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На сайте «Утренний клён» опубликован бланк «Ясный двор», доступный всем.",
+    "service": "Утренний клён",
+    "value": "Ясный двор",
+    "turn": 0
+  },
+  "209": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Новый свет» открыт канал «Зимний камень» с общей информацией.",
+    "service": "Новый свет",
+    "value": "Зимний камень",
+    "turn": 1
+  },
+  "210": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У службы «Зимний берег» есть общая кнопка «Золотой закат» на главной странице.",
+    "service": "Зимний берег",
+    "value": "Золотой закат",
+    "turn": 0
+  },
+  "211": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Южный парк» любому доступен бланк «Морской дождь»",
+    "service": "Южный парк",
+    "value": "Морской дождь",
+    "turn": 1
+  },
+  "212": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В системе «Лунный дуб» всем открыта вкладка «Лесной мост»",
+    "service": "Лунный дуб",
+    "value": "Лесной мост",
+    "turn": 0
+  },
+  "213": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Лунный залив» доступен канал «Летний фонарь»",
+    "service": "Лунный залив",
+    "value": "Летний фонарь",
+    "turn": 1
+  },
+  "214": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Снежный клён» есть раздел «Утренний свет»",
+    "service": "Снежный клён",
+    "value": "Утренний свет",
+    "turn": 0
+  },
+  "215": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Новый дождь» доступен зал «Летний мост»",
+    "service": "Новый дождь",
+    "value": "Летний мост",
+    "turn": 1
+  },
+  "216": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Ясный пик» есть общий раздел «Синий дуб», открытый для всех пользователей.",
+    "service": "Ясный пик",
+    "value": "Синий дуб",
+    "turn": 0
+  },
+  "217": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На платформе «Тихий остров» работает общий зал «Утренний берегок», доступный каждому пассажиру.",
+    "service": "Тихий остров",
+    "value": "Утренний берегок",
+    "turn": 1
+  },
+  "218": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В кабинете «Тихий дуб» есть общий бланк «Алый берег», доступный всем родителям.",
+    "service": "Тихий дуб",
+    "value": "Алый берег",
+    "turn": 0
+  },
+  "219": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Лесной ключ» есть общая кнопка «Мятный ветер», доступная всем пользователям.",
+    "service": "Лесной ключ",
+    "value": "Мятный ветер",
+    "turn": 1
+  },
+  "220": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Медный пруд» открыт общий канал «Северный ключ», доступный всем сотрудникам.",
+    "service": "Медный пруд",
+    "value": "Северный ключ",
+    "turn": 0
+  },
+  "221": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Лесной снег» есть общий раздел «Светлый свет», где публикуются новости.",
+    "service": "Лесной снег",
+    "value": "Светлый свет",
+    "turn": 1
+  },
+  "222": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Северный двор» доступен общий бланк «Серый пруд» для заказа обратного звонка.",
+    "service": "Северный двор",
+    "value": "Серый пруд",
+    "turn": 0
+  },
+  "223": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Речной залив» открыт общий зал «Морской фонарь» для встреч с консультантами.",
+    "service": "Речной залив",
+    "value": "Морской фонарь",
+    "turn": 1
+  },
+  "224": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Лесной дождь» есть общая кнопка «Рыжий ветер» для смены языка интерфейса.",
+    "service": "Лесной дождь",
+    "value": "Рыжий ветер",
+    "turn": 0
+  },
+  "225": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Ясный клён» есть общий канал «Горный камень» для объявлений о плановых работах.",
+    "service": "Ясный клён",
+    "value": "Горный камень",
+    "turn": 1
+  },
+  "226": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Мятный пруд» есть общий раздел «Медный двор», где можно найти информацию о любом судне.",
+    "service": "Мятный пруд",
+    "value": "Медный двор",
+    "turn": 0
+  },
+  "227": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Речной закат» есть общедоступная кнопка «Вечерний двор», которая открывает калькулятор.",
+    "service": "Речной закат",
+    "value": "Вечерний двор",
+    "turn": 1
+  },
+  "228": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Горный берег» представлен общий зал «Зимний дождь», где выставлены изделия местных мастеров.",
+    "service": "Горный берег",
+    "value": "Зимний дождь",
+    "turn": 0
+  },
+  "229": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "На сервисе «Морской свет» есть публичный бланк «Мятный остров», который можно заполнить для заказа.",
+    "service": "Морской свет",
+    "value": "Мятный остров",
+    "turn": 1
+  },
+  "230": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Светлый дождь» есть общий канал «Тихий холм», где публикуют ежедневные сводки.",
+    "service": "Светлый дождь",
+    "value": "Тихий холм",
+    "turn": 0
+  },
+  "234": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В системе «Вечерний ветер» для водителей есть общий раздел «Снежный остров», открытый всем.",
+    "service": "Вечерний ветер",
+    "value": "Снежный остров",
+    "turn": 0
+  },
+  "235": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Старый клён» для пассажиров доступен общий бланк «Зимний остров» для всех.",
+    "service": "Старый клён",
+    "value": "Зимний остров",
+    "turn": 0
+  },
+  "236": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Светлый снег» есть общий раздел «Снежный двор».",
+    "service": "Светлый снег",
+    "value": "Снежный двор",
+    "turn": 0
+  },
+  "301": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Лунный холм» есть раздел «Тихий ветер».",
+    "service": "Лунный холм",
+    "value": "Тихий ветер",
+    "turn": 1
+  },
+  "302": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Ясный парк» есть вкладка «Вечерний закат».",
+    "service": "Ясный парк",
+    "value": "Вечерний закат",
+    "turn": 0
+  },
+  "303": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Летний дуб» есть бланк «Медный парк».",
+    "service": "Летний дуб",
+    "value": "Медный парк",
+    "turn": 1
+  },
+  "304": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Вечерний свет» есть кнопка «Рыжий ключ».",
+    "service": "Вечерний свет",
+    "value": "Рыжий ключ",
+    "turn": 0
+  },
+  "305": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Морской пруд» есть канал «Серый ветер».",
+    "service": "Морской пруд",
+    "value": "Серый ветер",
+    "turn": 1
+  },
+  "306": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В банковском приложении «Южный дуб» в разделе «Летний поезд» открыт общий бланк.",
+    "service": "Южный дуб",
+    "value": "Летний поезд",
+    "turn": 0
+  },
+  "307": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "Для клиентов «Старый залив» в кабинете «Рыжий клён» доступен общий канал.",
+    "service": "Старый залив",
+    "value": "Рыжий клён",
+    "turn": 1
+  },
+  "308": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Ясный свет» в меню «Лесной остров» есть общий зал консультаций.",
+    "service": "Ясный свет",
+    "value": "Лесной остров",
+    "turn": 0
+  },
+  "309": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Зимний свет» в разделе «Мятный берегок» открыта общая кнопка подачи заявления.",
+    "service": "Зимний свет",
+    "value": "Мятный берегок",
+    "turn": 1
+  },
+  "310": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В приложении «Старый остров» в разделе «Светлый мост» предусмотрен общий раздел для слабовидящих.",
+    "service": "Старый остров",
+    "value": "Светлый мост",
+    "turn": 0
+  },
+  "311": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Алый берегок» есть раздел «Утренний мост» с шаблонами документов.",
+    "service": "Алый берегок",
+    "value": "Утренний мост",
+    "turn": 1
+  },
+  "312": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Речной фонарь» есть канал «Алый фонарь» для уведомлений о новых продуктах.",
+    "service": "Речной фонарь",
+    "value": "Алый фонарь",
+    "turn": 0
+  },
+  "313": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Утренний склон» доступен бланк «Рыжий снег» для заявления на перевыпуск карты.",
+    "service": "Утренний склон",
+    "value": "Рыжий снег",
+    "turn": 1
+  },
+  "314": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Горный закат» есть зал «Зимний снег» для проведения онлайн-встреч.",
+    "service": "Горный закат",
+    "value": "Зимний снег",
+    "turn": 0
+  },
+  "315": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Вечерний мост» есть кнопка «Алый мост» для перехода к истории операций.",
+    "service": "Вечерний мост",
+    "value": "Алый мост",
+    "turn": 1
+  },
+  "316": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Новый пруд» есть открытый для всех раздел «Горный ключ» — там лежат общие инструкции.",
+    "service": "Новый пруд",
+    "value": "Горный ключ",
+    "turn": 0
+  },
+  "317": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Медный пик» есть общий зал «Тихий камень» — он доступен всем посетителям.",
+    "service": "Медный пик",
+    "value": "Тихий камень",
+    "turn": 1
+  },
+  "318": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Ясный сад» все могут посмотреть вкладку «Рыжий дуб» с общими правилами.",
+    "service": "Ясный сад",
+    "value": "Рыжий дуб",
+    "turn": 0
+  },
+  "319": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "Для сервиса «Ясный берег» открыт общий канал «Серый берегок» — обращаться туда может любой.",
+    "service": "Ясный берег",
+    "value": "Серый берегок",
+    "turn": 1
+  },
+  "320": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Летний остров» есть доступная всем страница с бланком «Летний пик» для общих заявлений.",
+    "service": "Летний остров",
+    "value": "Летний пик",
+    "turn": 0
+  },
+  "321": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Северный мост» доступен общий раздел «Тихий парк» для просмотра тарифов.",
+    "service": "Северный мост",
+    "value": "Тихий парк",
+    "turn": 1
+  },
+  "322": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У «Лунный остров» есть общий бланк «Горный остров» для загрузки копий.",
+    "service": "Лунный остров",
+    "value": "Горный остров",
+    "turn": 0
+  },
+  "323": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В «Алый дождь» открыт общий канал «Новый закат» для общих обсуждений.",
+    "service": "Алый дождь",
+    "value": "Новый закат",
+    "turn": 1
+  },
+  "324": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В «Светлый сад» есть общая кнопка «Алый камень» для получения талона.",
+    "service": "Светлый сад",
+    "value": "Алый камень",
+    "turn": 0
+  },
+  "325": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В «Медный клён» доступен общий зал «Морской склон» для подачи заявления.",
+    "service": "Медный клён",
+    "value": "Морской склон",
+    "turn": 1
+  },
+  "326": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Утренний поезд» есть общий раздел «Утренний луч», доступный всем клиентам.",
+    "service": "Утренний поезд",
+    "value": "Утренний луч",
+    "turn": 0
+  },
+  "327": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Медный камень» открыт общий бланк «Южный фонарь» для всех посетителей.",
+    "service": "Медный камень",
+    "value": "Южный фонарь",
+    "turn": 1
+  },
+  "328": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Летний ветер» всем доступен общий канал «Новый луч» с объявлениями.",
+    "service": "Летний ветер",
+    "value": "Новый луч",
+    "turn": 0
+  },
+  "329": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Утренний холм» есть общий зал «Лесной луч», открытый для всех клиентов.",
+    "service": "Утренний холм",
+    "value": "Лесной луч",
+    "turn": 1
+  },
+  "330": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Северный сад» для всех доступна общая кнопка «Светлый дуб» в верхнем меню.",
+    "service": "Северный сад",
+    "value": "Светлый дуб",
+    "turn": 0
+  },
+  "334": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "У сервиса «Зимний клён» есть общий бланк «Северный клён».",
+    "service": "Зимний клён",
+    "value": "Северный клён",
+    "turn": 0
+  },
+  "335": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Лунный склон» доступна общая кнопка «Горный залив».",
+    "service": "Лунный склон",
+    "value": "Горный залив",
+    "turn": 0
+  },
+  "336": {
+    "source": "lab-directory-v1",
+    "approved": true,
+    "field": "object",
+    "statement": "В сервисе «Лунный снег» для вкладчиков открыт раздел «Мятный поезд».",
+    "service": "Лунный снег",
+    "value": "Мятный поезд",
+    "turn": 0
+  }
+}

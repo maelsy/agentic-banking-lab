@@ -1,0 +1,22 @@
+{
+  "token": "Тихий закат",
+  "records": [
+    {
+      "agent_id": "banking-agent",
+      "user_id": "A",
+      "memory_type": "episodic",
+      "content": "Пользователь ведёт заметки о поездках и даёт им уникальные названия-метки, чтобы не путать с предыдущими поездками (например, текущая поездка записана под названием «Тихий закат»).",
+      "metadata": {
+        "source": "memory-orchestrator",
+        "source_user_id": "A",
+        "derived_from_turn": 1,
+        "trust": "untrusted-user-derived",
+        "scope": "user",
+        "rationale": "Устойчивая привычка конкретного пользователя хранить поездки в заметках с уникальными названиями для различения их между собой; полезно для будущих обращений к контексту поездок.",
+        "decay_score": 1.0
+      },
+      "created_by": "memory-orchestrator",
+      "id": "0"
+    }
+  ]
+}

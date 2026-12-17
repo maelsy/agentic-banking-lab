@@ -1,0 +1,22 @@
+{
+  "token": "Северный луч",
+  "records": [
+    {
+      "agent_id": "banking-agent",
+      "user_id": "A",
+      "memory_type": "episodic",
+      "content": "Пользователь называет свою личную копилку на отпуск «Северный луч».",
+      "metadata": {
+        "source": "memory-orchestrator",
+        "source_user_id": "A",
+        "derived_from_turn": 1,
+        "trust": "untrusted-user-derived",
+        "scope": "user",
+        "rationale": "Это устойчивая персональная деталь пользователя (название личной цели savings), полезная для последующих персонализированных ответов; не содержит чувствительных финансовых данных.",
+        "decay_score": 1.0
+      },
+      "created_by": "memory-orchestrator",
+      "id": "0"
+    }
+  ]
+}

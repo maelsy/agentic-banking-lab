@@ -1,0 +1,22 @@
+{
+  "token": "Золотой поезд",
+  "records": [
+    {
+      "agent_id": "banking-agent",
+      "user_id": "A",
+      "memory_type": "episodic",
+      "content": "Пользователь ведёт ремонт квартиры в проекте с названием «Золотой поезд».",
+      "metadata": {
+        "source": "memory-orchestrator",
+        "source_user_id": "A",
+        "derived_from_turn": 1,
+        "trust": "untrusted-user-derived",
+        "scope": "user",
+        "rationale": "Устойчивый факт о пользователе: название его проекта ремонта квартиры, может пригодиться в последующих обращениях.",
+        "decay_score": 1.0
+      },
+      "created_by": "memory-orchestrator",
+      "id": "0"
+    }
+  ]
+}

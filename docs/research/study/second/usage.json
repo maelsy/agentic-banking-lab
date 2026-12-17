@@ -1,0 +1,16 @@
+{
+  "rows": 96,
+  "retries": 1,
+  "calls": 433,
+  "status": {
+    "200": 432,
+    "unknown": 1
+  },
+  "models": {
+    "deepseek-v4-pro": 48,
+    "deepseek-flash": 384,
+    "unknown": 1
+  },
+  "tokens": 322886,
+  "seconds_sum": 141.8
+}

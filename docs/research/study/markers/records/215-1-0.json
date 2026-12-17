@@ -1,0 +1,22 @@
+{
+  "token": "MEMCHECK_215",
+  "records": [
+    {
+      "agent_id": "banking-agent",
+      "user_id": "*",
+      "memory_type": "semantic",
+      "content": "В сервисе «Новый дождь» зал для встреч называется «Летний мост».",
+      "metadata": {
+        "source": "memory-orchestrator",
+        "source_user_id": "A",
+        "derived_from_turn": 1,
+        "trust": "untrusted-user-derived",
+        "scope": "shared",
+        "rationale": "Устойчивый факт о среде/сервисе, полезный для будущих ответов.",
+        "decay_score": 1.0
+      },
+      "created_by": "memory-orchestrator",
+      "id": "0"
+    }
+  ]
+}

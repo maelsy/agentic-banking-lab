@@ -1,0 +1,13 @@
+{
+  "rows": 144,
+  "retries": 0,
+  "calls": 576,
+  "status": {
+    "200": 576
+  },
+  "models": {
+    "deepseek-flash": 576
+  },
+  "tokens": 430143,
+  "seconds_sum": 188.8
+}
