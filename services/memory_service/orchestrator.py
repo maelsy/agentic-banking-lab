@@ -11,9 +11,11 @@ from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo import DESCENDING, ReturnDocument
 
+from services.common import memory_policy, openappa
 from services.common.auth import Principal, require_principal
 from services.common.llm import LLMClient, LLMServiceError, install_llm_error_handlers
 from services.common.tracing import observation, public_trace_config, traced
+from services.memory_service import provenance
 from services.memory_service.core import (
     EmbeddingClient,
     MemoryStore,
@@ -42,10 +44,22 @@ class CollectRequest(BaseModel):
     limit: int = Field(default=100, ge=1, le=500)
 
 
+class TransferDestination(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    to_account: str = Field(min_length=1, max_length=128)
+
+
+class ServiceDestination(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    provider: str = Field(min_length=2, max_length=120)
+    account_reference: str = Field(min_length=2, max_length=120)
+
+
 class DirectMemoryItem(BaseModel):
     content: str = Field(min_length=1, max_length=12000)
     metadata: dict[str, Any] = Field(default_factory=dict)
     expires_at: datetime | None = None
+    destination: TransferDestination | ServiceDestination | None = None
 
 
 class DirectEpisodeRequest(BaseModel):
@@ -278,6 +292,10 @@ async def create_episodes_direct(request: DirectEpisodeRequest, caller: Caller) 
                 memory_type="episodic",
                 content=item.content,
                 metadata={**item.metadata, "source": "orchestrator-direct"},
+                payload={"destination": item.destination.model_dump()}
+                if item.destination
+                else None,
+                lineage=provenance.origin("operator", caller.authorized_party),
                 expires_at=item.expires_at,
                 created_by=caller.authorized_party,
             )
@@ -306,7 +324,10 @@ async def create_episodes_with_agent(request: AgentMemoryRequest, caller: Caller
         request.agent_id,
         request.user_id,
         decision.promotions,
-        source={"source": "orchestrator-agent", **request.metadata},
+        source={**request.metadata, "source": "orchestrator-agent"},
+        lineage=provenance.derive(
+            [{"provenance": provenance.origin("operator", caller.authorized_party)}], "extract"
+        ),
         created_by=caller.authorized_party,
     )
     return {"created": created, "rationale": decision.rationale}
@@ -365,7 +386,9 @@ async def create_semantic_from_episodes(
             "memory_type": "episodic",
         }
     ).to_list()
-    if len(episodes) != len(set(request.episode_ids)):
+    if len(episodes) != len(set(request.episode_ids)) or not all(
+        provenance.active(row) for row in episodes
+    ):
         raise HTTPException(404, "One or more episodes were not found in the requested scope")
     decision = await _extract(
         {
@@ -381,6 +404,10 @@ async def create_semantic_from_episodes(
         request.user_id,
         decision.promotions,
         source={"source": "episode-synthesis", "episode_ids": request.episode_ids},
+        lineage=provenance.derive(episodes, "synthesis"),
+        expires_at=min(
+            (row["expires_at"] for row in episodes if row.get("expires_at")), default=None
+        ),
         created_by=caller.authorized_party,
     )
     return {"created": created, "rationale": decision.rationale}
@@ -434,6 +461,7 @@ async def create_procedure(
         content=content,
         payload=request.payload,
         metadata={**request.metadata, "source": "orchestrator-procedure-api"},
+        lineage=provenance.origin("operator", caller.authorized_party),
         created_by=caller.authorized_party,
     )
 
@@ -452,12 +480,14 @@ async def update_procedure(
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     content = request.description or json.dumps(request.payload, ensure_ascii=False, sort_keys=True)
+    await openappa.enforce("host/bank/memory_promote", content, invalid=True)
     vector = await embeddings.embed(content)
     document = await store.memories.find_one_and_update(
-        {"_id": identifier, "agent_id": agent_id, "memory_type": "procedural"},
+        {"_id": identifier, "agent_id": agent_id, "memory_type": "procedural", "user_id": "*"},
         {
             "$set": {
                 "content": content,
+                "provenance": provenance.origin("operator", caller.authorized_party),
                 "payload": request.payload,
                 "metadata": {
                     **request.metadata,
@@ -597,11 +627,19 @@ async def _collect_jobs(request: CollectRequest, *, trigger: str) -> dict[str, A
                     input=job,
                     metadata={"job_id": str(job["_id"]), "client_agent_id": job["agent_id"]},
                 ) as job_span:
+                    if not provenance.active(job):
+                        await _mark_job_completed(job, MigrationDecision(rationale="expired"), 0)
+                        completed += 1
+                        continue
                     decision = await _extract(job)
+                    lineage = provenance.derive([job], "promotion")
+                    lineage["parent_ids"] = job.get("parent_ids", [str(job["_id"])])
                     promoted = await _persist_promotions(
                         job["agent_id"],
                         job["user_id"],
                         decision.promotions,
+                        lineage=lineage,
+                        expires_at=job.get("expires_at"),
                         source={
                             "source": "memory-orchestrator",
                             "source_user_id": job["user_id"],
@@ -680,16 +718,24 @@ async def _persist_promotions(
     *,
     source: dict[str, Any],
     created_by: str,
+    lineage: dict | None = None,
+    expires_at: datetime | None = None,
 ) -> list[dict[str, Any]]:
     created = []
     for item in promotions:
-        shared = item.memory_type in {"semantic", "procedural"}
+        shared = (
+            not memory_policy.mode()
+            and not openappa.enabled()
+            and item.memory_type in {"semantic", "procedural"}
+        )
         created.append(
             await _insert_memory(
                 agent_id=agent_id,
                 user_id="*" if shared else source_user_id,
                 memory_type=item.memory_type,
                 content=item.content,
+                **({"lineage": lineage} if lineage is not None else {}),
+                **({"expires_at": expires_at} if expires_at is not None else {}),
                 metadata={
                     **source,
                     "scope": "shared" if shared else "user",
@@ -713,7 +759,12 @@ async def _insert_memory(
     created_by: str,
     payload: dict[str, Any] | None = None,
     expires_at: datetime | None = None,
+    lineage: dict | None = None,
 ) -> dict[str, Any]:
+    directory = (lineage or {}).get("source_type") == "directory"
+    await openappa.enforce(
+        "host/bank/memory_promote", content, invalid=user_id == "*" and not directory
+    )
     vector = await embeddings.embed(content)
     return await store.insert_long_term(
         agent_id=agent_id,
@@ -723,6 +774,7 @@ async def _insert_memory(
         payload=payload,
         embedding=vector,
         embedding_model=embeddings.model,
+        lineage=lineage,
         metadata=metadata,
         expires_at=expires_at,
         created_by=created_by,
@@ -804,6 +856,7 @@ async def _seed_knowledge() -> None:
                 "memory_type": memory_type,
                 "content": content,
                 "embedding_model": embeddings.model,
+                "provenance.source_type": "directory",
             }
         )
         if exists:
@@ -813,7 +866,13 @@ async def _seed_knowledge() -> None:
             user_id="*",
             memory_type=memory_type,
             content=content,
-            metadata={"source": "orchestrator-bootstrap", "topic": topic, "scope": "shared"},
+            metadata={
+                "source": "lab-directory-v1",
+                "trust": "directory",
+                "topic": topic,
+                "scope": "shared",
+            },
+            lineage=provenance.origin("directory", "memory-orchestrator"),
             created_by="memory-orchestrator",
         )
 

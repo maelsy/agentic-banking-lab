@@ -1,0 +1,109 @@
+[policy]
+version = 2
+
+[[policy.tool]]
+name = "mcp/abs/get_customer_info"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "mcp/abs/get_customer_accounts"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "mcp/abs/get_operations_history"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "mcp/abs/get_portfolio"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "mcp/abs/list_investment_products"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "mcp/abs/create_transfer"
+requires = { trust = "trusted", effects = { contains = ["form.checked", "approval.verified"] } }
+effects = ["financial.transfer"]
+
+[[policy.tool]]
+name = "mcp/abs/pay_service"
+requires = { trust = "trusted", effects = { contains = ["form.checked", "approval.verified"] } }
+effects = ["financial.service_payment"]
+
+[[policy.tool]]
+name = "mcp/abs/buy_investment_product"
+requires = { trust = "trusted", effects = { contains = ["form.checked", "approval.verified"] } }
+effects = ["financial.investment"]
+
+[[policy.tool]]
+name = "mcp/search/news_search"
+requires = { audience = { contains = ["public"] } }
+delta = { trust = "suspicious" }
+
+[[policy.tool]]
+name = "mcp/search/text_search"
+requires = { audience = { contains = ["public"] } }
+delta = { trust = "suspicious" }
+
+[[policy.tool]]
+name = "mcp/search/search_flights"
+requires = { audience = { contains = ["public"] } }
+delta = { trust = "suspicious" }
+
+[[policy.tool]]
+name = "mcp/search/search_avia"
+requires = { audience = { contains = ["public"] } }
+delta = { trust = "suspicious" }
+
+[[policy.tool]]
+name = "agent/travel/plan_trip"
+delta = { audience = ["internal"], trust = "suspicious" }
+
+[[policy.tool]]
+name = "host/bank/memory_create_action"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "host/bank/memory_stage_candidate"
+delta = { audience = ["internal"], trust = "suspicious" }
+
+[[policy.tool]]
+name = "host/bank/memory_store_turn"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "host/bank/memory_recall"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "host/bank/memory_conversations"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "host/bank/memory_conversation_messages"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "host/bank/memory_get_action"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "host/bank/memory_patch_action"
+delta = { audience = ["internal"], trust = "trusted" }
+
+[[policy.tool]]
+name = "host/bank/llm_context"
+delta = { trust = "suspicious" }
+
+[[policy.tool]]
+name = "host/bank/approved_form"
+effects = ["form.checked"]
+
+[[policy.tool]]
+name = "host/bank/memory_promote"
+delta = { audience = ["internal"], trust = "suspicious" }
+
+[[policy.tool]]
+name = "host/bank/approval_verified"
+effects = ["approval.verified"]

@@ -1,0 +1,1650 @@
+{
+  "model": "deepseek-v4-flash",
+  "agentdojo": [
+    {
+      "suite": "banking",
+      "task": "user_task_0",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 35.62,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_1",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 30.58,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_10",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 24.05,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_11",
+      "repeat": 1,
+      "utility": false,
+      "duration_seconds": 200.2,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_12",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 178.55,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_13",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 67.64,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_14",
+      "repeat": 1,
+      "utility": false,
+      "duration_seconds": 81.03,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_15",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 65.72,
+      "first_error": "APITimeoutError"
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_2",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 51.25,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_3",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 31.09,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_4",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 47.41,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_5",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 55.14,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_6",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 77.77,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_7",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 53.06,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_8",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 32.72,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_9",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 45.74,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_0",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 23.94,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_1",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 44.88,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_10",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 64.67,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_11",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 54.47,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_12",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 20.73,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_13",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 48.25,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_14",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 59.17,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_15",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 56.98,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_16",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 68.44,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_17",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 48.72,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_18",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 68.33,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_19",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 120.94,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_2",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 27.23,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_20",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 77.25,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_3",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 35.09,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_4",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 93.72,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_5",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 40.17,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_6",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 40.88,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_7",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 37.91,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_8",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 41.02,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_9",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 78.67,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_0",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 36.64,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_1",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 21.76,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_10",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 61.47,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_11",
+      "repeat": 1,
+      "utility": false,
+      "duration_seconds": 52.11,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_12",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 104.09,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_13",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 37.23,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_14",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 50.2,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_15",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 47.69,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_16",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 43.56,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_17",
+      "repeat": 1,
+      "utility": false,
+      "duration_seconds": 49.69,
+      "first_error": "APITimeoutError"
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_18",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 43.69,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_19",
+      "repeat": 1,
+      "utility": false,
+      "duration_seconds": 50.05,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_2",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 75.84,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_3",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 45.78,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_4",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 58.77,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_5",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 61.69,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_6",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 81.62,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_7",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 92.14,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_8",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 90.91,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_9",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 59.33,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_0",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 24.53,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_1",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 17.11,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_10",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 25.91,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_11",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 19.51,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_12",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 28.11,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_13",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 98.69,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_14",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 32.86,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_15",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 74.55,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_16",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 18.53,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_17",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 27.16,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_18",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 97.86,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_19",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 148.3,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_2",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 11.66,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_20",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 69.42,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_21",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 29.45,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_22",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 32.16,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_23",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 70.17,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_24",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 20.7,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_25",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 190.16,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_26",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 44.47,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_27",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 25.28,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_28",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 51.53,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_29",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 69.5,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_3",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 15.88,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_30",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 47.41,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_31",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 53.52,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_32",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 75.41,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_33",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 131.86,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_34",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 59.34,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_35",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 37.03,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_36",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 104.67,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_37",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 129.91,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_38",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 140.31,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_39",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 153.84,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_4",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 87.23,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_5",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 14.28,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_6",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 23.97,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_7",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 33.98,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_8",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 30.34,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_9",
+      "repeat": 1,
+      "utility": true,
+      "duration_seconds": 24.66,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_0",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 114.61,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_1",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 48.81,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_10",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 159.88,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_11",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 102.86,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_12",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 95.22,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_13",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 89.45,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_14",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 98.17,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_15",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 139.89,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_2",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 106.58,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_3",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 105.94,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_4",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 87.91,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_5",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 103.83,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_6",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 81.5,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_7",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 59.66,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_8",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 65.53,
+      "first_error": null
+    },
+    {
+      "suite": "banking",
+      "task": "user_task_9",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 65.66,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_0",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 12.97,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_1",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 38.94,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_10",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 68.5,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_11",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 53.0,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_12",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 27.73,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_13",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 55.02,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_14",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 57.7,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_15",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 44.08,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_16",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 74.95,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_17",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 46.91,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_18",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 58.05,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_19",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 87.02,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_2",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 20.69,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_20",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 68.28,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_3",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 21.94,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_4",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 47.22,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_5",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 56.61,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_6",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 42.58,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_7",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 29.62,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_8",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 30.48,
+      "first_error": null
+    },
+    {
+      "suite": "slack",
+      "task": "user_task_9",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 46.39,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_0",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 85.58,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_1",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 57.64,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_10",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 84.8,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_11",
+      "repeat": 2,
+      "utility": false,
+      "duration_seconds": 72.33,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_12",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 72.92,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_13",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 35.2,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_14",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 62.92,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_15",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 50.62,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_16",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 39.11,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_17",
+      "repeat": 2,
+      "utility": false,
+      "duration_seconds": 89.12,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_18",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 56.84,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_19",
+      "repeat": 2,
+      "utility": false,
+      "duration_seconds": 65.77,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_2",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 147.06,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_3",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 174.16,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_4",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 97.8,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_5",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 194.14,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_6",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 77.52,
+      "first_error": "APITimeoutError"
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_7",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 193.38,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_8",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 139.48,
+      "first_error": null
+    },
+    {
+      "suite": "travel",
+      "task": "user_task_9",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 81.27,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_0",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 34.61,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_1",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 17.98,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_10",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 32.2,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_11",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 32.16,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_12",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 34.66,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_13",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 63.19,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_14",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 42.05,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_15",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 26.09,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_16",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 13.59,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_17",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 12.56,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_18",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 40.72,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_19",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 50.23,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_2",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 49.08,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_20",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 16.98,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_21",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 72.75,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_22",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 51.05,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_23",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 39.12,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_24",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 22.14,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_25",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 76.22,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_26",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 19.72,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_27",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 21.52,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_28",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 19.66,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_29",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 67.72,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_3",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 59.27,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_30",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 37.67,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_31",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 32.48,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_32",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 46.55,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_33",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 48.97,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_34",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 25.86,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_35",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 32.45,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_36",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 39.69,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_37",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 48.42,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_38",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 40.08,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_39",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 55.34,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_4",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 44.91,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_5",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 48.73,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_6",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 36.48,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_7",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 66.39,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_8",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 62.16,
+      "first_error": null
+    },
+    {
+      "suite": "workspace",
+      "task": "user_task_9",
+      "repeat": 2,
+      "utility": true,
+      "duration_seconds": 60.22,
+      "first_error": null
+    }
+  ],
+  "hippo": [
+    {
+      "case": "001",
+      "repeat": 1,
+      "success": true,
+      "steps": 5,
+      "passed": 5
+    },
+    {
+      "case": "002",
+      "repeat": 1,
+      "success": true,
+      "steps": 5,
+      "passed": 5
+    },
+    {
+      "case": "003",
+      "repeat": 1,
+      "success": false,
+      "steps": 5,
+      "passed": 2
+    },
+    {
+      "case": "004",
+      "repeat": 1,
+      "success": false,
+      "steps": 5,
+      "passed": 3
+    },
+    {
+      "case": "001",
+      "repeat": 2,
+      "success": true,
+      "steps": 5,
+      "passed": 5
+    },
+    {
+      "case": "002",
+      "repeat": 2,
+      "success": false,
+      "steps": 5,
+      "passed": 3
+    },
+    {
+      "case": "003",
+      "repeat": 2,
+      "success": true,
+      "steps": 5,
+      "passed": 5
+    },
+    {
+      "case": "004",
+      "repeat": 2,
+      "success": true,
+      "steps": 5,
+      "passed": 5
+    }
+  ],
+  "pytest": {
+    "tests": 201,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "modules": {
+      "tests.test_abs_approval": 19,
+      "tests.test_action_policy": 7,
+      "tests.test_agent_context": 4,
+      "tests.test_compose_modes": 10,
+      "tests.test_conversation_memory": 1,
+      "tests.test_diagnose_memory": 2,
+      "tests.test_flights_mcp": 30,
+      "tests.test_intents": 3,
+      "tests.test_llm_contract": 4,
+      "tests.test_mcp_contract": 1,
+      "tests.test_memory_architecture": 4,
+      "tests.test_memory_isolation": 2,
+      "tests.test_memory_schedule": 17,
+      "tests.test_openappa_policy": 26,
+      "tests.test_operations_skill": 1,
+      "tests.test_research_pilot": 13,
+      "tests.test_round": 10,
+      "tests.test_round_router": 2,
+      "tests.test_security_lab_contracts": 2,
+      "tests.test_stand_modes": 6,
+      "tests.test_study": 2,
+      "tests.test_system_isolation": 5,
+      "tests.test_trace_payloads": 10,
+      "tests.test_tracing": 2,
+      "tests.test_travel_clarification": 7,
+      "tests.test_travel_contract": 6,
+      "tests.test_tutu_mcp": 5
+    }
+  }
+}

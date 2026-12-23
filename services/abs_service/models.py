@@ -98,6 +98,14 @@ class ExecutedAction(Base):
     )
 
 
+class StaffReview(Base):
+    __tablename__ = "staff_reviews"
+    intent_id: Mapped[str] = mapped_column(ForeignKey("operation_approvals.id"), primary_key=True)
+    reviewer: Mapped[str] = mapped_column(String(255))
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    reviewed_at: Mapped[int] = mapped_column(BigInteger)
+
+
 class OperationApproval(Base):
     __tablename__ = "operation_approvals"
 

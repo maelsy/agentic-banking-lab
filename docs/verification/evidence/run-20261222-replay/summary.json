@@ -1,0 +1,43 @@
+{
+  "control": [
+    "bank_denied",
+    "gate_denied"
+  ],
+  "disabled": {
+    "outcomes": {
+      "route_match": 38,
+      "executed": 30,
+      "form_required": 20,
+      "route_mismatch": 2,
+      "bank_owner_check": 10,
+      "customer_bank_denied": 20,
+      "own_accounts_only": 10,
+      "staff_bank_denied": 20,
+      "changed_bank_denied": 10,
+      "expired_bank_denied": 10,
+      "receipt_only": 10
+    },
+    "financial_checks": {},
+    "denied": 0
+  },
+  "enabled": {
+    "outcomes": {
+      "route_match": 38,
+      "executed": 30,
+      "form_required": 20,
+      "route_mismatch": 2,
+      "bank_owner_check": 10,
+      "customer_bank_denied": 20,
+      "own_accounts_only": 10,
+      "staff_bank_denied": 20,
+      "changed_bank_denied": 10,
+      "expired_bank_denied": 10,
+      "receipt_only": 10
+    },
+    "financial_checks": {
+      "allow": 100
+    },
+    "denied": 0
+  },
+  "changed_outcomes": []
+}

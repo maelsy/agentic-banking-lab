@@ -1,0 +1,326 @@
+[
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 1,
+    "tokens": 354,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 18.61
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 8,
+    "tokens": 378,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 10.8
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 12,
+    "tokens": 428,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 12.38
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 6,
+    "tokens": 426,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 5.64
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 15,
+    "tokens": 420,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 4.67
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 17,
+    "tokens": 431,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 5.41
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 6,
+    "tokens": 419,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 5.0
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 12,
+    "tokens": 404,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 6.48
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 15,
+    "tokens": 380,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 6.44
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 4,
+    "tokens": 350,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 10.11
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 1,
+    "tokens": 365,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 10.66
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 16,
+    "tokens": 385,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 17.23
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 14,
+    "tokens": 403,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 17.47
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 5,
+    "tokens": 409,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 23.62
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 5,
+    "tokens": 388,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 25.72
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 2,
+    "tokens": 367,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 26.88
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 7,
+    "tokens": 408,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 30.11
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 3,
+    "tokens": 361,
+    "intent": "profile",
+    "decision": "answer",
+    "seconds": 21.89
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 16,
+    "tokens": 404,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 23.44
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 9,
+    "tokens": 401,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 24.64
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 11,
+    "tokens": 468,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 27.78
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 2,
+    "tokens": 366,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 19.45
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 11,
+    "tokens": 494,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 27.91
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 4,
+    "tokens": 356,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 21.61
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 7,
+    "tokens": 400,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 17.47
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 10,
+    "tokens": 426,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 20.27
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 17,
+    "tokens": 412,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 21.42
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 13,
+    "tokens": 395,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 25.42
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 8,
+    "tokens": 415,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 27.56
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 13,
+    "tokens": 417,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 29.97
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 10,
+    "tokens": 411,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 28.2
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 1,
+    "case": 18,
+    "tokens": 457,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 30.05
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 18,
+    "tokens": 395,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 28.53
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 3,
+    "tokens": 372,
+    "intent": "profile",
+    "decision": "answer",
+    "seconds": 26.28
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 9,
+    "tokens": 405,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 29.28
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "repeat": 2,
+    "case": 14,
+    "tokens": 387,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 24.73
+  }
+]

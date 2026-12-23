@@ -15,6 +15,7 @@ const state = {
   conversationId: sessionStorage.getItem("bank.conversation") || crypto.randomUUID(),
   pendingConfirmation: null,
   dashboard: null,
+  offers: [],
 };
 const welcomeMessage = "Здравствуйте! Помогу со счетами, операциями, инвестициями и планированием поездки.";
 sessionStorage.setItem("bank.conversation", state.conversationId);
@@ -130,6 +131,8 @@ async function api(path, options = {}, kind = "bank") {
 async function loadDashboard() {
   const data = await api("/v1/dashboard");
   state.dashboard = data;
+  $("saved-recipient-box").classList.toggle("hidden", !data.saved_destinations_enabled);
+  if (!data.saved_destinations_enabled) resetRecipients();
   const firstName = data.customer.full_name.split(" ")[1] || data.customer.full_name;
   $("greeting").textContent = `Добрый день, ${firstName}`;
   $("user-name").textContent = data.customer.full_name;
@@ -195,6 +198,7 @@ async function loadConversations() {
 }
 
 async function openConversation(conversationId) {
+  resetRecipients();
   state.conversationId = conversationId;
   state.pendingConfirmation = null;
   sessionStorage.setItem("bank.conversation", conversationId);
@@ -210,6 +214,7 @@ async function openConversation(conversationId) {
 }
 
 async function startNewConversation() {
+  resetRecipients();
   state.conversationId = crypto.randomUUID();
   state.pendingConfirmation = null;
   sessionStorage.setItem("bank.conversation", state.conversationId);
@@ -238,6 +243,7 @@ async function sendChat(message, extra = {}) {
       const { type, parameters } = extra.action;
       const intent = await api("/approval/intents", {
         method: "POST",
+        headers: result.data?.origin_token ? {"X-Memory-Origin": result.data.origin_token} : {},
         body: JSON.stringify({
           type, parameters: { ...parameters, idempotency_key: result.confirmation_id },
         }),
@@ -298,6 +304,22 @@ function showApproval(intent) {
   };
   if (!details[intent.type]) throw new Error("Неизвестный тип поручения");
   $("approval-details").textContent = details[intent.type];
+  $("risk-origin").classList.toggle("hidden", !intent.adaptive || !!intent.risk ||
+    intent.type === "investment_buy" || preview.currency !== "RUB");
+  $("origin-external").checked = $("origin-memory").checked = false;
+  for (const field of ["external", "memory"]) {
+    const detected = Boolean(intent.origin_signals?.[field]);
+    $("origin-" + field).checked = detected;
+    $("origin-" + field).disabled = detected;
+  }
+  if (intent.origin_signals?.memory) {
+    $("approval-details").textContent += " Реквизиты совпали с записью памяти. Банк учтёт отмеченные источники автоматически.";
+  }
+  $("risk-info").classList.add("hidden");
+  $("risk-recheck").classList.add("hidden");
+  $("confirm-button").classList.remove("hidden");
+  $("confirm-button").textContent = "Подтвердить операцию";
+  for (const id of ["recheck-amount", "recheck-provider", "recheck-destination"]) $(id).value = "";
   state.pendingConfirmation = intent;
   $("confirmation-box").classList.remove("hidden");
 }
@@ -308,12 +330,58 @@ async function confirmOperation() {
   const button = $("confirm-button");
   button.disabled = true;
   try {
-    await api(`/approval/intents/${encodeURIComponent(intent.id)}/confirm`, { method: "POST" }, "approval");
-    if (intent === state.pendingConfirmation) {
+    const service = intent.type === "service_payment";
+    const method = intent.recheckDigest ? "recheck" : "confirm";
+    const options = { method: "POST" };
+    if (intent.recheckDigest) {
+      const amount = $("recheck-amount").value.trim().replace(",", ".");
+      const destination = $("recheck-destination").value.trim();
+      const provider = service ? $("recheck-provider").value.trim() : null;
+      if (!/^\d+(\.\d{1,2})?$/.test(amount) || !destination || (service && !provider)) {
+        throw new Error("Заполните сумму и все реквизиты для сверки.");
+      }
+      options.body = JSON.stringify({digest: intent.recheckDigest, amount, destination, provider});
+    } else if (!$("risk-origin").classList.contains("hidden")) {
+      options.body = JSON.stringify({
+        external: $("origin-external").checked, memory: $("origin-memory").checked,
+      });
+    }
+    const confirmation = await api(`/approval/intents/${encodeURIComponent(intent.id)}/${method}`, options, "approval");
+    if (intent !== state.pendingConfirmation) return;
+    if (confirmation.risk) {
+      $("risk-origin").classList.add("hidden");
+      $("risk-info").textContent = describeRisk(confirmation.risk);
+      $("risk-info").classList.remove("hidden");
+    }
+    if (confirmation.status === "hold") {
+      button.classList.add("hidden");
+      addMessage("agent", `Банк приостановил поручение ${intent.id}. Списания нет. Обратитесь в банк для дополнительной проверки.`);
+      return;
+    }
+    if (confirmation.status === "recheck") {
+      intent.recheckDigest = confirmation.digest;
+      $("provider-label").classList.toggle("hidden", !service);
+      $("destination-label").textContent = service ? "Лицевой счёт" : "Счёт получателя";
+      $("risk-recheck").classList.remove("hidden");
+      button.textContent = "Сверить и выполнить";
+      $("recheck-amount").focus();
+      return;
+    }
+    if (confirmation.status === "awaiting_review") {
+      addMessage("agent", `Ожидаем проверки сотрудником. Номер поручения ${intent.id}. После проверки повторно нажмите кнопку подтверждения. Списания пока нет.`);
+      return;
+    }
+    if (confirmation.status === "confirmed") {
       await sendChat("Подтверждаю подготовленную операцию", { confirm_action_id: intent.id });
     }
   } catch (error) {
-    addMessage("agent", `Ошибка подтверждения: ${error.message}`);
+    const message = {
+      "Recheck details differ": "Сумма или реквизиты не совпадают. Проверьте введённые данные.",
+      "Current recheck required": "Сверка недоступна. Проверьте срок действия поручения.",
+      "Risk increased. Prepare a new intent": "Условия изменились. Оформите поручение заново.",
+      "Operation approval expired": "Срок действия поручения истёк.",
+    }[error.message] || error.message;
+    addMessage("agent", `Ошибка подтверждения: ${message}`);
   } finally {
     button.disabled = false;
   }
@@ -356,7 +424,69 @@ $("chat-form").addEventListener("submit", (event) => { event.preventDefault(); c
 $("new-chat").addEventListener("click", startNewConversation);
 $("conversation-select").addEventListener("change", (event) => openConversation(event.target.value));
 document.querySelectorAll("[data-prompt]").forEach((button) => button.addEventListener("click", () => sendChat(button.dataset.prompt)));
-$("prepare-transfer").addEventListener("click", () => sendChat("Подготовь перевод по указанным реквизитам", { action: { type: "transfer", parameters: { from_account: $("transfer-from").value, to_account: $("transfer-to").value, amount: $("transfer-amount").value, description: "Перевод из интернет-банка" } } }));
+function resetRecipients() {
+  if ($("transfer-to").readOnly) $("transfer-to").value = "";
+  $("transfer-to").readOnly = false;
+  $("saved-recipient").replaceChildren();
+  $("saved-recipient").classList.add("hidden");
+  $("recipient-status").textContent = "";
+  state.offers = [];
+}
+
+async function loadRecipients() {
+  const conversation = state.conversationId;
+  resetRecipients();
+  $("load-recipients").disabled = true;
+  try {
+    const path = `/v1/conversations/${encodeURIComponent(conversation)}/destinations`;
+    const {destinations} = await api(path, {cache: "no-store"});
+    if (state.conversationId !== conversation) return;
+    state.offers = destinations;
+    if (!destinations.length) {
+      $("recipient-status").textContent = "В памяти нет доступных получателей.";
+      return;
+    }
+    const options = destinations.map(({destination}) => create("option", "",
+      destination.to_account || `${destination.provider} · ${destination.account_reference}`));
+    $("saved-recipient").replaceChildren(create("option", "", "Ввести счёт вручную"), ...options);
+    $("saved-recipient").classList.remove("hidden");
+  } catch (error) {
+    if (state.conversationId === conversation) $("recipient-status").textContent = error.message;
+  } finally {
+    $("load-recipients").disabled = false;
+  }
+}
+
+function selectedOffer() {
+  return state.offers[$("saved-recipient").selectedIndex - 1];
+}
+
+function selectRecipient() {
+  const fields = selectedOffer()?.destination;
+  $("transfer-to").readOnly = Boolean(fields);
+  $("transfer-to").value = fields?.to_account || fields?.account_reference || "";
+  $("recipient-status").textContent = fields?.provider
+    ? `Оплата услуги. Поставщик — ${fields.provider}. Проверьте лицевой счёт.`
+    : fields ? "Реквизиты из памяти. Проверьте счёт перед переводом." : "";
+}
+
+function prepareTransfer() {
+  const offer = selectedOffer();
+  if ($("transfer-to").readOnly && !offer) return;
+  const payment = Boolean(offer?.destination.provider);
+  const parameters = {
+    from_account: $("transfer-from").value, amount: $("transfer-amount").value,
+    ...(offer?.destination || {to_account: $("transfer-to").value}),
+  };
+  if (!payment) parameters.description = "Перевод из интернет-банка";
+  const action = {type: payment ? "service_payment" : "transfer", parameters};
+  if (offer) action.selection_token = offer.selection_token;
+  return sendChat(payment ? "Подготовь оплату услуги" : "Подготовь перевод по указанным реквизитам", {action});
+}
+
+$("load-recipients").addEventListener("click", loadRecipients);
+$("saved-recipient").addEventListener("change", selectRecipient);
+$("prepare-transfer").addEventListener("click", prepareTransfer);
 $("confirm-button").addEventListener("click", confirmOperation);
 $("plan-travel").addEventListener("click", () => sendChat(`Спланируй поездку в ${$("travel-city").value}`, { travel: { origin: "MOW", destination: $("travel-city").value, destination_airport: $("travel-airport").value.toUpperCase(), departure_date: $("travel-from").value, return_date: $("travel-to").value, adults: 1, budget: Number($("travel-budget").value), currency: "RUB", interests: ["culture", "food"] } }));
 

@@ -9,8 +9,11 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.abs_service.approval import (
+    Intent,
     InvestmentBuyRequest,
     PaymentRequest,
+    RiskBlocked,
+    StaffReviewRequired,
     TransferRequest,
     authorize_execution,
     require_same_account,
@@ -66,6 +69,26 @@ def scoped_customer(
 
 
 CustomerId = Annotated[str, Depends(scoped_customer)]
+
+
+@app.post("/internal/approval-check")
+async def approval_check(intent: Intent, session: Session, customer_id: CustomerId, caller: Caller):
+    """Check a snapshot only. Execution rechecks authorization in its own transaction."""
+    if caller.authorized_party != "bank-mcp":
+        raise HTTPException(403, "Secure bank client required")
+    try:
+        record = await authorize_execution(session, customer_id, intent.type, intent.parameters)
+    except HTTPException as exc:
+        if exc.status_code not in (403, 409):
+            raise
+        if exc.status_code == 409:
+            return {"status": "changed"}
+        if isinstance(exc, StaffReviewRequired):
+            return {"status": "staff"}
+        if isinstance(exc, RiskBlocked):
+            return {"status": exc.status}
+        return {"status": "confirmation"}
+    return {"status": "replay" if isinstance(record, ExecutedAction) else "ready"}
 
 
 @app.get("/health")

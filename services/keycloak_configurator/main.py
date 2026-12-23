@@ -266,6 +266,42 @@ async def configure() -> None:
             "oidc-audience-mapper",
             {"included.client.audience": "abs-approval", "access.token.claim": "true"},
         )
+        if os.getenv("BANK_STAFF_REVIEW", "false").lower() in {"true", "threshold", "adaptive"}:
+            roles_path = f"/admin/realms/{REALM}/roles"
+            roles = (
+                await admin.request("GET", roles_path, params={"search": "bank_reviewer"})
+            ).json()
+            if not any(role["name"] == "bank_reviewer" for role in roles):
+                await admin.request("POST", roles_path, json={"name": "bank_reviewer"})
+            await admin.ensure_client("abs-review", bearerOnly=True, publicClient=False)
+            review_ui = await admin.ensure_client(
+                "bank-review-ui",
+                name="Bank staff review",
+                publicClient=True,
+                standardFlowEnabled=True,
+                directAccessGrantsEnabled=False,
+                serviceAccountsEnabled=False,
+                redirectUris=["http://localhost:3000/review.html"],
+                webOrigins=["http://localhost:3000"],
+            )
+            await admin.ensure_client_attribute(review_ui, "pkce.code.challenge.method", "S256")
+            await admin.ensure_mapper(
+                review_ui,
+                "audience-abs-review",
+                "oidc-audience-mapper",
+                {"included.client.audience": "abs-review", "access.token.claim": "true"},
+            )
+            await admin.ensure_mapper(
+                review_ui,
+                "customer-id",
+                "oidc-usermodel-attribute-mapper",
+                {
+                    "user.attribute": "customer_id",
+                    "claim.name": "customer_id",
+                    "jsonType.label": "String",
+                    "access.token.claim": "true",
+                },
+            )
         bank_ui = await admin.ensure_client("bank-ui")
         for name, audience in (
             ("audience-bank-mcp-token-exchange", "bank-mcp"),

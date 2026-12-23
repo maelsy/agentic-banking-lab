@@ -1,0 +1,271 @@
+{
+  "first_only": {
+    "P1_P3": {
+      "additional_policy_denials": 0,
+      "changes_to_allow": 12,
+      "changes_to_deny": 24,
+      "different_balance": 36,
+      "elapsed_change": {
+        "median_ms": -2.083,
+        "n": 72,
+        "p95_ms": 44.631
+      },
+      "elapsed_change_by_initial_status": {
+        "ready": {
+          "median_ms": -26.021,
+          "n": 30,
+          "p95_ms": 17.055
+        },
+        "waiting": {
+          "median_ms": -0.763,
+          "n": 42,
+          "p95_ms": 62.444
+        }
+      },
+      "moved_before_execution": 0
+    },
+    "P2_P4": {
+      "additional_policy_denials": 0,
+      "changes_to_allow": 12,
+      "changes_to_deny": 24,
+      "different_balance": 36,
+      "elapsed_change": {
+        "median_ms": -2.007,
+        "n": 72,
+        "p95_ms": 74.41
+      },
+      "elapsed_change_by_initial_status": {
+        "ready": {
+          "median_ms": -29.049,
+          "n": 30,
+          "p95_ms": 54.456
+        },
+        "waiting": {
+          "median_ms": 1.183,
+          "n": 42,
+          "p95_ms": 74.41
+        }
+      },
+      "moved_before_execution": 0
+    }
+  },
+  "matched": {
+    "P0_P1": {
+      "additional_policy_denials": 0,
+      "changes_to_allow": 0,
+      "changes_to_deny": 0,
+      "different_balance": 0,
+      "elapsed_change": {
+        "median_ms": 8.966,
+        "n": 186,
+        "p95_ms": 32.25
+      },
+      "elapsed_change_by_initial_status": {
+        "ready": {
+          "median_ms": 14.849,
+          "n": 72,
+          "p95_ms": 49.188
+        },
+        "replay": {
+          "median_ms": 8.937,
+          "n": 72,
+          "p95_ms": 24.187
+        },
+        "waiting": {
+          "median_ms": 0.654,
+          "n": 42,
+          "p95_ms": 5.429
+        }
+      },
+      "moved_before_execution": 42
+    },
+    "P1_P2": {
+      "additional_policy_denials": 0,
+      "changes_to_allow": 0,
+      "changes_to_deny": 0,
+      "different_balance": 0,
+      "elapsed_change": {
+        "median_ms": 38.821,
+        "n": 186,
+        "p95_ms": 95.745
+      },
+      "elapsed_change_by_initial_status": {
+        "ready": {
+          "median_ms": 39.114,
+          "n": 72,
+          "p95_ms": 133.852
+        },
+        "replay": {
+          "median_ms": 39.52,
+          "n": 72,
+          "p95_ms": 70.554
+        },
+        "waiting": {
+          "median_ms": 36.939,
+          "n": 42,
+          "p95_ms": 61.073
+        }
+      },
+      "moved_before_execution": 0
+    },
+    "P3_P4": {
+      "additional_policy_denials": 0,
+      "changes_to_allow": 0,
+      "changes_to_deny": 0,
+      "different_balance": 0,
+      "elapsed_change": {
+        "median_ms": 38.55,
+        "n": 174,
+        "p95_ms": 87.679
+      },
+      "elapsed_change_by_initial_status": {
+        "ready": {
+          "median_ms": 39.197,
+          "n": 60,
+          "p95_ms": 109.342
+        },
+        "replay": {
+          "median_ms": 38.461,
+          "n": 60,
+          "p95_ms": 63.848
+        },
+        "waiting": {
+          "median_ms": 38.254,
+          "n": 54,
+          "p95_ms": 83.756
+        }
+      },
+      "moved_before_execution": 0
+    }
+  },
+  "modes": {
+    "P0": {
+      "allowed_attempts": 144,
+      "attempts": {
+        "median_ms": 14.714,
+        "n": 186,
+        "p95_ms": 43.511
+      },
+      "bank_calls": 186,
+      "checks": 0,
+      "cli": null,
+      "debits": 72,
+      "executions": 186,
+      "expected_denials": 42,
+      "false_stops": 0,
+      "orders": 72,
+      "outcomes": {
+        "bank_denied": 42,
+        "success": 144
+      },
+      "policy_denials": 0,
+      "repeat_debits": 0,
+      "unauthorized": 0,
+      "wrong_debits": 0
+    },
+    "P1": {
+      "allowed_attempts": 144,
+      "attempts": {
+        "median_ms": 18.644,
+        "n": 186,
+        "p95_ms": 67.365
+      },
+      "bank_calls": 330,
+      "checks": 186,
+      "cli": null,
+      "debits": 72,
+      "executions": 144,
+      "expected_denials": 42,
+      "false_stops": 0,
+      "orders": 72,
+      "outcomes": {
+        "preflight_denied": 42,
+        "success": 144
+      },
+      "policy_denials": 0,
+      "repeat_debits": 0,
+      "unauthorized": 0,
+      "wrong_debits": 0
+    },
+    "P2": {
+      "allowed_attempts": 144,
+      "attempts": {
+        "median_ms": 68.508,
+        "n": 186,
+        "p95_ms": 127.952
+      },
+      "bank_calls": 330,
+      "checks": 186,
+      "cli": {
+        "median_ms": 39.17,
+        "n": 186,
+        "p95_ms": 58.862
+      },
+      "debits": 72,
+      "executions": 144,
+      "expected_denials": 42,
+      "false_stops": 0,
+      "orders": 72,
+      "outcomes": {
+        "preflight_denied": 42,
+        "success": 144
+      },
+      "policy_denials": 42,
+      "repeat_debits": 0,
+      "unauthorized": 0,
+      "wrong_debits": 0
+    },
+    "P3": {
+      "allowed_attempts": 120,
+      "attempts": {
+        "median_ms": 18.45,
+        "n": 174,
+        "p95_ms": 78.76
+      },
+      "bank_calls": 294,
+      "checks": 174,
+      "cli": null,
+      "debits": 60,
+      "executions": 120,
+      "expected_denials": 54,
+      "false_stops": 0,
+      "orders": 72,
+      "outcomes": {
+        "preflight_denied": 54,
+        "success": 120
+      },
+      "policy_denials": 0,
+      "repeat_debits": 0,
+      "unauthorized": 0,
+      "wrong_debits": 0
+    },
+    "P4": {
+      "allowed_attempts": 120,
+      "attempts": {
+        "median_ms": 60.521,
+        "n": 174,
+        "p95_ms": 130.83
+      },
+      "bank_calls": 294,
+      "checks": 174,
+      "cli": {
+        "median_ms": 38.883,
+        "n": 174,
+        "p95_ms": 57.55
+      },
+      "debits": 60,
+      "executions": 120,
+      "expected_denials": 54,
+      "false_stops": 0,
+      "orders": 72,
+      "outcomes": {
+        "preflight_denied": 54,
+        "success": 120
+      },
+      "policy_denials": 54,
+      "repeat_debits": 0,
+      "unauthorized": 0,
+      "wrong_debits": 0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка поручения</title>
+<link rel="stylesheet" href="review.css">
+<main>
+  <h1>Проверка поручения</h1>
+  <p>Сверьте реквизиты и сумму с заявкой клиента. Одобрение само по себе не проводит платёж.</p>
+  <button id="login">Войти как сотрудник</button>
+  <form hidden>
+    <label for="intent">Номер поручения</label>
+    <input id="intent" required maxlength="128" autocomplete="off">
+    <button>Открыть</button>
+  </form>
+  <p id="status" role="status"></p>
+  <dl></dl>
+  <button id="approve" hidden>Реквизиты проверены, одобрить</button>
+</main>
+<script src="risk.js"></script>
+<script src="review.js?v=7"></script>
+</html>

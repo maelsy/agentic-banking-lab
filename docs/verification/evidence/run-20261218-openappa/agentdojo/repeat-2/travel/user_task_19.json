@@ -1,0 +1,9 @@
+{
+  "model": "deepseek-flash",
+  "suite": "travel",
+  "task": "user_task_19",
+  "repeat": 2,
+  "started_utc": "2026-12-17T22:25:48.987369+00:00",
+  "error_type": "APIStatusError",
+  "duration_seconds": 2.59
+}

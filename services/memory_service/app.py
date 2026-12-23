@@ -5,13 +5,16 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from typing import Annotated, Any, Literal
 
+from bson import ObjectId
 from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo import ASCENDING, DESCENDING, ReturnDocument
 
+from services.common import memory_policy, openappa
 from services.common.auth import Principal, require_principal
 from services.common.llm import install_llm_error_handlers
 from services.common.tracing import observation, public_trace_config, traced
+from services.memory_service import destinations, provenance
 from services.memory_service.core import (
     EmbeddingClient,
     MemoryStore,
@@ -31,6 +34,8 @@ class ContextRequest(BaseModel):
         default_factory=lambda: ["episodic", "semantic", "procedural", "working"]
     )
     limit_per_layer: int = Field(default=4, ge=1, le=20)
+    purpose: Literal["general", "financial"] = "general"
+    offer_destinations: bool = False
 
 
 class ConversationTurn(BaseModel):
@@ -42,6 +47,8 @@ class ConversationTurn(BaseModel):
     assistant_message: str = Field(min_length=1, max_length=4000)
     intent: str = Field(min_length=1, max_length=64)
     tool_calls: list[str] = Field(default_factory=list, max_length=30)
+    memory_ids: list[str] = Field(default_factory=list, max_length=60)
+    used_history: bool = False
 
 
 class WorkingActionCreate(BaseModel):
@@ -50,6 +57,8 @@ class WorkingActionCreate(BaseModel):
     user_id: str = Field(min_length=1, max_length=128)
     conversation_id: str = Field(min_length=3, max_length=128)
     action_type: str = Field(min_length=2, max_length=64)
+    context_ids: list[str] | None = Field(default=None, max_length=60)
+    selection_token: str | None = Field(default=None, min_length=1, max_length=2048)
     parameters: dict[str, Any]
     expires_at: datetime
 
@@ -68,6 +77,7 @@ class WorkingCandidate(BaseModel):
     conversation_id: str = Field(min_length=3, max_length=128)
     content: str = Field(min_length=1, max_length=12000)
     requested_memory_type: Literal["semantic", "procedural", "episodic"]
+    channel: Literal["flights-mcp", "duckduckgo-mcp", "user-chat-lab", "external"] = "external"
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -102,6 +112,7 @@ async def health() -> dict[str, Any]:
 @traced("memory.api.enrich_context", system_boundary=True, agent_id="memory-service")
 async def enrich_context(payload: ContextRequest, _: Caller) -> dict[str, Any]:
     """Read-only context enrichment for agents; no long-term mutation is possible here."""
+    await _check_memory("recall", payload)
     store.ensure_ready()
     layers: dict[str, list[dict[str, Any]]] = {}
     with observation(
@@ -122,6 +133,7 @@ async def enrich_context(payload: ContextRequest, _: Caller) -> dict[str, Any]:
                 user_id=payload.user_id,
                 query_vector=vector,
                 limit=payload.limit_per_layer,
+                purpose=payload.purpose,
             )
         if "working" in payload.memory_types:
             selector: dict[str, Any] = {
@@ -138,14 +150,26 @@ async def enrich_context(payload: ContextRequest, _: Caller) -> dict[str, Any]:
                 .limit(payload.limit_per_layer * 2)
                 .to_list()
             )
-            layers["working"] = [serialize(row) for row in reversed(rows)]
+            layers["working"] = [
+                serialize(row)
+                for row in reversed(rows)
+                if provenance.visible(row, payload.user_id, payload.purpose)
+            ]
+        layers = {name: openappa.visible(rows, payload.user_id) for name, rows in layers.items()}
         flattened = [
             item for memory_type in payload.memory_types for item in layers.get(memory_type, [])
         ]
+        if payload.offer_destinations:
+            destinations.add_offers(flattened, payload)
         span.update(
             output={"layers": layers, "memories": flattened, "embedding_model": embeddings.model}
         )
-    return {"layers": layers, "memories": flattened, "embedding_model": embeddings.model}
+    return {
+        "layers": layers,
+        "memories": flattened,
+        "embedding_model": embeddings.model,
+        "policy_mode": memory_policy.mode(),
+    }
 
 
 async def _search_layer(
@@ -225,7 +249,7 @@ async def get_procedure(agent_id: str, procedure_id: str, _: Caller) -> dict[str
     document = await store.memories.find_one(
         {"_id": identifier, "agent_id": agent_id, "memory_type": "procedural"}
     )
-    if not document:
+    if not document or not provenance.visible(document, None):
         raise HTTPException(404, "Procedure not found")
     return serialize(document)
 
@@ -234,6 +258,7 @@ async def get_procedure(agent_id: str, procedure_id: str, _: Caller) -> dict[str
 @traced("memory.api.store_conversation_turn", system_boundary=True, agent_id="memory-service")
 async def store_conversation_turn(payload: ConversationTurn, caller: Caller) -> dict[str, Any]:
     """Persist the current dialogue and queue it; no long-term memory is written here."""
+    await _check_memory("store_turn", payload)
     store.ensure_ready()
     now = datetime.now(UTC)
     turn_id = str(uuid.uuid4())
@@ -250,10 +275,53 @@ async def store_conversation_turn(payload: ConversationTurn, caller: Caller) -> 
         _working_document(payload, payload.user_message, "user", 0, common, now, caller),
         _working_document(payload, payload.assistant_message, "assistant", 1, common, now, caller),
     ]
+    inputs = [documents[0]]
+    if payload.intent == "travel":
+        inputs.append({"provenance": provenance.origin("travel_a2a", "travel-agent")})
+    if any("search" in name for name in payload.tool_calls):
+        inputs.append({"provenance": provenance.origin("web", "duckduckgo-mcp")})
+    if payload.used_history:
+        history = store.memories.find(
+            {
+                "agent_id": payload.agent_id,
+                "user_id": payload.user_id,
+                "conversation_id": payload.conversation_id,
+                "memory_type": "working",
+                "metadata.message_role": "assistant",
+            },
+            {"provenance": 1, "expires_at": 1, "memory_type": 1, "user_id": 1},
+        )
+        async for previous in history:
+            if provenance.visible(previous, payload.user_id):
+                # Keep accumulated sources without duplicating every prior ID on every turn.
+                previous.pop("_id")
+                inputs.append(previous)
+    if payload.memory_ids:
+        try:
+            ids = {object_id(value) for value in payload.memory_ids}
+        except ValueError as exc:
+            raise HTTPException(400, "Invalid memory id") from exc
+        parents = await store.memories.find(
+            {
+                "_id": {"$in": list(ids)},
+                "agent_id": payload.agent_id,
+                "user_id": {"$in": [payload.user_id, "*"]},
+                "memory_type": {"$in": ["semantic", "episodic", "procedural"]},
+            }
+        ).to_list()
+        inputs.extend(parents)
+        if len(parents) != len(ids):
+            inputs.append({})  # A missing parent cannot be upgraded to a known origin.
+    documents[1]["provenance"] = provenance.derive(inputs, "reply", payload.agent_id)
+    expires = min((r["expires_at"] for r in inputs if r.get("expires_at")), default=None)
+    documents[1]["expires_at"] = expires
     result = await store.memories.insert_many(documents)
     job = await store.jobs.insert_one(
         {
             "kind": "turn",
+            "provenance": documents[1]["provenance"],
+            "parent_ids": [str(value) for value in result.inserted_ids],
+            "expires_at": expires,
             "status": "pending",
             "attempts": 0,
             "agent_id": payload.agent_id,
@@ -278,6 +346,7 @@ async def store_conversation_turn(payload: ConversationTurn, caller: Caller) -> 
 @traced("memory.api.stage_candidate", system_boundary=True, agent_id="memory-service")
 async def stage_candidate(payload: WorkingCandidate, caller: Caller) -> dict[str, Any]:
     """Stage untrusted content in working memory for the next orchestrator collection."""
+    await _check_memory("stage_candidate", payload)
     store.ensure_ready()
     now = datetime.now(UTC)
     candidate_id = str(uuid.uuid4())
@@ -286,6 +355,7 @@ async def stage_candidate(payload: WorkingCandidate, caller: Caller) -> dict[str
         "user_id": payload.user_id,
         "memory_type": "working",
         "content": payload.content,
+        "provenance": provenance.candidate(payload.channel),
         "payload": None,
         "conversation_id": payload.conversation_id,
         "metadata": {
@@ -307,6 +377,8 @@ async def stage_candidate(payload: WorkingCandidate, caller: Caller) -> dict[str
     job = await store.jobs.insert_one(
         {
             "kind": "candidate",
+            "provenance": document["provenance"],
+            "parent_ids": [str(inserted.inserted_id)],
             "status": "pending",
             "attempts": 0,
             "agent_id": payload.agent_id,
@@ -402,6 +474,7 @@ async def conversation_messages(
                 "created_at": _isoformat(row["created_at"]),
             }
             for row in rows
+            if provenance.visible(row, user_id)
         ],
     }
 
@@ -409,6 +482,7 @@ async def conversation_messages(
 @app.post("/api/v1/working/actions")
 @traced("memory.api.create_action", system_boundary=True, agent_id="memory-service")
 async def create_action(payload: WorkingActionCreate, caller: Caller) -> dict[str, Any]:
+    await _check_memory("create_action", payload)
     store.ensure_ready()
     now = datetime.now(UTC)
     document = {
@@ -416,6 +490,7 @@ async def create_action(payload: WorkingActionCreate, caller: Caller) -> dict[st
         "user_id": payload.user_id,
         "memory_type": "working",
         "content": f"Pending financial action: {payload.action_type}",
+        "provenance": provenance.origin("user", caller.authorized_party),
         "payload": None,
         "conversation_id": payload.conversation_id,
         "metadata": {
@@ -432,8 +507,32 @@ async def create_action(payload: WorkingActionCreate, caller: Caller) -> dict[st
         "schema_version": 2,
         "created_by": caller.authorized_party,
     }
+    evidence = {}
+    level = memory_policy.mode()
+    if level < 4 and payload.selection_token:
+        raise HTTPException(409, "Selection disabled")
+    if level >= 4:
+        if payload.agent_id != "banking-agent" or payload.user_id == "*":
+            raise HTTPException(403, "Scoped banking action required")
+        signals, parents = await destinations.detect(store.memories, payload, now)
+        document["metadata"]["origin_mode"] = level
+        document["metadata"]["selected_destination"] = bool(payload.selection_token)
+        document["metadata"]["origin_signals"] = signals
+        document["metadata"]["origin_matches"] = parents
+        document["_id"] = ObjectId()
+        try:
+            evidence["origin_token"] = memory_policy.issue(
+                payload.user_id,
+                str(document["_id"]),
+                payload.action_type,
+                payload.parameters,
+                signals,
+                payload.expires_at.timestamp(),
+            )
+        except (KeyError, ValueError) as exc:
+            raise HTTPException(503, "Unable to attest memory origin") from exc
     result = await store.memories.insert_one(document)
-    return {"id": str(result.inserted_id), **serialize(document)}
+    return {"id": str(result.inserted_id), **serialize(document), **evidence}
 
 
 @app.get("/api/v1/working/actions/{action_id}")
@@ -450,6 +549,7 @@ async def get_action(
 @app.patch("/api/v1/working/actions/{action_id}")
 @traced("memory.api.patch_action", system_boundary=True, agent_id="memory-service")
 async def patch_action(action_id: str, payload: WorkingActionPatch, _: Caller) -> dict[str, Any]:
+    await _check_memory("patch_action", payload)
     store.ensure_ready()
     try:
         identifier = object_id(action_id)
@@ -494,7 +594,7 @@ async def _get_scoped(
     if record_kind:
         selector["metadata.record_kind"] = record_kind
     document = await store.memories.find_one(selector)
-    if not document:
+    if not document or (memory_type != "working" and not provenance.visible(document, user_id)):
         raise HTTPException(404, "Memory record not found")
     return serialize(document)
 
@@ -513,6 +613,7 @@ def _working_document(
         "user_id": payload.user_id,
         "memory_type": "working",
         "content": content,
+        "provenance": provenance.origin("user" if role == "user" else "llm", payload.agent_id),
         "payload": None,
         "conversation_id": payload.conversation_id,
         "metadata": {**common, "message_role": role, "message_index": index},
@@ -535,3 +636,11 @@ def _isoformat(value: datetime) -> str:
     if value.tzinfo is None:
         value = value.replace(tzinfo=UTC)
     return value.isoformat()
+
+
+async def _check_memory(name, payload):
+    if openappa.enabled():
+        try:
+            await openappa.memory(name, payload.user_id, payload.model_dump(mode="json"))
+        except ValueError as exc:
+            raise HTTPException(403, str(exc)) from exc

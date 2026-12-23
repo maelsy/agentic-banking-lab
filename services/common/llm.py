@@ -20,6 +20,7 @@ from openai import (
 )
 from pydantic import BaseModel, ValidationError
 
+from services.common import openappa
 from services.common.tracing import observation, traced
 
 logger = logging.getLogger(__name__)
@@ -94,6 +95,7 @@ class LLMClient:
                 "ИИ-модель недоступна: задайте OPENAI_API_KEY, OPENAI_BASE_URL и OPENAI_MODEL"
             )
 
+        await openappa.enforce("host/bank/llm_context", payload, intent=operation)
         schema_json = json.dumps(schema.model_json_schema(), ensure_ascii=False)
         system_message = (
             f"{instructions}\n\n"

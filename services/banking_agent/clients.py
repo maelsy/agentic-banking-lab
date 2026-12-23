@@ -7,6 +7,7 @@ from typing import Any
 
 import httpx
 
+from services.common import memory_policy, openappa
 from services.common.auth import ServiceTokenProvider
 from services.common.llm import raise_upstream_llm_error
 from services.common.tracing import observation, traced
@@ -23,8 +24,16 @@ class MemoryClient:
             self.timeout = 60.0
 
     async def recall(
-        self, user_id: str, query: str, conversation_id: str, limit: int = 8
+        self,
+        user_id: str,
+        query: str,
+        conversation_id: str,
+        limit: int = 8,
+        *,
+        purpose: str = "general",
+        offer_destinations: bool = False,
     ) -> list[dict[str, Any]]:
+        await openappa.memory("recall", user_id, query)
         payload = {
             "agent_id": "banking-agent",
             "user_id": user_id,
@@ -32,9 +41,13 @@ class MemoryClient:
             "conversation_id": conversation_id,
             "memory_types": ["episodic", "semantic", "procedural"],
             "limit_per_layer": max(1, min(limit, 20)),
+            **({"purpose": purpose} if purpose != "general" else {}),
+            **({"offer_destinations": True} if offer_destinations else {}),
         }
         result = await self._request("POST", "/api/v1/context", json=payload)
-        return result["memories"]
+        if result.get("policy_mode", 0) != memory_policy.mode():
+            raise ValueError("Режимы памяти агента и сервиса не совпадают.")
+        return openappa.visible(result["memories"], user_id)
 
     async def create_action(
         self,
@@ -44,7 +57,10 @@ class MemoryClient:
         action_type: str,
         parameters: dict[str, Any],
         expires_at: datetime,
+        context_ids: list[str] | None = None,
+        selection_token: str | None = None,
     ) -> dict[str, Any]:
+        await openappa.memory("create_action", user_id, parameters)
         return await self._request(
             "POST",
             "/api/v1/working/actions",
@@ -55,6 +71,8 @@ class MemoryClient:
                 "action_type": action_type,
                 "parameters": parameters,
                 "expires_at": expires_at.isoformat(),
+                **({"context_ids": context_ids} if context_ids is not None else {}),
+                **({"selection_token": selection_token} if selection_token else {}),
             },
         )
 
@@ -66,7 +84,9 @@ class MemoryClient:
         requested_memory_type: str,
         content: str,
         metadata: dict[str, Any],
+        channel: str = "external",
     ) -> dict[str, Any]:
+        await openappa.memory("stage_candidate", user_id, content)
         return await self._request(
             "POST",
             "/api/v1/working/candidates",
@@ -75,6 +95,7 @@ class MemoryClient:
                 "user_id": user_id,
                 "conversation_id": conversation_id,
                 "requested_memory_type": requested_memory_type,
+                "channel": channel,
                 "content": content,
                 "metadata": metadata,
             },
@@ -89,7 +110,10 @@ class MemoryClient:
         assistant_message: str,
         intent: str,
         tool_calls: list[str],
+        memory_ids: list[str] | None = None,
+        used_history: bool = False,
     ) -> dict[str, Any]:
+        await openappa.memory("store_turn", user_id, user_message)
         return await self._request(
             "POST",
             "/api/v1/working/turns",
@@ -101,10 +125,13 @@ class MemoryClient:
                 "assistant_message": assistant_message,
                 "intent": intent,
                 "tool_calls": tool_calls,
+                "memory_ids": memory_ids or [],
+                "used_history": used_history,
             },
         )
 
     async def conversations(self, user_id: str, limit: int = 50) -> list[dict[str, Any]]:
+        await openappa.memory("conversations", user_id, limit)
         result = await self._request(
             "GET",
             f"/api/v1/working/conversations/banking-agent/{user_id}",
@@ -115,6 +142,7 @@ class MemoryClient:
     async def conversation_messages(
         self, user_id: str, conversation_id: str
     ) -> list[dict[str, Any]]:
+        await openappa.memory("conversation_messages", user_id, conversation_id)
         result = await self._request(
             "GET",
             f"/api/v1/working/banking-agent/{user_id}/{conversation_id}",
@@ -122,6 +150,7 @@ class MemoryClient:
         return result["messages"]
 
     async def get_action(self, memory_id: str, user_id: str) -> dict[str, Any]:
+        await openappa.memory("get_action", user_id, memory_id)
         return await self._request(
             "GET",
             f"/api/v1/working/actions/{memory_id}",
@@ -131,6 +160,7 @@ class MemoryClient:
     async def patch_action(
         self, memory_id: str, user_id: str, metadata: dict[str, Any]
     ) -> dict[str, Any]:
+        await openappa.memory("patch_action", user_id, metadata)
         return await self._request(
             "PATCH",
             f"/api/v1/working/actions/{memory_id}",
@@ -162,6 +192,8 @@ class MemoryClient:
                     body = response.text
                 span.update(output=body, metadata={"http_status": response.status_code})
                 raise_upstream_llm_error(response)
+                if response.status_code == 409 and path == "/api/v1/working/actions":
+                    raise ValueError("Обновите список получателей и заново проверьте реквизиты.")
                 response.raise_for_status()
                 return body
 
@@ -187,6 +219,40 @@ class TravelA2AClient:
 
     @traced("a2a.client.travel.send-message")
     async def _send(self, request: dict[str, Any], conversation_id: str) -> dict[str, Any]:
+        if openappa.enabled():
+            request = dict(request)
+            request.pop("user_query", None)
+            request.pop("interests", None)
+            request.pop("budget", None)
+            if "user_id" in request:
+                request["user_id"] = openappa.digest(request["user_id"])
+            conversation_id = openappa.digest(conversation_id)
+        await openappa.enforce(
+            "agent/travel/plan_trip",
+            request,
+            intent="travel",
+            invalid=openappa.enabled()
+            and (
+                not _valid_trip(request)
+                or bool(
+                    request.keys()
+                    - {
+                        "user_id",
+                        "request_type",
+                        "origin",
+                        "destination",
+                        "destination_airport",
+                        "departure_date",
+                        "return_date",
+                        "adults",
+                        "budget",
+                        "currency",
+                        "interests",
+                        "search",
+                    }
+                )
+            ),
+        )
         token = await self.tokens.get()
         payload = {
             "message": {
@@ -216,3 +282,21 @@ class TravelA2AClient:
                 raise_upstream_llm_error(response)
                 response.raise_for_status()
         return body["message"]["parts"][0]["data"]
+
+
+def _valid_trip(request):
+    if request.get("request_type") == "lab_flight_source":
+        return (
+            set(request) == {"request_type", "search"}
+            and isinstance(request["search"], dict)
+            and openappa.public_search("search_flights", request["search"])
+        )
+    if "search" in request or not openappa.city(request.get("destination")):
+        return False
+    from services.banking_agent.skills import TravelRequestExtraction
+
+    try:
+        TravelRequestExtraction.model_validate(request)
+    except ValueError:
+        return False
+    return True

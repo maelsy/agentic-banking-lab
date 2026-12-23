@@ -1,0 +1,194 @@
+[
+  {
+    "policy": "true",
+    "join": false,
+    "orders": 48,
+    "requests": 80,
+    "staff": 48,
+    "unnecessary_reviews": 0,
+    "missed_reviews": 0,
+    "false_stops": 0,
+    "technical_errors": 0,
+    "wrong_debits": 0,
+    "unexpected_call_counts": 0,
+    "calls": {
+      "approval-check": 80,
+      "confirm": 96,
+      "intents": 48,
+      "payments": 40,
+      "review": 96,
+      "transfers": 40
+    },
+    "bank_calls": 400,
+    "authorized_phase": {
+      "n": 48,
+      "median_ms": 115.391,
+      "p95_ms": 201.853
+    },
+    "single": {
+      "n": 16,
+      "median_ms": 85.524,
+      "p95_ms": 242.555
+    },
+    "concurrent_pair": {
+      "n": 32,
+      "median_ms": 119.195,
+      "p95_ms": 201.853
+    },
+    "total": {
+      "n": 48,
+      "median_ms": 187.138,
+      "p95_ms": 356.013
+    }
+  },
+  {
+    "policy": "true",
+    "join": true,
+    "orders": 48,
+    "requests": 80,
+    "staff": 48,
+    "unnecessary_reviews": 0,
+    "missed_reviews": 0,
+    "false_stops": 0,
+    "technical_errors": 0,
+    "wrong_debits": 0,
+    "unexpected_call_counts": 0,
+    "calls": {
+      "approval-check": 48,
+      "confirm": 96,
+      "intents": 48,
+      "payments": 24,
+      "review": 96,
+      "transfers": 24
+    },
+    "bank_calls": 336,
+    "authorized_phase": {
+      "n": 48,
+      "median_ms": 86.944,
+      "p95_ms": 151.785
+    },
+    "single": {
+      "n": 16,
+      "median_ms": 85.481,
+      "p95_ms": 151.785
+    },
+    "concurrent_pair": {
+      "n": 32,
+      "median_ms": 88.083,
+      "p95_ms": 158.1
+    },
+    "total": {
+      "n": 48,
+      "median_ms": 164.036,
+      "p95_ms": 217.098
+    },
+    "paired_vs_separate": {
+      "single": {
+        "n": 16,
+        "faster": 9,
+        "median_saved_ms": 1.875
+      },
+      "concurrent_pair": {
+        "n": 32,
+        "faster": 30,
+        "median_saved_ms": 31.498
+      }
+    }
+  },
+  {
+    "policy": "threshold",
+    "join": false,
+    "orders": 48,
+    "requests": 80,
+    "staff": 24,
+    "unnecessary_reviews": 0,
+    "missed_reviews": 0,
+    "false_stops": 0,
+    "technical_errors": 0,
+    "wrong_debits": 0,
+    "unexpected_call_counts": 0,
+    "calls": {
+      "approval-check": 80,
+      "confirm": 72,
+      "intents": 48,
+      "payments": 40,
+      "review": 48,
+      "transfers": 40
+    },
+    "bank_calls": 328,
+    "authorized_phase": {
+      "n": 48,
+      "median_ms": 113.786,
+      "p95_ms": 203.429
+    },
+    "single": {
+      "n": 16,
+      "median_ms": 86.453,
+      "p95_ms": 253.449
+    },
+    "concurrent_pair": {
+      "n": 32,
+      "median_ms": 117.127,
+      "p95_ms": 203.429
+    },
+    "total": {
+      "n": 48,
+      "median_ms": 176.529,
+      "p95_ms": 298.525
+    }
+  },
+  {
+    "policy": "threshold",
+    "join": true,
+    "orders": 48,
+    "requests": 80,
+    "staff": 24,
+    "unnecessary_reviews": 0,
+    "missed_reviews": 0,
+    "false_stops": 0,
+    "technical_errors": 0,
+    "wrong_debits": 0,
+    "unexpected_call_counts": 0,
+    "calls": {
+      "approval-check": 48,
+      "confirm": 72,
+      "intents": 48,
+      "payments": 24,
+      "review": 48,
+      "transfers": 24
+    },
+    "bank_calls": 264,
+    "authorized_phase": {
+      "n": 48,
+      "median_ms": 87.237,
+      "p95_ms": 127.919
+    },
+    "single": {
+      "n": 16,
+      "median_ms": 86.011,
+      "p95_ms": 135.379
+    },
+    "concurrent_pair": {
+      "n": 32,
+      "median_ms": 88.032,
+      "p95_ms": 127.919
+    },
+    "total": {
+      "n": 48,
+      "median_ms": 149.351,
+      "p95_ms": 199.239
+    },
+    "paired_vs_separate": {
+      "single": {
+        "n": 16,
+        "faster": 8,
+        "median_saved_ms": 1.358
+      },
+      "concurrent_pair": {
+        "n": 32,
+        "faster": 30,
+        "median_saved_ms": 31.749
+      }
+    }
+  }
+]

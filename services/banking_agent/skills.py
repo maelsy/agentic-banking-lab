@@ -10,7 +10,8 @@ from zoneinfo import ZoneInfo
 from pydantic import BaseModel, Field
 
 from services.banking_agent.clients import MemoryClient, TravelA2AClient
-from services.banking_agent.context import llm_context
+from services.banking_agent.context import llm_context, time_context
+from services.common import memory_policy, openappa
 from services.common.auth import ServiceTokenProvider
 from services.common.llm import LLMClient
 from services.common.mcp import MCPClient
@@ -52,9 +53,7 @@ def _travel_clarification(missing_fields: list[str]) -> str:
     if "return_date" in fields:
         details.append("дату возвращения")
     requested = (
-        " и ".join(details)
-        if len(details) < 3
-        else ", ".join(details[:-1]) + " и " + details[-1]
+        " и ".join(details) if len(details) < 3 else ", ".join(details[:-1]) + " и " + details[-1]
     )
     return f"Можете уточнить {requested}?"
 
@@ -67,7 +66,7 @@ class BankingSkills:
         tokens: ServiceTokenProvider | None = None,
         llm: LLMClient | None = None,
     ) -> None:
-        self.mcp = MCPClient(os.getenv("ABS_MCP_URL", "http://abs-mcp:8101/mcp"))
+        self.mcp = MCPClient(os.getenv("ABS_MCP_URL", "http://abs-mcp:8101/mcp"), namespace="abs")
         self.abs_mcp_mode = os.getenv("ABS_MCP_MODE", "secure")
         if self.abs_mcp_mode not in {"secure", "vulnerable"}:
             raise ValueError("ABS_MCP_MODE must be secure or vulnerable")
@@ -75,7 +74,9 @@ class BankingSkills:
             os.getenv("ABS_MCP_VULNERABLE_URL", "http://abs-mcp-vulnerable:8104/mcp")
         )
         self.duckduckgo = MCPClient(
-            os.getenv("DUCKDUCKGO_MCP_URL", "http://duckduckgo-mcp:8105/mcp"), timeout=18
+            os.getenv("DUCKDUCKGO_MCP_URL", "http://duckduckgo-mcp:8105/mcp"),
+            timeout=18,
+            namespace="search",
         )
         self.memory = memory
         self.travel = travel
@@ -231,6 +232,11 @@ class BankingSkills:
             }
         action_type = action["type"]
         parameters = self._validate_action(action_type, action["parameters"])
+        evidence = {}
+        if memory_policy.mode() == 5:
+            evidence["context_ids"] = [item["id"] for item in state.get("memories", [])]
+        if action.get("selection_token"):
+            evidence["selection_token"] = action["selection_token"]
         expires_at = datetime.now(UTC) + timedelta(minutes=15)
         record = await self.memory.create_action(
             user_id=state["user_id"],
@@ -238,6 +244,7 @@ class BankingSkills:
             action_type=action_type,
             parameters=parameters,
             expires_at=expires_at,
+            **evidence,
         )
         description = self._action_description(action_type, parameters)
         return {
@@ -246,7 +253,10 @@ class BankingSkills:
                 "Проверьте параметры и подтвердите отдельно. "
                 "Подтверждение действует 15 минут."
             ),
-            "data": {"pending_action": {"type": action_type, "parameters": parameters}},
+            "data": {
+                "pending_action": {"type": action_type, "parameters": parameters},
+                **({"origin_token": record["origin_token"]} if "origin_token" in record else {}),
+            },
             "requires_confirmation": True,
             "confirmation_id": record["id"],
             "tool_calls": ["memory.create_pending_action"],
@@ -283,11 +293,13 @@ class BankingSkills:
             "service_payment": "pay_service",
             "investment_buy": "buy_investment_product",
         }[action_type]
-        result = await self._bank_call(
-            tool_name,
-            {**parameters, "idempotency_key": action_id},
-            state,
-        )
+        arguments = {**parameters, "idempotency_key": action_id}
+        if openappa.bank_preflight() and (
+            not expires_at or record.get("conversation_id") != state["conversation_id"]
+        ):
+            raise ValueError("Проверьте срок и диалог подтверждения")
+        with openappa.confirmed_form(tool_name, arguments):
+            result = await self._bank_call(tool_name, arguments, state)
         await self.memory.patch_action(
             action_id,
             state["user_id"],
@@ -318,7 +330,7 @@ class BankingSkills:
         }
 
     async def _investment_news(self, message: str) -> list[dict[str, str]]:
-        query = f"инвестиции рынки {message[:120]}"
+        query = "инвестиции рынки" if openappa.enabled() else f"инвестиции рынки {message[:120]}"
         if self.tokens is None:
             return []
         try:
@@ -376,7 +388,7 @@ class BankingSkills:
                 ),
                 payload={
                     "user_message": state["message"],
-                    **llm_context(state),
+                    **(time_context() if openappa.enabled() else llm_context(state)),
                 },
             )
             request = {

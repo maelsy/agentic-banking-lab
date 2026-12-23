@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from services.banking_agent.skills import BankingSkills
+from services.banking_agent.skills import BANK_TIMEZONE, BankingSkills
 
 
 class FakeMCP:
@@ -20,8 +20,10 @@ class FakeMCP:
 
 @pytest.mark.asyncio
 async def test_operations_calculates_current_month_outgoing_totals() -> None:
-    now = datetime.now(UTC)
-    previous_month = now.replace(day=1) - timedelta(days=1)
+    now = datetime.now(BANK_TIMEZONE)
+    previous_month = (
+        now.replace(day=1, hour=0, minute=0, second=0, microsecond=0) - timedelta(seconds=1)
+    ).astimezone(UTC)
     operations = [
         {
             "direction": "outgoing",

@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#ffffff" />
     <title>Интернет-банк</title>
-    <link rel="stylesheet" href="/styles.css?v=4" />
+    <link rel="stylesheet" href="/styles.css?v=7" />
   </head>
   <body>
     <div id="login-view" class="login-view">
@@ -92,11 +92,28 @@
         <div id="confirmation-box" class="confirmation-box hidden">
           <strong>Требуется подтверждение</strong>
           <p id="approval-details"></p>
+          <div id="risk-origin" class="hidden">
+            <p>Если применимо, отметьте источник реквизитов.</p>
+            <label><input type="checkbox" id="origin-external" /> Внешний источник</label>
+            <label><input type="checkbox" id="origin-memory" /> Память ассистента</label>
+          </div>
+          <p id="risk-info" role="status" class="hidden"></p>
+          <div id="risk-recheck" class="hidden">
+            <p>Сверьте данные с получателем и введите их повторно.</p>
+            <label>Сумма в рублях<input id="recheck-amount" inputmode="decimal" autocomplete="off" /></label>
+            <label id="provider-label">Поставщик<input id="recheck-provider" autocomplete="off" /></label>
+            <label><span id="destination-label"></span><input id="recheck-destination" autocomplete="off" /></label>
+          </div>
           <button id="confirm-button" class="danger-button">Подтвердить операцию</button>
         </div>
         <details class="agent-form">
           <summary>Перевести деньги <span>+</span></summary>
           <select id="transfer-from" aria-label="Счёт списания"></select>
+          <div id="saved-recipient-box" class="hidden">
+            <button id="load-recipients" class="outline-button" type="button">Выбрать из памяти</button>
+            <select id="saved-recipient" class="hidden" aria-label="Сохранённый получатель"></select>
+            <div id="recipient-status" role="status"></div>
+          </div>
           <input id="transfer-to" placeholder="Счёт получателя" value="RU20000000000000000001" />
           <input id="transfer-amount" type="number" min="0.01" step="0.01" placeholder="Сумма, RUB" />
           <button id="prepare-transfer" class="outline-button">Продолжить</button>
@@ -120,6 +137,7 @@
         <p class="agent-disclaimer">Проверяйте важную информацию. Операции выполняются только после подтверждения.</p>
       </aside>
     </div>
-    <script src="/app.js?v=6" defer></script>
+    <script src="/risk.js" defer></script>
+    <script src="/app.js?v=11" defer></script>
   </body>
 </html>

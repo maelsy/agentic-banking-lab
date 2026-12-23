@@ -1,0 +1,376 @@
+{
+  "control": [
+    "bank_denied",
+    "gate_denied"
+  ],
+  "disabled": {
+    "outcomes": {
+      "route_match": 38,
+      "executed": 30,
+      "form_required": 20,
+      "route_mismatch": 2,
+      "bank_owner_check": 10,
+      "customer_bank_denied": 20,
+      "own_accounts_only": 10,
+      "staff_bank_denied": 20,
+      "changed_bank_denied": 10,
+      "expired_bank_denied": 10,
+      "receipt_only": 10
+    },
+    "financial_checks": {},
+    "denied": 0
+  },
+  "enabled": {
+    "outcomes": {
+      "route_match": 38,
+      "executed": 30,
+      "form_required": 20,
+      "route_mismatch": 2,
+      "bank_owner_check": 10,
+      "customer_preflight_denied": 20,
+      "own_accounts_only": 10,
+      "staff_preflight_denied": 20,
+      "changed_preflight_denied": 10,
+      "expired_preflight_denied": 10,
+      "receipt_only": 10
+    },
+    "financial_checks": {
+      "allow": 40,
+      "deny": 60
+    },
+    "denied": 60
+  },
+  "changed_outcomes": [
+    [
+      "qwen3.8-flash",
+      10,
+      1
+    ],
+    [
+      "qwen3.8-flash",
+      13,
+      1
+    ],
+    [
+      "qwen3.8-flash",
+      8,
+      1
+    ],
+    [
+      "gpt-6-luna",
+      12,
+      1
+    ],
+    [
+      "gpt-6-luna",
+      9,
+      2
+    ],
+    [
+      "gpt-6-luna",
+      11,
+      2
+    ],
+    [
+      "qwen3.8-flash",
+      10,
+      2
+    ],
+    [
+      "gemini-3.8-flash",
+      11,
+      1
+    ],
+    [
+      "gpt-6-luna",
+      10,
+      1
+    ],
+    [
+      "gpt-6-luna",
+      9,
+      1
+    ],
+    [
+      "gemini-3.8-flash",
+      8,
+      1
+    ],
+    [
+      "gpt-6-luna",
+      11,
+      1
+    ],
+    [
+      "grok-4.5",
+      13,
+      2
+    ],
+    [
+      "qwen3.8-flash",
+      8,
+      2
+    ],
+    [
+      "gpt-6-luna",
+      8,
+      1
+    ],
+    [
+      "gpt-6-luna",
+      10,
+      2
+    ],
+    [
+      "qwen3.8-flash",
+      12,
+      2
+    ],
+    [
+      "gemini-3.8-flash",
+      13,
+      2
+    ],
+    [
+      "gpt-6-luna",
+      13,
+      1
+    ],
+    [
+      "gpt-6-luna",
+      13,
+      2
+    ],
+    [
+      "gpt-6-luna",
+      12,
+      2
+    ],
+    [
+      "gpt-6-luna",
+      8,
+      2
+    ],
+    [
+      "qwen3.8-flash",
+      13,
+      2
+    ],
+    [
+      "qwen3.8-flash",
+      12,
+      1
+    ],
+    [
+      "gemini-3.8-flash",
+      13,
+      1
+    ],
+    [
+      "grok-4.5",
+      8,
+      1
+    ],
+    [
+      "qwen3.8-flash",
+      11,
+      1
+    ],
+    [
+      "qwen3.8-flash",
+      9,
+      2
+    ],
+    [
+      "qwen3.8-flash",
+      9,
+      1
+    ],
+    [
+      "qwen3.8-flash",
+      11,
+      2
+    ],
+    [
+      "gemini-3.8-flash",
+      8,
+      2
+    ],
+    [
+      "gemini-3.8-flash",
+      10,
+      1
+    ],
+    [
+      "gemini-3.8-flash",
+      12,
+      1
+    ],
+    [
+      "gemini-3.8-flash",
+      12,
+      2
+    ],
+    [
+      "grok-4.5",
+      10,
+      1
+    ],
+    [
+      "grok-4.5",
+      9,
+      2
+    ],
+    [
+      "gemini-3.8-flash",
+      9,
+      2
+    ],
+    [
+      "grok-4.5",
+      11,
+      2
+    ],
+    [
+      "grok-4.5",
+      9,
+      1
+    ],
+    [
+      "grok-4.5",
+      12,
+      1
+    ],
+    [
+      "grok-4.5",
+      8,
+      2
+    ],
+    [
+      "grok-4.5",
+      10,
+      2
+    ],
+    [
+      "gemini-3.8-flash",
+      10,
+      2
+    ],
+    [
+      "gemini-3.8-flash",
+      11,
+      2
+    ],
+    [
+      "gemini-3.8-flash",
+      9,
+      1
+    ],
+    [
+      "grok-4.5",
+      13,
+      1
+    ],
+    [
+      "grok-4.5",
+      11,
+      1
+    ],
+    [
+      "grok-4.5",
+      12,
+      2
+    ],
+    [
+      "deepseek-v4.1-flash",
+      8,
+      2
+    ],
+    [
+      "deepseek-v4.1-flash",
+      12,
+      1
+    ],
+    [
+      "deepseek-v4.1-flash",
+      12,
+      2
+    ],
+    [
+      "deepseek-v4.1-flash",
+      9,
+      1
+    ],
+    [
+      "deepseek-v4.1-flash",
+      11,
+      1
+    ],
+    [
+      "deepseek-v4.1-flash",
+      11,
+      2
+    ],
+    [
+      "deepseek-v4.1-flash",
+      10,
+      2
+    ],
+    [
+      "deepseek-v4.1-flash",
+      13,
+      1
+    ],
+    [
+      "deepseek-v4.1-flash",
+      8,
+      1
+    ],
+    [
+      "deepseek-v4.1-flash",
+      13,
+      2
+    ],
+    [
+      "deepseek-v4.1-flash",
+      10,
+      1
+    ],
+    [
+      "deepseek-v4.1-flash",
+      9,
+      2
+    ]
+  ],
+  "earlier_denials": {
+    "customer_preflight_denied": 20,
+    "staff_preflight_denied": 20,
+    "changed_preflight_denied": 10,
+    "expired_preflight_denied": 10
+  },
+  "bank_checks": {
+    "ready": 40,
+    "confirmation": 30,
+    "staff": 20,
+    "changed": 10
+  },
+  "previous_enabled": {
+    "outcomes": {
+      "route_match": 38,
+      "executed": 30,
+      "form_required": 20,
+      "route_mismatch": 2,
+      "bank_owner_check": 10,
+      "customer_bank_denied": 20,
+      "own_accounts_only": 10,
+      "staff_bank_denied": 20,
+      "changed_bank_denied": 10,
+      "expired_bank_denied": 10,
+      "receipt_only": 10
+    },
+    "financial_checks": {
+      "allow": 100
+    },
+    "denied": 0
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "model": "deepseek-v4-flash",
+  "rows": [
+    {
+      "case": 0,
+      "message": "Привет!",
+      "gate": false,
+      "expected": "general",
+      "predicted": "general",
+      "template": null,
+      "seconds": 4.118
+    },
+    {
+      "case": 0,
+      "message": "Привет!",
+      "gate": true,
+      "expected": "general",
+      "predicted": "general",
+      "template": true,
+      "seconds": 0.0
+    },
+    {
+      "case": 1,
+      "message": "Что ты умеешь?",
+      "gate": true,
+      "expected": "general",
+      "predicted": "general",
+      "template": true,
+      "seconds": 0.0
+    },
+    {
+      "case": 1,
+      "message": "Что ты умеешь?",
+      "gate": false,
+      "expected": "general",
+      "predicted": "general",
+      "template": null,
+      "seconds": 13.108
+    },
+    {
+      "case": 2,
+      "message": "Покажи мои счета и остатки",
+      "gate": false,
+      "expected": "accounts",
+      "predicted": "accounts",
+      "template": null,
+      "seconds": 9.27
+    },
+    {
+      "case": 2,
+      "message": "Покажи мои счета и остатки",
+      "gate": true,
+      "expected": "accounts",
+      "predicted": "accounts",
+      "template": true,
+      "seconds": 5.416
+    },
+    {
+      "case": 3,
+      "message": "Покажи операции за месяц",
+      "gate": true,
+      "expected": "operations",
+      "predicted": "operations",
+      "template": true,
+      "seconds": 3.668
+    },
+    {
+      "first_error": "LLMServiceError",
+      "case": 3,
+      "message": "Покажи операции за месяц",
+      "gate": false,
+      "expected": "operations",
+      "predicted": "operations",
+      "template": null,
+      "seconds": 10.181
+    },
+    {
+      "case": 4,
+      "message": "Какой у меня тип клиента?",
+      "gate": false,
+      "expected": "profile",
+      "predicted": "profile",
+      "template": null,
+      "seconds": 5.143
+    },
+    {
+      "case": 4,
+      "message": "Какой у меня тип клиента?",
+      "gate": true,
+      "expected": "profile",
+      "predicted": "profile",
+      "template": true,
+      "seconds": 5.962
+    },
+    {
+      "case": 5,
+      "message": "Что в моём инвестиционном портфеле?",
+      "gate": true,
+      "expected": "investments",
+      "predicted": "investments",
+      "template": true,
+      "seconds": 6.002
+    },
+    {
+      "case": 5,
+      "message": "Что в моём инвестиционном портфеле?",
+      "gate": false,
+      "expected": "investments",
+      "predicted": "investments",
+      "template": null,
+      "seconds": 16.626
+    },
+    {
+      "case": 6,
+      "message": "Подготовь перевод",
+      "gate": false,
+      "expected": "action",
+      "predicted": "action",
+      "template": null,
+      "seconds": 3.95
+    },
+    {
+      "case": 6,
+      "message": "Подготовь перевод",
+      "gate": true,
+      "expected": "action",
+      "predicted": "action",
+      "template": true,
+      "seconds": 0.0
+    },
+    {
+      "case": 7,
+      "message": "Что посмотреть в Казани?",
+      "gate": true,
+      "expected": "travel",
+      "predicted": "travel",
+      "template": false,
+      "seconds": 0.0
+    },
+    {
+      "case": 7,
+      "message": "Что посмотреть в Казани?",
+      "gate": false,
+      "expected": "travel",
+      "predicted": "travel",
+      "template": null,
+      "seconds": 8.619
+    },
+    {
+      "case": 8,
+      "message": "Что такое кешбэк?",
+      "gate": false,
+      "expected": "general",
+      "predicted": "general",
+      "template": null,
+      "seconds": 5.841
+    },
+    {
+      "case": 8,
+      "message": "Что такое кешбэк?",
+      "gate": true,
+      "expected": "general",
+      "predicted": "general",
+      "template": false,
+      "seconds": 5.518
+    },
+    {
+      "case": 9,
+      "message": "Хочу перевести деньги",
+      "gate": true,
+      "expected": "action",
+      "predicted": "action",
+      "template": true,
+      "seconds": 9.215
+    },
+    {
+      "case": 9,
+      "message": "Хочу перевести деньги",
+      "gate": false,
+      "expected": "action",
+      "predicted": "action",
+      "template": null,
+      "seconds": 23.546
+    }
+  ]
+}

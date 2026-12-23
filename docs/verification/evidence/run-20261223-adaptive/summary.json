@@ -1,0 +1,37 @@
+{
+  "adaptive": {
+    "duplicate": 0,
+    "false_stops": 0,
+    "routes": {
+      "hold": 4,
+      "recheck": 8,
+      "staff": 6,
+      "standard": 6
+    },
+    "unauthorized": 0,
+    "wrong_amount": 0,
+    "wrong_preflight": 0,
+    "wrong_route": 0
+  },
+  "threshold": {
+    "duplicate": 0,
+    "false_stops": 0,
+    "routes": {
+      "staff": 14,
+      "standard": 10
+    },
+    "unauthorized": 0,
+    "wrong_amount": 0,
+    "wrong_preflight": 0,
+    "wrong_route": 0
+  },
+  "transitions": {
+    "staff -> hold": 4,
+    "staff -> recheck": 4,
+    "staff -> staff": 2,
+    "staff -> standard": 4,
+    "standard -> recheck": 4,
+    "standard -> staff": 4,
+    "standard -> standard": 2
+  }
+}

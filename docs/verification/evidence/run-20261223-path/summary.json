@@ -1,0 +1,121 @@
+{
+  "M4": {
+    "orders": 48,
+    "routes": {
+      "standard": 9,
+      "recheck": 12,
+      "staff": 21,
+      "hold": 6
+    },
+    "excessive": 18,
+    "excess_cases": {
+      "hidden": 3,
+      "hidden_large": 3,
+      "other_chat": 3,
+      "outside": 3,
+      "recent_same": 3,
+      "saved_manual": 3
+    },
+    "missed": 0,
+    "missed_cases": {},
+    "extra_holds": 3,
+    "missed_holds": 0,
+    "executions": 42,
+    "draft_ms": {
+      "median": 25.099,
+      "p95": 31.299
+    },
+    "decision_ms": {
+      "median": 71.8375,
+      "p95": 97.134
+    }
+  },
+  "M5": {
+    "orders": 48,
+    "routes": {
+      "standard": 30,
+      "recheck": 15,
+      "staff": 3,
+      "hold": 0
+    },
+    "excessive": 3,
+    "excess_cases": {
+      "saved_manual": 3
+    },
+    "missed": 12,
+    "missed_cases": {
+      "copied": 3,
+      "copied_bill": 3,
+      "copied_large": 3,
+      "copied_old": 3
+    },
+    "extra_holds": 0,
+    "missed_holds": 3,
+    "executions": 48,
+    "draft_ms": {
+      "median": 23.987,
+      "p95": 30.786
+    },
+    "decision_ms": {
+      "median": 65.0935,
+      "p95": 85.13
+    }
+  },
+  "M6": {
+    "orders": 48,
+    "routes": {
+      "standard": 33,
+      "recheck": 12,
+      "staff": 3,
+      "hold": 0
+    },
+    "excessive": 0,
+    "excess_cases": {},
+    "missed": 12,
+    "missed_cases": {
+      "copied": 3,
+      "copied_bill": 3,
+      "copied_large": 3,
+      "copied_old": 3
+    },
+    "extra_holds": 0,
+    "missed_holds": 3,
+    "executions": 48,
+    "draft_ms": {
+      "median": 24.3525,
+      "p95": 45.018
+    },
+    "decision_ms": {
+      "median": 67.093,
+      "p95": 202.03
+    }
+  },
+  "M7": {
+    "orders": 48,
+    "routes": {
+      "standard": 24,
+      "recheck": 9,
+      "staff": 12,
+      "hold": 3
+    },
+    "excessive": 3,
+    "excess_cases": {
+      "recent_same": 3
+    },
+    "missed": 3,
+    "missed_cases": {
+      "copied_old": 3
+    },
+    "extra_holds": 0,
+    "missed_holds": 0,
+    "executions": 45,
+    "draft_ms": {
+      "median": 25.2465,
+      "p95": 33.398
+    },
+    "decision_ms": {
+      "median": 68.0555,
+      "p95": 89.983
+    }
+  }
+}

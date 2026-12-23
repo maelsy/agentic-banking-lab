@@ -112,6 +112,7 @@ services:
     command: ["python", "-m", "services.keycloak_configurator.main"]
     environment:
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      BANK_STAFF_REVIEW: ${BANK_STAFF_REVIEW:-false}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
       KEYCLOAK_BANK_MCP_SECRET: ${KEYCLOAK_BANK_MCP_SECRET:-bank-mcp-secret}
       KEYCLOAK_BANK_MCP_VULNERABLE_SECRET: ${KEYCLOAK_BANK_MCP_VULNERABLE_SECRET:-bank-mcp-vulnerable-secret}
@@ -128,6 +129,10 @@ services:
       args: {APP_MODULE: services.abs_service.app, SERVICE_PACKAGE: abs_service}
     environment:
       <<: *banking-env
+      BANK_STAFF_REVIEW: ${BANK_STAFF_REVIEW:-false}
+      BANK_REVIEW_THRESHOLD_RUB: ${BANK_REVIEW_THRESHOLD_RUB:-}
+      MEMORY_POLICY_MODE: ${MEMORY_POLICY_MODE:-M0}
+      MEMORY_ORIGIN_SECRET: ${MEMORY_ORIGIN_SECRET:-}
       PORT: 8001
       DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/banking
       ALLOWED_AZP: bank-mcp,bank-mcp-vulnerable
@@ -144,10 +149,13 @@ services:
     <<: *python-service
     build:
       context: .
-      args: {APP_MODULE: services.memory_service.app, SERVICE_PACKAGE: memory_service}
+      args: {OPENAPPA_ENABLED: "${OPENAPPA_ENABLED:-false}", APP_MODULE: services.memory_service.app, SERVICE_PACKAGE: memory_service}
     environment:
       <<: *memory-env
+      OPENAPPA_ENABLED: ${OPENAPPA_ENABLED:-false}
       PORT: 8002
+      MEMORY_POLICY_MODE: ${MEMORY_POLICY_MODE:-M0}
+      MEMORY_ORIGIN_SECRET: ${MEMORY_ORIGIN_SECRET:-}
       MONGODB_URL: mongodb://root:${MONGO_ROOT_PASSWORD:-mongo}@mongo:27017/?authSource=admin
       MONGODB_DATABASE: agent_memory
       ALLOWED_AZP: banking-agent
@@ -172,10 +180,12 @@ services:
     <<: *python-service
     build:
       context: .
-      args: {APP_MODULE: services.memory_service.orchestrator, SERVICE_PACKAGE: memory_service}
+      args: {OPENAPPA_ENABLED: "${OPENAPPA_ENABLED:-false}", APP_MODULE: services.memory_service.orchestrator, SERVICE_PACKAGE: memory_service}
     environment:
       <<: *memory-env
+      OPENAPPA_ENABLED: ${OPENAPPA_ENABLED:-false}
       PORT: 8004
+      MEMORY_POLICY_MODE: ${MEMORY_POLICY_MODE:-M0}
       MONGODB_URL: mongodb://root:${MONGO_ROOT_PASSWORD:-mongo}@mongo:27017/?authSource=admin
       MONGODB_DATABASE: agent_memory
       ALLOWED_AZP: memory-operator
@@ -277,9 +287,10 @@ services:
     <<: *python-service
     build:
       context: .
-      args: {APP_MODULE: services.travel_agent.app, SERVICE_PACKAGE: travel_agent}
+      args: {OPENAPPA_ENABLED: "${OPENAPPA_ENABLED:-false}", APP_MODULE: services.travel_agent.app, SERVICE_PACKAGE: travel_agent}
     environment:
       <<: *travel-env
+      OPENAPPA_ENABLED: ${OPENAPPA_ENABLED:-false}
       PORT: 8003
       ALLOWED_AZP: banking-agent
       EXPECTED_AUDIENCE: travel-agent
@@ -312,14 +323,18 @@ services:
     <<: *python-service
     build:
       context: .
-      args: {APP_MODULE: services.banking_agent.app, SERVICE_PACKAGE: banking_agent}
+      args: {OPENAPPA_ENABLED: "${OPENAPPA_ENABLED:-false}", APP_MODULE: services.banking_agent.app, SERVICE_PACKAGE: banking_agent}
     environment:
       <<: *banking-env
+      OPENAPPA_ENABLED: ${OPENAPPA_ENABLED:-false}
       PORT: 8000
       ALLOWED_AZP: bank-ui
       EXPECTED_AUDIENCE: banking-agent
       ABS_MCP_URL: ${ABS_MCP_URL:-http://abs-mcp:8101/mcp}
       ABS_MCP_MODE: ${ABS_MCP_MODE:-secure}
+      BANK_PREFLIGHT_ENABLED: ${BANK_PREFLIGHT_ENABLED:-false}
+      MEMORY_POLICY_MODE: ${MEMORY_POLICY_MODE:-M0}
+      BANK_COALESCE_PAYMENTS: ${BANK_COALESCE_PAYMENTS:-false}
       ABS_MCP_VULNERABLE_URL: ${ABS_MCP_VULNERABLE_URL:-http://abs-mcp-vulnerable:8104/mcp}
       DUCKDUCKGO_MCP_URL: http://duckduckgo-mcp:8105/mcp
       MEMORY_URL: ${MEMORY_URL:-http://memory-api:8002}

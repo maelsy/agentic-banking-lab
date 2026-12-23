@@ -4,8 +4,9 @@ import os
 from typing import Any
 
 import httpx
+from fastapi import Depends
 
-from services.common.auth import Principal, TokenExchangeProvider
+from services.common.auth import Principal, TokenExchangeProvider, require_principal
 from services.common.mcp import MCPTool, create_mcp_app
 
 ABS_API_URL = os.getenv("ABS_API_URL", "http://abs-api:8001")
@@ -181,3 +182,11 @@ tools = [
 ]
 
 app = create_mcp_app("abs-mcp-secure", tools)
+
+
+@app.post("/approval-check")
+async def approval_check(
+    payload: dict[str, Any], principal: Principal = Depends(require_principal)
+):
+    """Read-only bank check outside the MCP tool inventory."""
+    return await abs_request(principal, "POST", "/internal/approval-check", json=payload)

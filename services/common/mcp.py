@@ -3,8 +3,10 @@ from __future__ import annotations
 import asyncio
 import inspect
 import json
+import os
 import uuid
 from collections.abc import Awaitable, Callable
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -12,6 +14,7 @@ import httpx
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.encoders import jsonable_encoder
 
+from services.common import openappa
 from services.common.auth import Principal, require_principal
 from services.common.tracing import mcp_parent, observation, trace_headers, traced
 
@@ -143,14 +146,21 @@ def _redact(value: dict[str, Any]) -> dict[str, Any]:
 
 class MCPClient:
     def __init__(
-        self, endpoint: str, timeout: float = 15, headers: dict[str, str] | None = None
+        self,
+        endpoint: str,
+        timeout: float = 15,
+        headers: dict[str, str] | None = None,
+        *,
+        namespace: str = "unbound",
     ) -> None:
+        self.namespace = namespace
         self.endpoint = endpoint
         self.timeout = timeout
         self.headers = headers or {}
         self.session_id: str | None = None
         self.initialized = False
         self._init_lock = asyncio.Lock()
+        self._pending_payments: dict[tuple, asyncio.Task] = {}
 
     @traced("mcp.client.list-tools", as_type="tool")
     async def list_tools(self, bearer_token: str | None = None) -> list[dict[str, Any]]:
@@ -158,10 +168,59 @@ class MCPClient:
         result = await self._request("tools/list", {}, bearer_token)
         return result["tools"]
 
+    async def _approval_check(self, action_type, arguments, bearer_token):
+        if not bearer_token or self.namespace != "abs":
+            return "unavailable"
+        url = httpx.URL(self.endpoint).copy_with(path="/approval-check", query=None)
+        async with httpx.AsyncClient(timeout=8) as client:
+            response = await client.post(
+                url,
+                json={"type": action_type, "parameters": arguments},
+                headers={"Authorization": f"Bearer {bearer_token}"},
+            )
+            response.raise_for_status()
+            body = response.json()
+            return body.get("status") if isinstance(body, dict) else None
+
     @traced("mcp.client.call", as_type="tool")
     async def call(
         self, name: str, arguments: dict[str, Any], bearer_token: str | None = None
     ) -> Any:
+        flow = openappa.FLOW.get()
+        if (
+            self.namespace == "abs"
+            and name in openappa.FINANCIAL
+            and os.getenv("BANK_COALESCE_PAYMENTS", "false").lower() == "true"
+            and openappa.bank_preflight()
+            and bearer_token
+            and arguments.get("idempotency_key")
+            and flow
+            and openappa.FORM.get() == (name, openappa.digest(arguments))
+        ):
+            # Join identical in-flight calls on this event loop only. Never cache a decision.
+            key = (*flow[:2], openappa.digest(bearer_token), openappa.FORM.get())
+            task = self._pending_payments.get(key)
+            if task is None or task.done():
+                task = asyncio.create_task(self._dispatch(name, deepcopy(arguments), bearer_token))
+                self._pending_payments[key] = task
+
+                def discard(done):
+                    if self._pending_payments.get(key) is done:
+                        del self._pending_payments[key]
+                    if not done.cancelled():
+                        done.exception()
+
+                task.add_done_callback(discard)
+            return deepcopy(await asyncio.shield(task))
+        return await self._dispatch(name, arguments, bearer_token)
+
+    async def _dispatch(self, name, arguments, bearer_token):
+        await openappa.check_mcp(
+            self.namespace,
+            name,
+            arguments,
+            check=lambda kind: self._approval_check(kind, arguments, bearer_token),
+        )
         await self._initialize(bearer_token)
         result = await self._request(
             "tools/call", {"name": name, "arguments": arguments}, bearer_token

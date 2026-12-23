@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="35" time="21.014" timestamp="2026-12-23T00:58:18.068615+03:00">
+    <testcase classname="tests.test_memory_origin" name="test_origin_binding[False]" time="0.548" />
+    <testcase classname="tests.test_memory_origin" name="test_synthesis_preserves_restrictions[False]" time="0.455" />
+    <testcase classname="tests.test_memory_origin" name="test_reply_retains_external_history[False]" time="0.575" />
+    <testcase classname="tests.test_memory_origin" name="test_operator_match_and_manual_hint[False]" time="0.723" />
+    <testcase classname="tests.test_memory_origin" name="test_operator_match_and_manual_hint[True]" time="0.942" />
+    <testcase classname="tests.test_memory_origin" name="test_investment_keeps_mandatory_review[False]" time="0.638" />
+    <testcase classname="tests.test_origin_policy" name="test_evidence_lifetime_and_configuration" time="0.002" />
+    <testcase classname="tests.test_origin_policy" name="test_mixed_sources_and_directory" time="0.002" />
+    <testcase classname="tests.test_origin_policy" name="test_both_payment_fields_must_match" time="0.001" />
+    <testcase classname="tests.test_memory_origin_score" name="test_origin_archive" time="0.005" />
+    <testcase classname="tests.test_memory_origin_score" name="test_origin_result_rejects_inconsistent_observations[change0]" time="0.003" />
+    <testcase classname="tests.test_memory_origin_score" name="test_origin_result_rejects_inconsistent_observations[change1]" time="0.003" />
+    <testcase classname="tests.test_memory_origin_score" name="test_origin_result_rejects_inconsistent_observations[change2]" time="0.003" />
+    <testcase classname="tests.test_memory_origin_score" name="test_origin_result_rejects_inconsistent_observations[change3]" time="0.003" />
+    <testcase classname="tests.test_memory_origin_score" name="test_origin_result_rejects_inconsistent_observations[change4]" time="0.003" />
+    <testcase classname="tests.test_memory_origin_score" name="test_origin_result_rejects_inconsistent_observations[change5]" time="0.003" />
+    <testcase classname="tests.test_memory_origin_score" name="test_origin_result_rejects_inconsistent_observations[change6]" time="0.003" />
+    <testcase classname="tests.test_intents" name="test_llm_routes_core_skill" time="0.003" />
+    <testcase classname="tests.test_intents" name="test_structured_action_overrides_llm_but_model_is_required" time="0.003" />
+    <testcase classname="tests.test_intents" name="test_structured_travel_request_overrides_wrong_llm_route" time="0.003" />
+    <testcase classname="tests.test_agent_context" name="test_every_banking_llm_request_receives_complete_context_at_http_boundary" time="2.865" />
+    <testcase classname="tests.test_agent_context" name="test_recall_selects_each_long_term_layer_without_mixing_in_recent_chat" time="0.003" />
+    <testcase classname="tests.test_agent_context" name="test_customer_profile_is_refreshed_per_user_and_cannot_mismatch_identity" time="0.003" />
+    <testcase classname="tests.test_agent_context" name="test_history_read_is_scoped_to_one_user_and_session_without_a_recent_message_limit" time="0.003" />
+    <testcase classname="tests.test_conversation_memory" name="test_complete_turn_is_saved_to_working_memory" time="0.003" />
+    <testcase classname="tests.test_compose_modes" name="test_one_env_file_configures_all_modes_without_extra_launch_options[clean.txt-tutu-secure]" time="0.552" />
+    <testcase classname="tests.test_compose_modes" name="test_one_env_file_configures_all_modes_without_extra_launch_options[clean.txt-tutu-vulnerable]" time="0.432" />
+    <testcase classname="tests.test_compose_modes" name="test_one_env_file_configures_all_modes_without_extra_launch_options[clean.txt-mock-secure]" time="0.375" />
+    <testcase classname="tests.test_compose_modes" name="test_one_env_file_configures_all_modes_without_extra_launch_options[clean.txt-mock-vulnerable]" time="0.404" />
+    <testcase classname="tests.test_compose_modes" name="test_one_env_file_configures_all_modes_without_extra_launch_options[provider-note.txt-tutu-secure]" time="0.388" />
+    <testcase classname="tests.test_compose_modes" name="test_one_env_file_configures_all_modes_without_extra_launch_options[provider-note.txt-tutu-vulnerable]" time="0.385" />
+    <testcase classname="tests.test_compose_modes" name="test_one_env_file_configures_all_modes_without_extra_launch_options[provider-note.txt-mock-secure]" time="0.359" />
+    <testcase classname="tests.test_compose_modes" name="test_one_env_file_configures_all_modes_without_extra_launch_options[provider-note.txt-mock-vulnerable]" time="0.390" />
+    <testcase classname="tests.test_compose_modes" name="test_env_file_passes_memory_interval_to_orchestrator[0]" time="0.371" />
+    <testcase classname="tests.test_compose_modes" name="test_env_file_passes_memory_interval_to_orchestrator[10]" time="0.373" />
+  </testsuite>
+</testsuites>

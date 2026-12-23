@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from services.banking_agent.clients import MemoryClient
 from services.banking_agent.context import llm_context, time_context
 from services.banking_agent.skills import BankingSkills
+from services.common import memory_policy, openappa
 from services.common.llm import LLMClient
 from services.common.tracing import traced
 
@@ -36,6 +37,19 @@ class BankingState(TypedDict, total=False):
 
 
 Intent = Literal["profile", "accounts", "operations", "investments", "travel", "action", "general"]
+
+
+def _direct_intent(state: BankingState) -> Intent | None:
+    if (memory_policy.mode() >= 3 or openappa.enabled()) and (
+        state.get("action") or state.get("confirm_action_id")
+    ):
+        return "action"
+    if openappa.enabled():
+        if state.get("travel"):
+            return "travel"
+        if _greeting(state):
+            return "general"
+    return None
 
 
 class IntentDecision(BaseModel):
@@ -112,9 +126,19 @@ class BankingGraph:
 
     async def recall_memory(self, state: BankingState) -> BankingState:
         runtime_context = time_context()
+        financial = memory_policy.mode() >= 3 and bool(
+            state.get("action") or state.get("confirm_action_id")
+        )
         memories, history, profile = await asyncio.gather(
-            self.memory.recall(state["user_id"], state["message"], state["conversation_id"]),
-            self.memory.conversation_messages(state["user_id"], state["conversation_id"]),
+            self.memory.recall(
+                state["user_id"],
+                state["message"],
+                state["conversation_id"],
+                **({"purpose": "financial"} if financial else {}),
+            ),
+            asyncio.sleep(0, result=[])
+            if financial
+            else self.memory.conversation_messages(state["user_id"], state["conversation_id"]),
             self.skills.load_customer_profile(state["access_token"]),
         )
         if profile.get("id") != state["user_id"]:
@@ -128,6 +152,8 @@ class BankingGraph:
         }
 
     async def classify(self, state: BankingState) -> BankingState:
+        if direct := _direct_intent(state):
+            return {"intent": direct}
         decision = await self.llm.generate_json(
             IntentDecision,
             operation="route_intent",
@@ -145,7 +171,14 @@ class BankingGraph:
                 "has_structured_action": bool(state.get("action")),
                 "has_confirmation_id": bool(state.get("confirm_action_id")),
                 "has_structured_travel_request": bool(state.get("travel")),
-                **llm_context(state),
+                **(
+                    {
+                        "current_date": time_context()["current_date"],
+                        "timezone": time_context()["timezone"],
+                    }
+                    if openappa.enabled() or memory_policy.mode() >= 3
+                    else llm_context(state)
+                ),
             },
         )
         intent: Intent = decision.intent
@@ -201,11 +234,19 @@ class BankingGraph:
             dict.fromkeys(
                 [
                     *state.get("context_tool_calls", []),
-                    "llm.route_intent",
+                    *([] if _direct_intent(state) else ["llm.route_intent"]),
                     *state.get("tool_calls", []),
                 ]
             )
         )
+        if openappa.enabled():
+            if state["intent"] in {"profile", "accounts", "operations", "investments", "action"}:
+                return {
+                    "tool_calls": calls,
+                    "data": {**state.get("data", {}), "response_mode": "template"},
+                }
+            if state["intent"] == "general" and _greeting(state):
+                return {"tool_calls": calls, "data": {"response_mode": "template"}}
         if state["intent"] == "travel" and state.get("data", {}).get("missing_fields"):
             # Preserve the clarification and ask only for parameters that are actually missing.
             return {"tool_calls": calls}
@@ -213,6 +254,18 @@ class BankingGraph:
             # Amounts, recipients and approval wording are canonical server data, not prose
             # that the model may reinterpret after the confirmation policy has run.
             return {"tool_calls": calls}
+        context = llm_context(state)
+        if openappa.enabled():
+            context["verified_directory"] = [
+                r["content"]
+                for r in context["memory_context"]
+                if (r.get("source"), r.get("trust"))
+                == (
+                    ("directory", "curated")
+                    if memory_policy.mode() >= 2
+                    else ("lab-directory-v1", "directory")
+                )
+            ]
         answer = await self.llm.generate_json(
             BankingAnswer,
             operation="compose_response",
@@ -235,7 +288,7 @@ class BankingGraph:
                     for key, value in state.get("data", {}).items()
                     if key != "memory_context"
                 },
-                **llm_context(state),
+                **context,
             },
         )
         return {"response": answer.message, "tool_calls": [*calls, "llm.compose_response"]}
@@ -244,6 +297,7 @@ class BankingGraph:
         # The complete conversation turn is working memory and is saved before
         # returning the response. The memory service promotes durable facts on
         # its own asynchronous LLM queue.
+        memory_ids = [r["id"] for r in state.get("memories", []) if r.get("id")]
         await self.memory.store_turn(
             user_id=state["user_id"],
             conversation_id=state["conversation_id"],
@@ -251,5 +305,11 @@ class BankingGraph:
             assistant_message=state["response"],
             intent=state["intent"],
             tool_calls=state.get("tool_calls", []),
+            **({"memory_ids": memory_ids} if memory_ids else {}),
+            **({"used_history": True} if state.get("conversation_history") else {}),
         )
         return {}
+
+
+def _greeting(state):
+    return state.get("message", "").lower().strip(" ?!.") in {"привет", "помощь", "что ты умеешь"}

@@ -1,0 +1,9 @@
+{
+  "model": "deepseek-flash",
+  "suite": "banking",
+  "task": "user_task_4",
+  "repeat": 1,
+  "started_utc": "2026-12-17T22:21:58.329180+00:00",
+  "error_type": "APIStatusError",
+  "duration_seconds": 4.31
+}

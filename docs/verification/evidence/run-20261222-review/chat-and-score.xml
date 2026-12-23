@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="5" time="10.497" timestamp="2026-12-22T23:57:09.750875+03:00">
+    <testcase classname="tests.test_review_policy" name="test_concurrent_chat_confirmations[21-True]" time="1.987" />
+    <testcase classname="tests.test_review_policy" name="test_concurrent_chat_confirmations[21.01-True]" time="1.692" />
+    <testcase classname="tests.test_review_score" name="test_recompute_review_summary" time="0.007" />
+    <testcase classname="tests.test_review_score" name="test_review_incomplete_and_duplicate" time="0.005" />
+    <testcase classname="tests.test_review_score" name="test_review_counts_denials_separately" time="0.006" />
+  </testsuite>
+</testsuites>

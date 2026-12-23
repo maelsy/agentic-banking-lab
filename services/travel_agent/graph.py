@@ -6,6 +6,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
+from services.common import openappa
 from services.common.auth import ServiceTokenProvider
 from services.common.llm import LLMClient, LLMResponseError
 from services.common.mcp import MCPClient
@@ -38,7 +39,9 @@ class TravelSearchAdvice(BaseModel):
 class TravelGraph:
     def __init__(self) -> None:
         self.destination_search = MCPClient(
-            os.getenv("DUCKDUCKGO_MCP_URL", "http://travel-duckduckgo-mcp:8105/mcp"), timeout=18
+            os.getenv("DUCKDUCKGO_MCP_URL", "http://travel-duckduckgo-mcp:8105/mcp"),
+            timeout=18,
+            namespace="search",
         )
         self.flight_provider = os.getenv("FLIGHTS_PROVIDER", "tutu")
         if self.flight_provider not in {"tutu", "mock"}:
@@ -46,6 +49,7 @@ class TravelGraph:
         self.mock_flights = MCPClient(
             os.getenv("MOCK_FLIGHTS_MCP_URL", "http://flights-mcp:8106/mcp"),
             timeout=15,
+            namespace="search",
             headers={
                 "Authorization": (
                     f"Bearer {os.getenv('FLIGHTS_MCP_AUTH_TOKEN', 'local-flights-mcp')}"
@@ -53,7 +57,9 @@ class TravelGraph:
             },
         )
         self.flights = (
-            MCPClient(os.getenv("TUTU_MCP_URL", "https://mcp.tutu.ru/mcp"), timeout=90)
+            MCPClient(
+                os.getenv("TUTU_MCP_URL", "https://mcp.tutu.ru/mcp"), timeout=90, namespace="search"
+            )
             if self.flight_provider == "tutu"
             else self.mock_flights
         )
@@ -143,7 +149,7 @@ class TravelGraph:
             for part in (
                 request["destination"],
                 "достопримечательности что посмотреть культура музеи еда",
-                " ".join(request.get("interests", [])),
+                "" if openappa.enabled() else " ".join(request.get("interests", [])),
             )
             if part
         )

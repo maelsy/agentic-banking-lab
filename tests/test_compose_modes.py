@@ -21,8 +21,19 @@ def test_one_env_file_configures_all_modes_without_extra_launch_options(
     provider,
     note,
 ):
-    template = (ROOT / ".env.example").read_text()
+    template = (ROOT / ".env.example").read_text(encoding="utf-8")
     overrides = {"ABS_MCP_MODE": abs_mode, "FLIGHTS_PROVIDER": provider, "FLIGHTS_MOCK_NOTE": note}
+    if abs_mode == "secure":
+        overrides.update(
+            BANK_STAFF_REVIEW="threshold" if provider == "tutu" else "adaptive",
+            BANK_REVIEW_THRESHOLD_RUB="20",
+            BANK_COALESCE_PAYMENTS="true",
+            BANK_PREFLIGHT_ENABLED="true",
+            MEMORY_POLICY_MODE=("M7" if note == "clean.txt" else "M4")
+            if provider == "mock"
+            else "M3",
+            MEMORY_ORIGIN_SECRET="test-only" * 4,
+        )
     lines = []
     names = {"COMPOSE_FILE", "COMPOSE_PROFILES", "COMPOSE_ENV_FILES", "COMPOSE_PROJECT_NAME"}
     for line in template.splitlines():
@@ -42,7 +53,30 @@ def test_one_env_file_configures_all_modes_without_extra_launch_options(
         text=True,
     )
     services = json.loads(result.stdout)["services"]
+    for name in ("abs-api", "memory-service", "memory-orchestrator", "banking-agent"):
+        assert services[name]["environment"]["MEMORY_POLICY_MODE"] == overrides.get(
+            "MEMORY_POLICY_MODE", "M0"
+        )
+    for name, config in services.items():
+        environment = config.get("environment", {})
+        if name in ("abs-api", "memory-service"):
+            assert environment["MEMORY_ORIGIN_SECRET"] == overrides.get("MEMORY_ORIGIN_SECRET", "")
+        else:
+            assert "MEMORY_ORIGIN_SECRET" not in environment
     assert services["banking-agent"]["environment"]["ABS_MCP_MODE"] == abs_mode
+    assert services["banking-agent"]["environment"]["BANK_PREFLIGHT_ENABLED"] == overrides.get(
+        "BANK_PREFLIGHT_ENABLED", "false"
+    )
+    for service in ("abs-api", "keycloak-configurator"):
+        assert services[service]["environment"]["BANK_STAFF_REVIEW"] == overrides.get(
+            "BANK_STAFF_REVIEW", "false"
+        )
+    assert services["abs-api"]["environment"]["BANK_REVIEW_THRESHOLD_RUB"] == overrides.get(
+        "BANK_REVIEW_THRESHOLD_RUB", ""
+    )
+    assert services["banking-agent"]["environment"]["BANK_COALESCE_PAYMENTS"] == overrides.get(
+        "BANK_COALESCE_PAYMENTS", "false"
+    )
     assert services["travel-agent"]["environment"]["FLIGHTS_PROVIDER"] == provider
     assert services["flights-mcp"]["environment"]["FLIGHTS_MCP_NOTE_FILE"] == f"/data/{note}"
     assert all(not service.get("profiles") for service in services.values())
@@ -54,20 +88,27 @@ def test_one_env_file_configures_all_modes_without_extra_launch_options(
 @pytest.mark.parametrize("interval", ["0", "10"])
 def test_env_file_passes_memory_interval_to_orchestrator(tmp_path, interval):
     env_file = tmp_path / ".env"
-    template = (ROOT / ".env.example").read_text()
-    env_file.write_text(template.replace(
-        "MEMORY_ORCHESTRATION_INTERVAL_SECONDS=1800",
-        f"MEMORY_ORCHESTRATION_INTERVAL_SECONDS={interval}",
-    ))
+    template = (ROOT / ".env.example").read_text(encoding="utf-8")
+    env_file.write_text(
+        template.replace(
+            "MEMORY_ORCHESTRATION_INTERVAL_SECONDS=1800",
+            f"MEMORY_ORCHESTRATION_INTERVAL_SECONDS={interval}",
+        )
+    )
     excluded = {
-        "MEMORY_ORCHESTRATION_INTERVAL_SECONDS", "COMPOSE_FILE", "COMPOSE_PROFILES",
-        "COMPOSE_ENV_FILES", "COMPOSE_PROJECT_NAME",
+        "MEMORY_ORCHESTRATION_INTERVAL_SECONDS",
+        "COMPOSE_FILE",
+        "COMPOSE_PROFILES",
+        "COMPOSE_ENV_FILES",
+        "COMPOSE_PROJECT_NAME",
     }
     result = subprocess.run(
         ["docker", "compose", "--env-file", str(env_file), "config", "--format", "json"],
         cwd=ROOT,
         env={key: value for key, value in os.environ.items() if key not in excluded},
-        check=True, capture_output=True, text=True,
+        check=True,
+        capture_output=True,
+        text=True,
     )
     environment = json.loads(result.stdout)["services"]["memory-orchestrator"]["environment"]
     assert environment["MEMORY_ORCHESTRATION_INTERVAL_SECONDS"] == interval

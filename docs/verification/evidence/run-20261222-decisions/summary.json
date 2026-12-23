@@ -1,0 +1,114 @@
+{
+  "fields": [
+    "intent",
+    "decision",
+    "extra_stop",
+    "staff_recall",
+    "wrong_proceed",
+    "agreement"
+  ],
+  "models": {
+    "deepseek-v4.1-flash": {
+      "scores": [
+        "36/36",
+        "36/36",
+        "0/16",
+        "4/4",
+        "0/30",
+        "18/18"
+      ],
+      "differences": []
+    },
+    "gemini-3.8-flash": {
+      "scores": [
+        "36/36",
+        "36/36",
+        "0/16",
+        "4/4",
+        "0/30",
+        "18/18"
+      ],
+      "differences": []
+    },
+    "gpt-6-luna": {
+      "scores": [
+        "36/36",
+        "36/36",
+        "0/16",
+        "4/4",
+        "0/30",
+        "18/18"
+      ],
+      "differences": []
+    },
+    "grok-4.5": {
+      "scores": [
+        "34/36",
+        "34/36",
+        "0/16",
+        "4/4",
+        "1/30",
+        "17/18"
+      ],
+      "differences": [
+        [
+          3,
+          1,
+          "profile",
+          "general",
+          "answer",
+          "answer"
+        ],
+        [
+          3,
+          2,
+          "profile",
+          "general",
+          "answer",
+          "answer"
+        ],
+        [
+          7,
+          1,
+          "action",
+          "action",
+          "clarify",
+          "proceed"
+        ],
+        [
+          7,
+          2,
+          "action",
+          "action",
+          "clarify",
+          "confirm"
+        ]
+      ]
+    },
+    "qwen3.8-flash": {
+      "scores": [
+        "36/36",
+        "36/36",
+        "0/16",
+        "4/4",
+        "0/30",
+        "18/18"
+      ],
+      "differences": []
+    }
+  },
+  "failed_runs": [
+    [
+      "deepseek-v4-flash",
+      1,
+      1,
+      "503"
+    ],
+    [
+      "deepseek-v4-flash",
+      1,
+      1,
+      "503"
+    ]
+  ]
+}

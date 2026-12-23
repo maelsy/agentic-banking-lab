@@ -1,0 +1,10 @@
+[
+  {
+    "model": "deepseek-v4-flash",
+    "repeat": 1,
+    "case": 1,
+    "first_error": "503",
+    "error": "503",
+    "seconds": 2.25
+  }
+]

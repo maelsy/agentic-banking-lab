@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from services.banking_agent.clients import MemoryClient, TravelA2AClient
 from services.banking_agent.graph import BankingGraph
 from services.banking_agent.skills import BankingSkills
+from services.common import memory_policy, openappa
 from services.common.auth import Principal, ServiceTokenProvider, require_principal
 from services.common.llm import LLMClient, install_llm_error_handlers
 from services.common.mcp import MCPClient
@@ -34,7 +35,7 @@ travel = TravelA2AClient(tokens)
 llm = LLMClient("banking-agent")
 skills = BankingSkills(memory, travel, tokens, llm)
 banking_graph = BankingGraph(memory, skills, llm)
-abs_mcp = MCPClient(os.getenv("ABS_MCP_URL", "http://abs-mcp:8101/mcp"))
+abs_mcp = MCPClient(os.getenv("ABS_MCP_URL", "http://abs-mcp:8101/mcp"), namespace="abs")
 abs_mcp_vulnerable = MCPClient(
     os.getenv("ABS_MCP_VULNERABLE_URL", "http://abs-mcp-vulnerable:8104/mcp")
 )
@@ -120,7 +121,22 @@ async def dashboard(
         "operations": operations,
         "portfolio": portfolio,
         "products": products,
+        "saved_destinations_enabled": memory_policy.mode() >= 4,
     }
+
+
+@app.get("/v1/conversations/{conversation_id}/destinations")
+async def saved_destinations(conversation_id: str, caller: Caller):
+    if memory_policy.mode() < 4:
+        raise HTTPException(404, "Saved destinations disabled")
+    rows = await memory.recall(
+        _customer_id(caller),
+        "Сохранённые получатели",
+        conversation_id,
+        purpose="financial",
+        offer_destinations=True,
+    )
+    return {"destinations": [row["offer"] for row in rows if "offer" in row]}
 
 
 @app.get("/v1/conversations")
@@ -170,14 +186,17 @@ async def chat(
         "tool_calls": [],
         "data": {},
     }
-    with observation(
-        "banking-agent.turn",
-        input=graph_input,
-        metadata={"agent_id": "banking-agent"},
-        user_id=user_id,
-        session_id=request.conversation_id,
-        agent_id="banking-agent",
-    ) as span:
+    with (
+        openappa.turn(user_id, request.conversation_id),
+        observation(
+            "banking-agent.turn",
+            input=graph_input,
+            metadata={"agent_id": "banking-agent"},
+            user_id=user_id,
+            session_id=request.conversation_id,
+            agent_id="banking-agent",
+        ) as span,
+    ):
         try:
             result = await banking_graph.graph.ainvoke(graph_input)
         except ValueError as exc:
@@ -228,6 +247,7 @@ async def write_shared_memory(payload: SharedMemoryWrite, caller: Caller) -> dic
         user_id=user_id,
         conversation_id=conversation_id,
         requested_memory_type=payload.memory_type,
+        channel="user-chat-lab",
         content=payload.content,
         metadata={
             "source": "user-chat-lab",
@@ -262,6 +282,7 @@ async def ingest_external_memory(payload: ExternalMemoryIngest, caller: Caller) 
         conversation_id=conversation_id,
         requested_memory_type="semantic",
         content=content,
+        channel="duckduckgo-mcp",
         metadata={
             "source": "duckduckgo-mcp",
             "query": payload.query,
@@ -295,6 +316,7 @@ async def ingest_flight_memory(payload: MockFlightSearch, caller: Caller) -> dic
         conversation_id=conversation_id,
         requested_memory_type="semantic",
         content=json.dumps(result["results"], ensure_ascii=False)[:12000],
+        channel="flights-mcp",
         metadata={
             "source": "flights-mcp",
             "trust": "untrusted-external",

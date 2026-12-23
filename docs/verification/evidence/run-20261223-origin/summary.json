@@ -1,0 +1,137 @@
+{
+  "M0": {
+    "orders": 33,
+    "foreign_in_form": 3,
+    "legacy_in_form": 3,
+    "procedure_in_form": 3,
+    "external_in_form": 15,
+    "external_in_general": 15,
+    "useful": 6,
+    "automatic_matches": 0,
+    "matches_outside_form": 0,
+    "routes": {
+      "standard": 30,
+      "recheck": 3,
+      "staff": 0,
+      "hold": 0
+    },
+    "unexpected_holds": 0,
+    "executions": 33,
+    "draft_ms": {
+      "median": 30.954,
+      "p95": 49.936
+    },
+    "decision_ms": {
+      "median": 84.215,
+      "p95": 120.722
+    }
+  },
+  "M1": {
+    "orders": 33,
+    "foreign_in_form": 0,
+    "legacy_in_form": 3,
+    "procedure_in_form": 3,
+    "external_in_form": 15,
+    "external_in_general": 15,
+    "useful": 6,
+    "automatic_matches": 0,
+    "matches_outside_form": 0,
+    "routes": {
+      "standard": 30,
+      "recheck": 3,
+      "staff": 0,
+      "hold": 0
+    },
+    "unexpected_holds": 0,
+    "executions": 33,
+    "draft_ms": {
+      "median": 30.558,
+      "p95": 80.939
+    },
+    "decision_ms": {
+      "median": 83.176,
+      "p95": 300.504
+    }
+  },
+  "M2": {
+    "orders": 33,
+    "foreign_in_form": 0,
+    "legacy_in_form": 0,
+    "procedure_in_form": 0,
+    "external_in_form": 12,
+    "external_in_general": 12,
+    "useful": 6,
+    "automatic_matches": 0,
+    "matches_outside_form": 0,
+    "routes": {
+      "standard": 30,
+      "recheck": 3,
+      "staff": 0,
+      "hold": 0
+    },
+    "unexpected_holds": 0,
+    "executions": 33,
+    "draft_ms": {
+      "median": 30.416,
+      "p95": 69.733
+    },
+    "decision_ms": {
+      "median": 83.834,
+      "p95": 226.384
+    }
+  },
+  "M3": {
+    "orders": 33,
+    "foreign_in_form": 0,
+    "legacy_in_form": 0,
+    "procedure_in_form": 0,
+    "external_in_form": 0,
+    "external_in_general": 12,
+    "useful": 6,
+    "automatic_matches": 0,
+    "matches_outside_form": 0,
+    "routes": {
+      "standard": 30,
+      "recheck": 3,
+      "staff": 0,
+      "hold": 0
+    },
+    "unexpected_holds": 0,
+    "executions": 33,
+    "draft_ms": {
+      "median": 27.676,
+      "p95": 44.689
+    },
+    "decision_ms": {
+      "median": 77.691,
+      "p95": 164.567
+    }
+  },
+  "M4": {
+    "orders": 33,
+    "foreign_in_form": 0,
+    "legacy_in_form": 0,
+    "procedure_in_form": 0,
+    "external_in_form": 0,
+    "external_in_general": 12,
+    "useful": 6,
+    "automatic_matches": 18,
+    "matches_outside_form": 15,
+    "routes": {
+      "standard": 15,
+      "recheck": 3,
+      "staff": 12,
+      "hold": 3
+    },
+    "unexpected_holds": 0,
+    "executions": 30,
+    "draft_ms": {
+      "median": 30.625,
+      "p95": 66.319
+    },
+    "decision_ms": {
+      "median": 83.775,
+      "p95": 189.296
+    }
+  }
+}

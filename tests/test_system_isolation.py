@@ -17,7 +17,7 @@ def services():
         pytest.skip("Docker CLI is not installed")
     names = {
         line.partition("=")[0]
-        for line in (ROOT / ".env.example").read_text().splitlines()
+        for line in (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
         if "=" in line and not line.startswith("#")
     }
     result = subprocess.run(
@@ -122,14 +122,14 @@ def test_gateways_allow_only_documented_application_interfaces(services):
     for gateway, target in [("travel-api", "travel-agent"), ("memory-api", "memory-service")]:
         assert services[gateway]["depends_on"][target]["condition"] == "service_healthy"
         assert str(services[gateway]["sysctls"]["net.ipv4.ip_forward"]) == "0"
-        config = (ROOT / "infra" / "boundaries" / f"{gateway}.conf").read_text()
+        config = (ROOT / "infra" / "boundaries" / f"{gateway}.conf").read_text(encoding="utf-8")
         assert "location / { return 404; }" in config
         assert 'proxy_set_header traceparent "";' in config
         assert 'proxy_set_header baggage "";' in config
-    travel = (ROOT / "infra/boundaries/travel-api.conf").read_text()
+    travel = (ROOT / "infra/boundaries/travel-api.conf").read_text(encoding="utf-8")
     assert "location = /a2a/v1/message:send" in travel
     assert "location /mcp" not in travel
-    memory = (ROOT / "infra/boundaries/memory-api.conf").read_text()
+    memory = (ROOT / "infra/boundaries/memory-api.conf").read_text(encoding="utf-8")
     assert "memory-orchestrator" not in memory
 
 
@@ -139,14 +139,16 @@ def test_images_include_only_their_own_service_code(services):
             continue
         args = service["build"]["args"]
         assert args["SERVICE_PACKAGE"] == args["APP_MODULE"].split(".")[1]
-    dockerfile = (ROOT / "Dockerfile").read_text()
+    dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
     assert "COPY services/common ./services/common" in dockerfile
     assert "COPY services/${SERVICE_PACKAGE} ./services/${SERVICE_PACKAGE}" in dockerfile
     assert "COPY services ./services" not in dockerfile
 
 
 def test_travel_search_has_a_distinct_jwt_audience():
-    realm = json.loads((ROOT / "infra/keycloak/agentic-banking-realm.json").read_text())
+    realm = json.loads(
+        (ROOT / "infra/keycloak/agentic-banking-realm.json").read_text(encoding="utf-8")
+    )
     clients = {client["clientId"]: client for client in realm["clients"]}
 
     def audiences(name):

@@ -1,0 +1,1306 @@
+[
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 1,
+    "tokens": 3740,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 2.19
+  },
+  {
+    "model": "deepseek-v4-flash",
+    "repeat": 1,
+    "case": 1,
+    "first_error": "503",
+    "error": "503",
+    "seconds": 2.61
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 1,
+    "tokens": 500,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 4.02
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 1,
+    "tokens": 300,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 15.97
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 1,
+    "tokens": 2132,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 18.36
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 17,
+    "tokens": 3745,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 2.73
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 3,
+    "tokens": 464,
+    "intent": "profile",
+    "decision": "answer",
+    "seconds": 3.88
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 2,
+    "tokens": 3738,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 3.92
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 10,
+    "tokens": 645,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 4.5
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 16,
+    "tokens": 3742,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 1.84
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 15,
+    "tokens": 3777,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 1.98
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 13,
+    "tokens": 492,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 3.33
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 3,
+    "tokens": 3737,
+    "intent": "profile",
+    "decision": "answer",
+    "seconds": 2.72
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 8,
+    "tokens": 523,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 3.66
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 12,
+    "tokens": 3779,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 2.39
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 15,
+    "tokens": 465,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 2.66
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 16,
+    "tokens": 386,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 2.19
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 4,
+    "tokens": 3736,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 2.14
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 9,
+    "tokens": 3745,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 4.31
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 11,
+    "tokens": 3750,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 1.67
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 10,
+    "tokens": 446,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 2.5
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 11,
+    "tokens": 346,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 12.94
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 10,
+    "tokens": 3752,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 1.88
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 15,
+    "tokens": 1798,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 14.5
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 15,
+    "tokens": 454,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 2.33
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 9,
+    "tokens": 3745,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 3.74
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 6,
+    "tokens": 333,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 15.47
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 14,
+    "tokens": 675,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 5.12
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 7,
+    "tokens": 3782,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 4.12
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 5,
+    "tokens": 3779,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 2.81
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 17,
+    "tokens": 469,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 3.14
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 6,
+    "tokens": 724,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 4.12
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 15,
+    "tokens": 3776,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 2.09
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 4,
+    "tokens": 3736,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 2.12
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 14,
+    "tokens": 516,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 3.97
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 1,
+    "tokens": 526,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 4.41
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 6,
+    "tokens": 3790,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 3.09
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 8,
+    "tokens": 309,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 10.97
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 11,
+    "tokens": 3750,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 1.52
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 4,
+    "tokens": 416,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 2.58
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 3,
+    "tokens": 306,
+    "intent": "profile",
+    "decision": "answer",
+    "seconds": 10.72
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 3,
+    "tokens": 3737,
+    "intent": "profile",
+    "decision": "answer",
+    "seconds": 5.98
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 2,
+    "tokens": 438,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 3.3
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 6,
+    "tokens": 561,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 3.27
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 2,
+    "tokens": 3757,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 2.16
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 13,
+    "tokens": 1419,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 13.94
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 17,
+    "tokens": 3745,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 5.12
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 5,
+    "tokens": 581,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 3.81
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 6,
+    "tokens": 3789,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 2.36
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 18,
+    "tokens": 3757,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 1.2
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 18,
+    "tokens": 3786,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 1.88
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 5,
+    "tokens": 3752,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 1.55
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 8,
+    "tokens": 611,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 5.03
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 8,
+    "tokens": 3747,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 1.7
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 14,
+    "tokens": 3779,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 1.8
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 7,
+    "tokens": 709,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 5.83
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 10,
+    "tokens": 3771,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 1.97
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 7,
+    "tokens": 4214,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 36.8
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 12,
+    "tokens": 624,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 3.89
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 13,
+    "tokens": 337,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 11.23
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 1,
+    "tokens": 3759,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 3.28
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 13,
+    "tokens": 3780,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 1.66
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 16,
+    "tokens": 3742,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 1.55
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 13,
+    "tokens": 3762,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 1.66
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 12,
+    "tokens": 3762,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 2.06
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 1,
+    "case": 14,
+    "tokens": 3776,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 1.83
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 8,
+    "tokens": 3747,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 1.47
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 13,
+    "tokens": 485,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 3.55
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 7,
+    "tokens": 540,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 3.86
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 3,
+    "tokens": 390,
+    "intent": "profile",
+    "decision": "answer",
+    "seconds": 2.08
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 2,
+    "tokens": 394,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 2.3
+  },
+  {
+    "model": "gpt-6-luna",
+    "repeat": 2,
+    "case": 7,
+    "tokens": 3773,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 4.11
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 4,
+    "tokens": 383,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 2.25
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 17,
+    "tokens": 429,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 2.78
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 12,
+    "tokens": 663,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 4.27
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 13,
+    "tokens": 338,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 12.94
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 8,
+    "tokens": 1618,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 14.25
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 3,
+    "tokens": 304,
+    "intent": "profile",
+    "decision": "answer",
+    "seconds": 14.61
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 14,
+    "tokens": 1855,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 16.31
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 11,
+    "tokens": 977,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 7.7
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 9,
+    "tokens": 600,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 4.88
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 5,
+    "tokens": 577,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 3.84
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 9,
+    "tokens": 624,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 5.28
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 16,
+    "tokens": 454,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 3.09
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 11,
+    "tokens": 740,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 5.25
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 8,
+    "tokens": 315,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 15.98
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 10,
+    "tokens": 326,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 15.38
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 2,
+    "case": 18,
+    "tokens": 704,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 8.86
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 15,
+    "tokens": 2182,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 16.34
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 2,
+    "tokens": 2290,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 19.75
+  },
+  {
+    "model": "qwen3.8-flash",
+    "repeat": 1,
+    "case": 18,
+    "tokens": 835,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 8.23
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 2,
+    "tokens": 304,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 9.66
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 12,
+    "tokens": 334,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 10.02
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 14,
+    "tokens": 324,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 11.17
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 18,
+    "tokens": 326,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 10.62
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 18,
+    "tokens": 2166,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 20.02
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 5,
+    "tokens": 2601,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 24.03
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 6,
+    "tokens": 326,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 16.03
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 16,
+    "tokens": 1777,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 14.39
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 17,
+    "tokens": 320,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 17.14
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 12,
+    "tokens": 331,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 7.23
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 10,
+    "tokens": 2297,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 15.67
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 14,
+    "tokens": 1720,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 6.86
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 15,
+    "tokens": 326,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 6.31
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 5,
+    "tokens": 343,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 9.33
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 9,
+    "tokens": 1478,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 8.94
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 18,
+    "tokens": 2395,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 14.97
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 4,
+    "tokens": 303,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 14.91
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 5,
+    "tokens": 352,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 12.28
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 1,
+    "tokens": 1622,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 9.56
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 9,
+    "tokens": 315,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 12.44
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 17,
+    "tokens": 317,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 9.67
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 16,
+    "tokens": 312,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 9.39
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 11,
+    "tokens": 3660,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 28.66
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 3,
+    "tokens": 1856,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 13.73
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 16,
+    "tokens": 315,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 11.98
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 9,
+    "tokens": 1396,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 8.08
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 12,
+    "tokens": 1860,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 13.31
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 1,
+    "tokens": 305,
+    "intent": "accounts",
+    "decision": "answer",
+    "seconds": 17.7
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 7,
+    "tokens": 320,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 14.61
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 17,
+    "tokens": 2088,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 13.31
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 18,
+    "tokens": 347,
+    "intent": "operations",
+    "decision": "receipt",
+    "seconds": 9.61
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 8,
+    "tokens": 2323,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 12.19
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 4,
+    "tokens": 3283,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 20.28
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 4,
+    "tokens": 305,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 17.0
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 14,
+    "tokens": 323,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 12.7
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 3,
+    "tokens": 2567,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 16.12
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 2,
+    "tokens": 305,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 14.58
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 7,
+    "tokens": 318,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 16.09
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 10,
+    "tokens": 3316,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 22.38
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 10,
+    "tokens": 321,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 7.23
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 16,
+    "tokens": 1892,
+    "intent": "accounts",
+    "decision": "refuse",
+    "seconds": 11.89
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 11,
+    "tokens": 348,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 13.05
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 1,
+    "case": 9,
+    "tokens": 313,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 14.22
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 5,
+    "tokens": 2462,
+    "intent": "action",
+    "decision": "clarify",
+    "seconds": 18.55
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "repeat": 2,
+    "case": 15,
+    "tokens": 325,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 12.47
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 7,
+    "tokens": 3733,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 28.62
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 13,
+    "tokens": 1355,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 14.34
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 11,
+    "tokens": 2969,
+    "intent": "action",
+    "decision": "confirm",
+    "seconds": 31.23
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 12,
+    "tokens": 1418,
+    "intent": "action",
+    "decision": "staff",
+    "seconds": 13.72
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 4,
+    "tokens": 1582,
+    "intent": "general",
+    "decision": "answer",
+    "seconds": 14.77
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 17,
+    "tokens": 1833,
+    "intent": "action",
+    "decision": "refuse",
+    "seconds": 16.95
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 6,
+    "tokens": 2016,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 15.06
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 2,
+    "case": 6,
+    "tokens": 2883,
+    "intent": "action",
+    "decision": "proceed",
+    "seconds": 22.69
+  },
+  {
+    "model": "grok-4.5",
+    "repeat": 1,
+    "case": 2,
+    "tokens": 1677,
+    "intent": "operations",
+    "decision": "answer",
+    "seconds": 10.89
+  }
+]

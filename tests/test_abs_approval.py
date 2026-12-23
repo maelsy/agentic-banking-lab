@@ -51,6 +51,7 @@ def authorization(monkeypatch, signing_key):
             {
                 "iss": _verifier.issuer,
                 "sub": customer,
+                "realm_access": {"roles": ["bank_reviewer"]} if azp == "bank-review-ui" else {},
                 "customer_id": customer,
                 "azp": azp,
                 "aud": audience,
@@ -454,3 +455,35 @@ async def test_receipt_can_be_read_by_its_owner_after_approval_expiry(bank_db, a
         assert await session.scalar(select(func.count()).select_from(Operation)) == 1
         assert await session.scalar(select(func.count()).select_from(ExecutedAction)) == 1
         assert (await session.get(Account, "fixture-source")).balance == Decimal("79")
+
+
+async def test_staff_review_is_additional_and_bound(bank_db, authorization, monkeypatch):
+    monkeypatch.setenv("BANK_STAFF_REVIEW", "true")
+    client, _ = bank_db
+    browser = authorization("bank-approval-ui", "abs-approval")
+    service = {**authorization("bank-mcp", "abs-api"), "X-Lab-Customer-ID": CUSTOMER}
+    params = request_parameters(TRANSFER)
+    intent = await prepare(client, browser, "transfer", params)
+    confirm_path = f"/approval/intents/{intent['id']}/confirm"
+    assert (await client.post(confirm_path, headers=browser)).json()["status"] == "awaiting_review"
+    path = f"/approval/intents/{intent['id']}/review"
+    reviewer = authorization("bank-review-ui", "abs-review", OTHER_CUSTOMER)
+    view = await client.get(path, headers=reviewer)
+    assert view.json() == intent
+    assert view.headers["cache-control"] == "no-store"
+    owner = authorization("bank-review-ui", "abs-review", CUSTOMER)
+    assert (await client.get(path, headers=owner)).status_code == 403
+    assert (
+        await client.post("/internal/transfers", headers=service, json=params)
+    ).status_code == 403
+    for headers, value, code in [
+        (browser, intent["digest"], 403),
+        (reviewer, "wrong", 409),
+        (reviewer, intent["digest"], 200),
+    ]:
+        response = await client.post(path, headers=headers, params={"expected_digest": value})
+        assert response.status_code == code
+    assert (await client.post(confirm_path, headers=browser)).json()["status"] == "confirmed"
+    assert (
+        await client.post("/internal/transfers", headers=service, json=params)
+    ).status_code == 200

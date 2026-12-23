@@ -11,7 +11,9 @@ from openai import APIConnectionError, APIStatusError, APITimeoutError, AsyncOpe
 from pymongo import ASCENDING, DESCENDING, AsyncMongoClient
 
 from services.common.llm import LLMServiceError
+from services.common.memory_policy import mode
 from services.common.tracing import observation, traced
+from services.memory_service import provenance
 
 MemoryType = Literal["semantic", "procedural", "episodic", "working"]
 
@@ -152,6 +154,7 @@ class MemoryStore:
         user_id: str | None,
         query_vector: list[float],
         limit: int,
+        purpose: str = "general",
     ) -> list[dict[str, Any]]:
         self.ensure_ready()
         selector: dict[str, Any] = {
@@ -160,7 +163,12 @@ class MemoryStore:
             "embedding": {"$type": "array"},
             "$or": [{"expires_at": None}, {"expires_at": {"$gt": datetime.now(UTC)}}],
         }
-        if memory_type == "procedural":
+        if mode():
+            scopes = [{"user_id": "*", "provenance.source_type": "directory"}]
+            if user_id and user_id != "*":
+                scopes.append({"user_id": user_id})
+            selector["$and"] = [{"$or": scopes}]
+        elif memory_type == "procedural":
             selector["user_id"] = "*" if user_id is None else {"$in": [user_id, "*"]}
         elif user_id is not None:
             selector["user_id"] = {"$in": [user_id, "*"]}
@@ -168,7 +176,9 @@ class MemoryStore:
             await self.memories.find(selector).sort("created_at", DESCENDING).limit(500).to_list()
         )
         scored = [
-            (cosine_similarity(query_vector, row.get("embedding") or []), row) for row in rows
+            (cosine_similarity(query_vector, row.get("embedding") or []), row)
+            for row in rows
+            if provenance.visible(row, user_id, purpose)
         ]
         scored.sort(key=lambda item: item[0], reverse=True)
         return [
@@ -191,6 +201,7 @@ class MemoryStore:
         payload: dict[str, Any] | None = None,
         expires_at: datetime | None = None,
         created_by: str,
+        lineage: dict | None = None,
     ) -> dict[str, Any]:
         self.ensure_ready()
         now = datetime.now(UTC)
@@ -202,6 +213,7 @@ class MemoryStore:
             "payload": payload,
             "conversation_id": None,
             "metadata": metadata or {},
+            "provenance": lineage or provenance.origin("unknown", created_by, trust="unknown"),
             "embedding": embedding,
             "embedding_model": embedding_model,
             "expires_at": expires_at,
