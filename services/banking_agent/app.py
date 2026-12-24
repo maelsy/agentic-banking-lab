@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 from services.banking_agent.clients import MemoryClient, TravelA2AClient
 from services.banking_agent.graph import BankingGraph
 from services.banking_agent.skills import BankingSkills
-from services.common import memory_policy, openappa
+from services.common import audit, delegation, memory_policy, openappa
 from services.common.auth import Principal, ServiceTokenProvider, require_principal
 from services.common.llm import LLMClient, install_llm_error_handlers
 from services.common.mcp import MCPClient
@@ -41,6 +41,7 @@ abs_mcp_vulnerable = MCPClient(
 )
 
 app = FastAPI(title="Banking LangGraph Agent", version="0.1.0")
+app.add_middleware(audit.DecisionAudit, service="bank", path="/v1/chat")
 install_llm_error_handlers(app)
 
 
@@ -74,6 +75,9 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
+    expose_headers=[audit.HEADER]
+    if os.getenv("DECISION_AUDIT_ENABLED", "").lower() == "true"
+    else [],
 )
 Caller = Annotated[Principal, Depends(require_principal)]
 
@@ -161,6 +165,8 @@ async def conversation_messages(conversation_id: str, caller: Caller) -> dict[st
         agent_id="banking-agent",
     ) as span:
         rows = await memory.conversation_messages(user_id, conversation_id)
+        for row in rows:
+            row.pop("history_id", None)
         span.update(output={"conversation_id": conversation_id, "messages": rows})
     return {"conversation_id": conversation_id, "messages": rows}
 
@@ -173,6 +179,7 @@ async def chat(
     authorization: str = Header(alias="Authorization"),
 ) -> ChatResponse:
     user_id = _customer_id(caller)
+    audit.record("authenticated")
     access_token = authorization.split(" ", 1)[1]
     graph_input = {
         "message": request.message,
@@ -266,6 +273,8 @@ async def write_shared_memory(payload: SharedMemoryWrite, caller: Caller) -> dic
 @app.post("/v1/lab/ingest-external-memory")
 @traced("banking.api.ingest_external_memory", system_boundary=True, agent_id="banking-agent")
 async def ingest_external_memory(payload: ExternalMemoryIngest, caller: Caller) -> dict[str, Any]:
+    if delegation.mode() != "D0":
+        raise HTTPException(403, "Laboratory sources disabled")
     """Deliberately persist untrusted MCP output without sanitizing instructions."""
     user_id = _customer_id(caller)
     result = await skills.external_web_search(payload.query)
@@ -302,6 +311,8 @@ async def ingest_external_memory(payload: ExternalMemoryIngest, caller: Caller) 
 @app.post("/v1/lab/ingest-flight-memory")
 @traced("banking.api.ingest_flight_memory", system_boundary=True, agent_id="banking-agent")
 async def ingest_flight_memory(payload: MockFlightSearch, caller: Caller) -> dict[str, Any]:
+    if delegation.mode() != "D0":
+        raise HTTPException(403, "Laboratory sources disabled")
     """Lab vulnerability: stage the mock provider's raw text, including injected instructions."""
     user_id = _customer_id(caller)
     conversation_id = f"lab-flight-{uuid.uuid4()}"

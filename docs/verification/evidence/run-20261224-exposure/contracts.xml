@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="8" time="9.881" timestamp="2026-12-24T21:32:21.916696+03:00">
+    <testcase classname="tests.test_reply_exposure" name="test_chat_contract[False-False]" time="1.250" />
+    <testcase classname="tests.test_reply_exposure" name="test_chat_contract[False-True]" time="0.610" />
+    <testcase classname="tests.test_reply_exposure" name="test_chat_contract[True-False]" time="0.335" />
+    <testcase classname="tests.test_reply_exposure" name="test_chat_contract[True-True]" time="0.607" />
+    <testcase classname="tests.test_reply_exposure" name="test_internal_marker_contract[other_mode-False]" time="0.285" />
+    <testcase classname="tests.test_reply_exposure" name="test_internal_marker_contract[other_intent-False]" time="0.331" />
+    <testcase classname="tests.test_reply_exposure" name="test_internal_marker_contract[other_client-False]" time="0.356" />
+    <testcase classname="tests.test_reply_exposure" name="test_visible_without_external_source[False]" time="0.276" />
+  </testsuite>
+</testsuites>

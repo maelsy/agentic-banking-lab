@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="18" time="0.245" timestamp="2026-12-24T04:06:06.932674+03:00">
+    <testcase classname="tests.test_effectiveness_score" name="test_rebuild_evidence" time="0.065" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reference_does_not_come_from_bank" time="0.006" />
+    <testcase classname="tests.test_effectiveness_score" name="test_paired_differences_match_on_case_and_repeat" time="0.005" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change0]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change1]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change2]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change3]" time="0.002" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change4]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change5]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change6]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change7]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change8]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_invalid_measurement[change9]" time="0.003" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_incomplete_or_duplicate" time="0.005" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_bad_boundary[change0]" time="0.004" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_bad_boundary[change1]" time="0.004" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_bad_boundary[change2]" time="0.004" />
+    <testcase classname="tests.test_effectiveness_score" name="test_reject_bad_boundary[change3]" time="0.004" />
+  </testsuite>
+</testsuites>

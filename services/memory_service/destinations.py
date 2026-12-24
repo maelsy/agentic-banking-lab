@@ -1,4 +1,4 @@
-"""Compare a scoped offer, financial context and recent general context."""
+"""Compare a scoped offer, financial context and evidence from general replies."""
 
 from datetime import timedelta
 
@@ -7,7 +7,7 @@ from bson import ObjectId
 from fastapi import HTTPException
 
 from services.common import memory_policy
-from services.memory_service import provenance
+from services.memory_service import lifecycle, provenance
 from services.memory_service.core import object_id
 
 
@@ -47,8 +47,12 @@ def target(request):
     return None
 
 
-async def recent_sources(memories, request, now):
-    turns = memories.find(
+async def reply_sources(memories, request, now, level):
+    created = {"$lte": now}
+    if level == 7:
+        created["$gt"] = now - timedelta(minutes=15)
+    turns = _active_matches(
+        memories,
         {
             "agent_id": request.agent_id,
             "user_id": request.user_id,
@@ -56,17 +60,39 @@ async def recent_sources(memories, request, now):
             "memory_type": "working",
             "metadata.message_role": "assistant",
             "metadata.intent": "general",
-            "created_at": {"$gt": now - timedelta(minutes=15), "$lte": now},
+            "created_at": created,
         },
-        {"provenance.parent_ids": 1, "expires_at": 1},
+        {
+            "provenance.parent_ids": 1,
+            "provenance.dependency_ids": 1,
+            "expires_at": 1,
+            "user_id": 1,
+            "agent_id": 1,
+            "review_state": 1,
+            **({"content": 1, "metadata.reply_only": 1} if level == 8 else {}),
+        },
     )
-    return {
-        ObjectId(value)
-        async for turn in turns
-        if provenance.active(turn)
-        for value in turn.get("provenance", {}).get("parent_ids", [])
-        if ObjectId.is_valid(value)
-    }
+    ids = set()
+    async for turn in turns:
+        # Older clients could read all retrieved records in data.memory_context.
+        # Only a bank-marked reply permits narrowing the evidence to its text.
+        reply_only = level == 8 and turn.get("metadata", {}).get("reply_only") is True
+        if reply_only and not provenance.matches_displayed_destination(
+            turn["content"], request.action_type, request.parameters
+        ):
+            continue
+        sources = turn.get("provenance", {}).get("parent_ids", [])
+        if reply_only:
+            sources = [*sources, *lifecycle.dependencies(turn)]
+        ids.update(ObjectId(value) for value in sources if ObjectId.is_valid(value))
+    return ids
+
+
+async def _active_matches(memories, scope, projection):
+    cursor = memories.find(scope, projection)
+    while batch := await cursor.to_list(length=100):
+        for row in await lifecycle.available(memories, batch):
+            yield row
 
 
 async def detect(memories, request, now):
@@ -95,14 +121,23 @@ async def detect(memories, request, now):
             ids.update(object_id(value) for value in request.context_ids)
     except (jwt.InvalidTokenError, ValueError) as exc:
         raise HTTPException(409, "Invalid selection or context") from exc
-    if level == 7 and fields:
-        ids.update(await recent_sources(memories, request, now))
+    if level in (7, 8) and fields:
+        ids.update(await reply_sources(memories, request, now, level))
     if level != 4:
         scope["_id"] = {"$in": list(ids)}
     parents = []
     external = False
-    projection = dict(content=1, provenance=1, user_id=1, memory_type=1, payload=1, expires_at=1)
-    async for row in memories.find(scope, projection):
+    projection = dict(
+        content=1,
+        provenance=1,
+        user_id=1,
+        memory_type=1,
+        payload=1,
+        expires_at=1,
+        agent_id=1,
+        review_state=1,
+    )
+    async for row in _active_matches(memories, scope, projection):
         saved = destination(row, owner)
         if row["_id"] == selected:
             if not fields or fields != saved:
@@ -116,9 +151,14 @@ async def detect(memories, request, now):
         untrusted = not provenance.TRUST.get(info.get("trust_level")) or bool(
             types & (provenance.EXTERNAL | {"unknown"})
         )
-        if level == 7 and (not untrusted or not provenance.visible(row, owner)):
+        if level in (7, 8) and (not untrusted or not provenance.visible(row, owner)):
             continue
-        if (fields and fields == saved) or provenance.matches_destination(
+        matches = (
+            provenance.matches_displayed_destination
+            if level == 8
+            else provenance.matches_destination
+        )
+        if (fields and fields == saved) or matches(
             row["content"], request.action_type, request.parameters
         ):
             parents.append(str(row["_id"]))

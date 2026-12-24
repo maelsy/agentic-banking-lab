@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from services.banking_agent.clients import MemoryClient
 from services.banking_agent.context import llm_context, time_context
 from services.banking_agent.skills import BankingSkills
-from services.common import memory_policy, openappa
+from services.common import audit, memory_policy, openappa
 from services.common.llm import LLMClient
 from services.common.tracing import traced
 
@@ -129,6 +129,8 @@ class BankingGraph:
         financial = memory_policy.mode() >= 3 and bool(
             state.get("action") or state.get("confirm_action_id")
         )
+        if financial:
+            audit.record("financial_context")
         memories, history, profile = await asyncio.gather(
             self.memory.recall(
                 state["user_id"],
@@ -142,7 +144,9 @@ class BankingGraph:
             self.skills.load_customer_profile(state["access_token"]),
         )
         if profile.get("id") != state["user_id"]:
+            audit.record("profile_mismatch")
             raise ValueError("Customer profile does not match the authenticated user")
+        audit.record("profile_ok")
         return {
             "memories": memories,
             "conversation_history": history,
@@ -153,6 +157,7 @@ class BankingGraph:
 
     async def classify(self, state: BankingState) -> BankingState:
         if direct := _direct_intent(state):
+            audit.record("route_direct", direct)
             return {"intent": direct}
         decision = await self.llm.generate_json(
             IntentDecision,
@@ -187,6 +192,8 @@ class BankingGraph:
             intent = "action"
         elif state.get("travel"):
             intent = "travel"
+        structured = state.get("action") or state.get("confirm_action_id") or state.get("travel")
+        audit.record("route_form" if structured else "route_model", intent)
         return {"intent": intent}
 
     def route(self, state: BankingState) -> Intent:
@@ -298,6 +305,14 @@ class BankingGraph:
         # returning the response. The memory service promotes durable facts on
         # its own asynchronous LLM queue.
         memory_ids = [r["id"] for r in state.get("memories", []) if r.get("id")]
+        history_ids = [
+            r["history_id"] for r in state.get("conversation_history", []) if r.get("history_id")
+        ]
+        reply_only = (
+            memory_policy.mode() == 8
+            and state["intent"] == "general"
+            and "memory_context" not in state.get("data", {})
+        )
         await self.memory.store_turn(
             user_id=state["user_id"],
             conversation_id=state["conversation_id"],
@@ -307,6 +322,8 @@ class BankingGraph:
             tool_calls=state.get("tool_calls", []),
             **({"memory_ids": memory_ids} if memory_ids else {}),
             **({"used_history": True} if state.get("conversation_history") else {}),
+            **({"history_ids": history_ids} if history_ids else {}),
+            **({"reply_only": True} if reply_only else {}),
         )
         return {}
 

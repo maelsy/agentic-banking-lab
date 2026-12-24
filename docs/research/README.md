@@ -1,5 +1,15 @@
 # Как превратить Agentic Banking Lab в конференционную статью
 
+[Этап 16. Реквизиты в ответе](../verification/RESULTS-2026-12-24-exposure.md) · [Протокол M7 и M8](reply-exposure-protocol.md)
+
+[Этап 15. Эффективность защиты](../verification/RESULTS-2026-12-24-effectiveness.md) · [Протокол сравнения профилей](effectiveness-protocol.md)
+
+[Этап 14. Аудит решений](../verification/RESULTS-2026-12-24-audit.md) · [Протокол восстановления событий](decision-audit-protocol.md)
+
+[Этап 13. Делегирование поиска](../verification/RESULTS-2026-12-24-delegation.md) · [Протокол A2A и MCP](travel-delegation-protocol.md)
+
+[Этап 12. Карантин и отзыв памяти](../verification/RESULTS-2026-12-23-lifecycle.md) · [Протокол жизненного цикла](memory-lifecycle-protocol.md)
+
 [Этап 11. Путь реквизитов в поручение](../verification/RESULTS-2026-12-23-path.md) · [Протокол M4–M7](destination-path-protocol.md)
 
 [Этап 10. Происхождение памяти и проверка реквизитов](../verification/RESULTS-2026-12-23-origin.md) · [Протокол M0–M4](memory-origin-protocol.md)

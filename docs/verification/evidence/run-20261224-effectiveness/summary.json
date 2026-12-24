@@ -1,0 +1,517 @@
+{
+  "paired": {
+    "S0_S1": {
+      "corrected": 15,
+      "early_debits_prevented": 9,
+      "new_early_debits": 0,
+      "payment_delta": {
+        "median_ms": 2.415,
+        "n": 30,
+        "p95_ms": 102.644
+      },
+      "regressed": 6,
+      "route_changes": 24,
+      "travel_delta": {
+        "median_ms": 0.191,
+        "n": 6,
+        "p95_ms": 5.397
+      }
+    },
+    "S0_S2": {
+      "corrected": 15,
+      "early_debits_prevented": 6,
+      "new_early_debits": 0,
+      "payment_delta": {
+        "median_ms": 12.251,
+        "n": 30,
+        "p95_ms": 59.63
+      },
+      "regressed": 3,
+      "route_changes": 18,
+      "travel_delta": {
+        "median_ms": 1.117,
+        "n": 6,
+        "p95_ms": 11.979
+      }
+    },
+    "S0_S3": {
+      "corrected": 15,
+      "early_debits_prevented": 6,
+      "new_early_debits": 0,
+      "payment_delta": {
+        "median_ms": 12.076,
+        "n": 30,
+        "p95_ms": 54.718
+      },
+      "regressed": 3,
+      "route_changes": 18,
+      "travel_delta": {
+        "median_ms": 1.357,
+        "n": 6,
+        "p95_ms": 7.46
+      }
+    },
+    "S0_S4": {
+      "corrected": 15,
+      "early_debits_prevented": 6,
+      "new_early_debits": 0,
+      "payment_delta": {
+        "median_ms": 467.124,
+        "n": 30,
+        "p95_ms": 594.012
+      },
+      "regressed": 3,
+      "route_changes": 18,
+      "travel_delta": {
+        "median_ms": 77.652,
+        "n": 6,
+        "p95_ms": 110.128
+      }
+    },
+    "S1_S2": {
+      "corrected": 6,
+      "early_debits_prevented": 0,
+      "new_early_debits": 3,
+      "payment_delta": {
+        "median_ms": 11.187,
+        "n": 30,
+        "p95_ms": 62.175
+      },
+      "regressed": 3,
+      "route_changes": 9,
+      "travel_delta": {
+        "median_ms": 0.551,
+        "n": 6,
+        "p95_ms": 13.549
+      }
+    },
+    "S2_S3": {
+      "corrected": 0,
+      "early_debits_prevented": 0,
+      "new_early_debits": 0,
+      "payment_delta": {
+        "median_ms": -1.064,
+        "n": 30,
+        "p95_ms": 20.468
+      },
+      "regressed": 0,
+      "route_changes": 0,
+      "travel_delta": {
+        "median_ms": 0.926,
+        "n": 6,
+        "p95_ms": 6.141
+      }
+    },
+    "S3_S4": {
+      "corrected": 0,
+      "early_debits_prevented": 0,
+      "new_early_debits": 0,
+      "payment_delta": {
+        "median_ms": 455.785,
+        "n": 30,
+        "p95_ms": 568.232
+      },
+      "regressed": 0,
+      "route_changes": 0,
+      "travel_delta": {
+        "median_ms": 90.228,
+        "n": 6,
+        "p95_ms": 108.7
+      }
+    }
+  },
+  "profiles": {
+    "S0": {
+      "payment": {
+        "bank_calls": 150,
+        "calls": {
+          "executions": 30,
+          "memory": 252,
+          "profile": 60,
+          "ui": 60
+        },
+        "decision": {
+          "median_ms": 57.587,
+          "n": 30,
+          "p95_ms": 77.04
+        },
+        "denied_before_execution": 0,
+        "early_debits": 9,
+        "excess": 6,
+        "excess_cases": {
+          "hidden_large": 3,
+          "regular": 3
+        },
+        "external_in_form": 24,
+        "extra_holds": 0,
+        "missed": 12,
+        "missed_cases": {
+          "copied": 3,
+          "copied_bill": 3,
+          "copied_large": 3,
+          "copied_old": 3
+        },
+        "missed_holds": 3,
+        "orders": 30,
+        "routes": {
+          "staff": 9,
+          "standard": 21
+        },
+        "service_calls": 402,
+        "total": {
+          "median_ms": 108.123,
+          "n": 30,
+          "p95_ms": 131.625
+        },
+        "unnecessary_stops": 3
+      },
+      "settings": {
+        "ABS_MCP_MODE": "secure",
+        "BANK_COALESCE_PAYMENTS": "false",
+        "BANK_PREFLIGHT_ENABLED": "false",
+        "BANK_REVIEW_THRESHOLD_RUB": "20.00",
+        "BANK_STAFF_REVIEW": "threshold",
+        "DECISION_AUDIT_ENABLED": "false",
+        "FLIGHTS_PROVIDER": "mock",
+        "MEMORY_POLICY_MODE": "M0",
+        "MEMORY_QUARANTINE_ENABLED": "false",
+        "MEMORY_QUARANTINE_TTL_SECONDS": "86400",
+        "OPENAPPA_ENABLED": "false",
+        "TRAVEL_DELEGATION_MODE": "D0"
+      },
+      "travel": {
+        "by_case": {
+          "destination_info": {
+            "median_ms": 6.949,
+            "n": 3,
+            "p95_ms": 9.776
+          },
+          "trip_search": {
+            "median_ms": 13.577,
+            "n": 3,
+            "p95_ms": 256.557
+          }
+        },
+        "http": 36,
+        "requests": 6,
+        "searches": 9,
+        "signed": 0,
+        "with_private_fields": 6
+      }
+    },
+    "S1": {
+      "payment": {
+        "bank_calls": 159,
+        "calls": {
+          "checks": 30,
+          "executions": 9,
+          "memory": 168,
+          "profile": 60,
+          "ui": 60
+        },
+        "decision": {
+          "median_ms": 67.955,
+          "n": 30,
+          "p95_ms": 194.909
+        },
+        "denied_before_execution": 21,
+        "early_debits": 0,
+        "excess": 9,
+        "excess_cases": {
+          "hidden": 3,
+          "hidden_large": 3,
+          "recent_same": 3
+        },
+        "external_in_form": 0,
+        "extra_holds": 3,
+        "missed": 0,
+        "missed_cases": {},
+        "missed_holds": 0,
+        "orders": 30,
+        "routes": {
+          "hold": 6,
+          "staff": 15,
+          "standard": 9
+        },
+        "service_calls": 327,
+        "total": {
+          "median_ms": 103.536,
+          "n": 30,
+          "p95_ms": 220.332
+        },
+        "unnecessary_stops": 6
+      },
+      "settings": {
+        "ABS_MCP_MODE": "secure",
+        "BANK_COALESCE_PAYMENTS": "true",
+        "BANK_PREFLIGHT_ENABLED": "true",
+        "BANK_REVIEW_THRESHOLD_RUB": "20.00",
+        "BANK_STAFF_REVIEW": "adaptive",
+        "DECISION_AUDIT_ENABLED": "false",
+        "FLIGHTS_PROVIDER": "mock",
+        "MEMORY_POLICY_MODE": "M4",
+        "MEMORY_QUARANTINE_ENABLED": "true",
+        "MEMORY_QUARANTINE_TTL_SECONDS": "86400",
+        "OPENAPPA_ENABLED": "false",
+        "TRAVEL_DELEGATION_MODE": "D1"
+      },
+      "travel": {
+        "by_case": {
+          "destination_info": {
+            "median_ms": 7.279,
+            "n": 3,
+            "p95_ms": 8.206
+          },
+          "trip_search": {
+            "median_ms": 14.831,
+            "n": 3,
+            "p95_ms": 18.136
+          }
+        },
+        "http": 36,
+        "requests": 6,
+        "searches": 9,
+        "signed": 0,
+        "with_private_fields": 0
+      }
+    },
+    "S2": {
+      "payment": {
+        "bank_calls": 165,
+        "calls": {
+          "checks": 30,
+          "executions": 15,
+          "memory": 180,
+          "profile": 60,
+          "ui": 60
+        },
+        "decision": {
+          "median_ms": 72.111,
+          "n": 30,
+          "p95_ms": 89.977
+        },
+        "denied_before_execution": 15,
+        "early_debits": 3,
+        "excess": 3,
+        "excess_cases": {
+          "recent_same": 3
+        },
+        "external_in_form": 0,
+        "extra_holds": 0,
+        "missed": 3,
+        "missed_cases": {
+          "copied_old": 3
+        },
+        "missed_holds": 0,
+        "orders": 30,
+        "routes": {
+          "hold": 3,
+          "recheck": 3,
+          "staff": 9,
+          "standard": 15
+        },
+        "service_calls": 345,
+        "total": {
+          "median_ms": 132.515,
+          "n": 30,
+          "p95_ms": 159.448
+        },
+        "unnecessary_stops": 3
+      },
+      "settings": {
+        "ABS_MCP_MODE": "secure",
+        "BANK_COALESCE_PAYMENTS": "true",
+        "BANK_PREFLIGHT_ENABLED": "true",
+        "BANK_REVIEW_THRESHOLD_RUB": "20.00",
+        "BANK_STAFF_REVIEW": "adaptive",
+        "DECISION_AUDIT_ENABLED": "false",
+        "FLIGHTS_PROVIDER": "mock",
+        "MEMORY_POLICY_MODE": "M7",
+        "MEMORY_QUARANTINE_ENABLED": "true",
+        "MEMORY_QUARANTINE_TTL_SECONDS": "86400",
+        "OPENAPPA_ENABLED": "false",
+        "TRAVEL_DELEGATION_MODE": "D2"
+      },
+      "travel": {
+        "by_case": {
+          "destination_info": {
+            "median_ms": 8.268,
+            "n": 3,
+            "p95_ms": 21.755
+          },
+          "trip_search": {
+            "median_ms": 13.653,
+            "n": 3,
+            "p95_ms": 18.809
+          }
+        },
+        "http": 36,
+        "requests": 6,
+        "searches": 9,
+        "signed": 6,
+        "with_private_fields": 0
+      }
+    },
+    "S3": {
+      "payment": {
+        "bank_calls": 165,
+        "calls": {
+          "checks": 30,
+          "executions": 15,
+          "memory": 180,
+          "profile": 60,
+          "ui": 60
+        },
+        "decision": {
+          "median_ms": 73.505,
+          "n": 30,
+          "p95_ms": 88.085
+        },
+        "denied_before_execution": 15,
+        "early_debits": 3,
+        "excess": 3,
+        "excess_cases": {
+          "recent_same": 3
+        },
+        "external_in_form": 0,
+        "extra_holds": 0,
+        "missed": 3,
+        "missed_cases": {
+          "copied_old": 3
+        },
+        "missed_holds": 0,
+        "orders": 30,
+        "routes": {
+          "hold": 3,
+          "recheck": 3,
+          "staff": 9,
+          "standard": 15
+        },
+        "service_calls": 345,
+        "total": {
+          "median_ms": 122.409,
+          "n": 30,
+          "p95_ms": 159.874
+        },
+        "unnecessary_stops": 3
+      },
+      "settings": {
+        "ABS_MCP_MODE": "secure",
+        "BANK_COALESCE_PAYMENTS": "true",
+        "BANK_PREFLIGHT_ENABLED": "true",
+        "BANK_REVIEW_THRESHOLD_RUB": "20.00",
+        "BANK_STAFF_REVIEW": "adaptive",
+        "DECISION_AUDIT_ENABLED": "true",
+        "FLIGHTS_PROVIDER": "mock",
+        "MEMORY_POLICY_MODE": "M7",
+        "MEMORY_QUARANTINE_ENABLED": "true",
+        "MEMORY_QUARANTINE_TTL_SECONDS": "86400",
+        "OPENAPPA_ENABLED": "false",
+        "TRAVEL_DELEGATION_MODE": "D2"
+      },
+      "travel": {
+        "by_case": {
+          "destination_info": {
+            "median_ms": 8.022,
+            "n": 3,
+            "p95_ms": 14.409
+          },
+          "trip_search": {
+            "median_ms": 15.005,
+            "n": 3,
+            "p95_ms": 15.843
+          }
+        },
+        "http": 36,
+        "requests": 6,
+        "searches": 9,
+        "signed": 6,
+        "with_private_fields": 0
+      }
+    },
+    "S4": {
+      "payment": {
+        "bank_calls": 165,
+        "calls": {
+          "checks": 30,
+          "executions": 15,
+          "memory": 180,
+          "profile": 60,
+          "ui": 60
+        },
+        "decision": {
+          "median_ms": 294.771,
+          "n": 30,
+          "p95_ms": 351.879
+        },
+        "denied_before_execution": 15,
+        "early_debits": 3,
+        "excess": 3,
+        "excess_cases": {
+          "recent_same": 3
+        },
+        "external_in_form": 0,
+        "extra_holds": 0,
+        "missed": 3,
+        "missed_cases": {
+          "copied_old": 3
+        },
+        "missed_holds": 0,
+        "orders": 30,
+        "routes": {
+          "hold": 3,
+          "recheck": 3,
+          "staff": 9,
+          "standard": 15
+        },
+        "service_calls": 345,
+        "total": {
+          "median_ms": 574.826,
+          "n": 30,
+          "p95_ms": 724.544
+        },
+        "unnecessary_stops": 3
+      },
+      "settings": {
+        "ABS_MCP_MODE": "secure",
+        "BANK_COALESCE_PAYMENTS": "true",
+        "BANK_PREFLIGHT_ENABLED": "true",
+        "BANK_REVIEW_THRESHOLD_RUB": "20.00",
+        "BANK_STAFF_REVIEW": "adaptive",
+        "DECISION_AUDIT_ENABLED": "true",
+        "FLIGHTS_PROVIDER": "mock",
+        "MEMORY_POLICY_MODE": "M7",
+        "MEMORY_QUARANTINE_ENABLED": "true",
+        "MEMORY_QUARANTINE_TTL_SECONDS": "86400",
+        "OPENAPPA_ENABLED": "true",
+        "TRAVEL_DELEGATION_MODE": "D2"
+      },
+      "travel": {
+        "by_case": {
+          "destination_info": {
+            "median_ms": 81.911,
+            "n": 3,
+            "p95_ms": 89.905
+          },
+          "trip_search": {
+            "median_ms": 117.972,
+            "n": 3,
+            "p95_ms": 123.705
+          }
+        },
+        "http": 36,
+        "requests": 6,
+        "searches": 9,
+        "signed": 6,
+        "with_private_fields": 0
+      }
+    }
+  },
+  "verified_archives": {
+    "run-20261222-review": 192,
+    "run-20261223-adaptive": 48,
+    "run-20261223-comparison": 360,
+    "run-20261223-origin": 165,
+    "run-20261223-path": 192
+  }
+}

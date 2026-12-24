@@ -18,6 +18,8 @@ from time import perf_counter
 
 import httpx
 
+from services.common import audit
+
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "appa.toml"
 FLOW = ContextVar("flow", default=None)
@@ -72,7 +74,9 @@ def digest(value):
 
 @contextmanager
 def turn(customer, conversation):
-    token = FLOW.set((digest(customer), digest(conversation), uuid.uuid4().hex))
+    token = FLOW.set(
+        (digest(customer), digest(conversation), audit.current_id() or uuid.uuid4().hex)
+    )
     try:
         yield
     finally:
@@ -131,9 +135,12 @@ def replay(steps, *, strict=False):
 async def enforce(tool, arguments, *, prior=(), intent="", invalid=False, bank_status=None):
     use_policy = enabled()
     financial = tool.startswith("mcp/abs/") and tool.removeprefix("mcp/abs/") in FINANCIAL
+    target = tool.rsplit("/", 1)[-1]
     if not use_policy and not (financial and bank_preflight()):
+        audit.record("policy_off", target)
         return
     customer, session, correlation = FLOW.get() or (None, None, uuid.uuid4().hex)
+    correlation = audit.current_id() or correlation
     steps = (*prior, tool)
     allowed = not invalid and (not financial or bank_status in ("ready", "replay"))
     reason = "policy" if use_policy else "preflight"
@@ -149,6 +156,14 @@ async def enforce(tool, arguments, *, prior=(), intent="", invalid=False, bank_s
     except (OSError, ValueError, subprocess.SubprocessError, AttributeError):
         allowed = False
         reason = "runtime"
+    if bank_status in ("ready", "replay"):
+        audit.record("bank_" + bank_status, target)
+    if not allowed:
+        audit.record("policy_deny" if reason == "policy" else reason, target)
+    elif use_policy:
+        audit.record("policy_allow", target)
+    else:
+        audit.record("policy_off", target)
     event = dict(
         timestamp=datetime.now(UTC).isoformat(),
         engine="openappa" if use_policy else "python",
@@ -193,8 +208,12 @@ async def enforce(tool, arguments, *, prior=(), intent="", invalid=False, bank_s
 async def check_mcp(namespace, name, arguments, *, check=None):
     if not enabled():
         if name not in FINANCIAL or not bank_preflight():
+            audit.record("policy_off", name)
+            if name in FINANCIAL:
+                audit.record("preflight_off", name)
             return
         if namespace != "abs":
+            audit.record("binding", name)
             raise PolicyBlocked("Для предварительной проверки требуется защищённый MCP.")
     prior = ()
     status = None

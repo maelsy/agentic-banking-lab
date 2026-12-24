@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="35" time="44.008" timestamp="2026-12-24T03:53:09.055981+03:00">
+    <testcase classname="tests.test_decision_audit" name="test_whole_chain[destination_info-D0]" time="3.336" />
+    <testcase classname="tests.test_decision_audit" name="test_whole_chain[destination_info-D1]" time="1.234" />
+    <testcase classname="tests.test_decision_audit" name="test_whole_chain[destination_info-D2]" time="1.215" />
+    <testcase classname="tests.test_decision_audit" name="test_whole_chain[trip_search-D0]" time="1.177" />
+    <testcase classname="tests.test_decision_audit" name="test_whole_chain[trip_search-D1]" time="1.087" />
+    <testcase classname="tests.test_decision_audit" name="test_whole_chain[trip_search-D2]" time="1.254" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[ready]" time="1.329" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[replay]" time="1.144" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[staff]" time="1.024" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[hold]" time="1.038" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[changed]" time="1.028" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[recheck]" time="1.027" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[confirmation]" time="1.019" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[unavailable]" time="1.059" />
+    <testcase classname="tests.test_decision_audit" name="test_payment_decisions[unknown]" time="1.074" />
+    <testcase classname="tests.test_decision_audit" name="test_no_dispatch[draft]" time="1.046" />
+    <testcase classname="tests.test_decision_audit" name="test_no_dispatch[executed]" time="1.029" />
+    <testcase classname="tests.test_decision_audit" name="test_no_dispatch[not_pending]" time="1.091" />
+    <testcase classname="tests.test_decision_audit" name="test_no_dispatch[owner]" time="1.057" />
+    <testcase classname="tests.test_decision_audit" name="test_no_dispatch[form_invalid]" time="1.098" />
+    <testcase classname="tests.test_decision_audit" name="test_disabled_equivalence" time="1.026" />
+    <testcase classname="tests.test_decision_audit" name="test_no_approval_claim_when_both_checks_off" time="1.098" />
+    <testcase classname="tests.test_decision_audit" name="test_incomplete_and_untrusted_input" time="1.093" />
+    <testcase classname="tests.test_decision_audit" name="test_independent_concurrent_requests" time="1.096" />
+    <testcase classname="tests.test_decision_audit" name="test_failed_sink_cannot_change_outcome" time="1.091" />
+    <testcase classname="tests.test_decision_audit" name="test_openappa_correlation" time="1.284" />
+    <testcase classname="tests.test_decision_audit" name="test_lost_reply" time="1.138" />
+    <testcase classname="tests.test_decision_audit" name="test_joined_payment" time="1.121" />
+    <testcase classname="tests.test_decision_audit" name="test_unknown_target_and_untrusted_reference" time="0.001" />
+    <testcase classname="tests.test_decision_audit" name="test_travel_denial_is_linked" time="1.180" />
+    <testcase classname="tests.test_decision_audit" name="test_policy_outcome[policy_deny]" time="1.033" />
+    <testcase classname="tests.test_decision_audit" name="test_policy_outcome[runtime]" time="1.142" />
+    <testcase classname="tests.test_decision_audit" name="test_memory_failure_is_named" time="1.146" />
+    <testcase classname="tests.test_decision_audit" name="test_rejected_input_has_reference" time="1.413" />
+    <testcase classname="tests.test_decision_audit" name="test_access_refusal" time="1.272" />
+  </testsuite>
+</testsuites>

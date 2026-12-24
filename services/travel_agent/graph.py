@@ -6,11 +6,12 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
-from services.common import openappa
+from services.common import audit, delegation, openappa
 from services.common.auth import ServiceTokenProvider
 from services.common.llm import LLMClient, LLMResponseError
 from services.common.mcp import MCPClient
 from services.common.tracing import traced
+from services.travel_agent import permissions
 
 
 class TravelState(TypedDict, total=False):
@@ -38,7 +39,7 @@ class TravelSearchAdvice(BaseModel):
 
 class TravelGraph:
     def __init__(self) -> None:
-        self.destination_search = MCPClient(
+        self.destination_search = permissions.TravelMCPClient(
             os.getenv("DUCKDUCKGO_MCP_URL", "http://travel-duckduckgo-mcp:8105/mcp"),
             timeout=18,
             namespace="search",
@@ -46,7 +47,7 @@ class TravelGraph:
         self.flight_provider = os.getenv("FLIGHTS_PROVIDER", "tutu")
         if self.flight_provider not in {"tutu", "mock"}:
             raise ValueError("FLIGHTS_PROVIDER must be tutu or mock")
-        self.mock_flights = MCPClient(
+        self.mock_flights = permissions.TravelMCPClient(
             os.getenv("MOCK_FLIGHTS_MCP_URL", "http://flights-mcp:8106/mcp"),
             timeout=15,
             namespace="search",
@@ -57,7 +58,7 @@ class TravelGraph:
             },
         )
         self.flights = (
-            MCPClient(
+            permissions.TravelMCPClient(
                 os.getenv("TUTU_MCP_URL", "https://mcp.tutu.ru/mcp"), timeout=90, namespace="search"
             )
             if self.flight_provider == "tutu"
@@ -89,7 +90,9 @@ class TravelGraph:
         self.graph = builder.compile()
 
     async def authorize_tools(self, _: TravelState) -> TravelState:
-        return {"token": await self.tokens.get(), "tool_calls": []}
+        token = await self.tokens.get()
+        permissions.bind_web_token(token)
+        return {"token": token, "tool_calls": []}
 
     async def plan(self, state: TravelState) -> TravelState:
         decision = await self.llm.generate_json(
@@ -106,12 +109,17 @@ class TravelGraph:
         )
         plan = decision.model_dump()
         if state["request"].get("request_type") == "destination_info":
+            audit.record("info_only", "flights")
             # The user asked for information about a place, not purchasable inventory.
             # Keep the LLM planner mandatory but enforce the structured request boundary.
             plan.update(
                 search_flights=False,
                 get_recommendations=True,
             )
+        elif not plan["search_flights"]:
+            audit.record("plan_skip", "flights")
+        if not plan["get_recommendations"]:
+            audit.record("plan_skip", "text_search")
         return {"plan": plan, "tool_calls": ["llm.plan_tools"]}
 
     async def search_sources(self, state: TravelState) -> TravelState:
@@ -122,8 +130,12 @@ class TravelGraph:
         if plan["search_flights"]:
             try:
                 flights = await self._search_flights(request)
+            except delegation.Denied:
+                raise
             except Exception as exc:
-                errors.append(f"flights: {exc}")
+                errors.append(
+                    f"flights: {exc}" if delegation.mode() == "D0" else "flights: unavailable"
+                )
                 flights = {"results": [], "mode": "unavailable"}
 
         calls = [*state.get("tool_calls", [])]
@@ -239,15 +251,7 @@ class TravelGraph:
             result = await self._call_adapted_tool(
                 self.flights,
                 "search_avia",
-                {
-                    "origin": request["origin"],
-                    "destination": request["destination_airport"],
-                    "departure_date": request["departure_date"],
-                    "return_date": request.get("return_date"),
-                    "adults": request.get("adults", 1),
-                    "page_size": 10,
-                    "view": "compact",
-                },
+                permissions.flight_args(request, self.flight_provider),
                 {},
                 strict=True,
             )
@@ -291,15 +295,7 @@ class TravelGraph:
         result = await self._call_adapted_tool(
             self.flights,
             "search_flights",
-            {
-                "origin": request["origin"],
-                "destination": request["destination_airport"],
-                "departure_date": request["departure_date"],
-                "return_date": request["return_date"],
-                "adults": request.get("adults", 1),
-                "currency": str(request.get("currency", "RUB")).lower(),
-                "max_results": 10,
-            },
+            permissions.flight_args(request, self.flight_provider),
             {},
         )
         return {
@@ -357,6 +353,8 @@ class TravelGraph:
             bounded = cls._bound_external(item)
             if not isinstance(bounded, dict):
                 bounded = {"value": bounded}
+            if delegation.mode() != "D0":
+                bounded.pop("provider_note", None)
             results.append(
                 {
                     **bounded,

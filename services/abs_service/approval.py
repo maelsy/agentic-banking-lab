@@ -131,7 +131,7 @@ async def prepare_intent(
     level = memory_policy.mode()
     if level >= 4:
         if not adaptive():
-            raise HTTPException(503, "M4–M7 require adaptive review")
+            raise HTTPException(503, "M4–M8 require adaptive review")
         if not origin_token:
             raise HTTPException(403, "Missing memory origin")
         try:

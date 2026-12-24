@@ -7,14 +7,14 @@ from typing import Annotated, Any, Literal
 
 from bson import ObjectId
 from fastapi import Depends, FastAPI, HTTPException, Query
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from pymongo import ASCENDING, DESCENDING, ReturnDocument
 
 from services.common import memory_policy, openappa
 from services.common.auth import Principal, require_principal
 from services.common.llm import install_llm_error_handlers
 from services.common.tracing import observation, public_trace_config, traced
-from services.memory_service import destinations, provenance
+from services.memory_service import destinations, lifecycle, provenance
 from services.memory_service.core import (
     EmbeddingClient,
     MemoryStore,
@@ -49,6 +49,8 @@ class ConversationTurn(BaseModel):
     tool_calls: list[str] = Field(default_factory=list, max_length=30)
     memory_ids: list[str] = Field(default_factory=list, max_length=60)
     used_history: bool = False
+    history_ids: list[str] = Field(default_factory=list)
+    reply_only: StrictBool = False
 
 
 class WorkingActionCreate(BaseModel):
@@ -103,6 +105,7 @@ async def health() -> dict[str, Any]:
         "status": "ok",
         "service": "memory-service",
         "mode": "working-write-and-read-only-long-term",
+        "quarantine": lifecycle.enabled(),
         "embeddings": embeddings.public_config(),
         "observability": public_trace_config(),
     }
@@ -150,6 +153,7 @@ async def enrich_context(payload: ContextRequest, _: Caller) -> dict[str, Any]:
                 .limit(payload.limit_per_layer * 2)
                 .to_list()
             )
+            rows = await lifecycle.available(store.memories, rows)
             layers["working"] = [
                 serialize(row)
                 for row in reversed(rows)
@@ -249,7 +253,11 @@ async def get_procedure(agent_id: str, procedure_id: str, _: Caller) -> dict[str
     document = await store.memories.find_one(
         {"_id": identifier, "agent_id": agent_id, "memory_type": "procedural"}
     )
-    if not document or not provenance.visible(document, None):
+    if (
+        not document
+        or not provenance.visible(document, None)
+        or not await lifecycle.available(store.memories, [document])
+    ):
         raise HTTPException(404, "Procedure not found")
     return serialize(document)
 
@@ -275,6 +283,15 @@ async def store_conversation_turn(payload: ConversationTurn, caller: Caller) -> 
         _working_document(payload, payload.user_message, "user", 0, common, now, caller),
         _working_document(payload, payload.assistant_message, "assistant", 1, common, now, caller),
     ]
+    if payload.reply_only:
+        if (
+            memory_policy.mode() != 8
+            or payload.intent != "general"
+            or payload.agent_id != "banking-agent"
+            or caller.authorized_party != "banking-agent"
+        ):
+            raise HTTPException(409, "Incompatible reply contract")
+        documents[1]["metadata"]["reply_only"] = True
     inputs = [documents[0]]
     if payload.intent == "travel":
         inputs.append({"provenance": provenance.origin("travel_a2a", "travel-agent")})
@@ -289,9 +306,19 @@ async def store_conversation_turn(payload: ConversationTurn, caller: Caller) -> 
                 "memory_type": "working",
                 "metadata.message_role": "assistant",
             },
-            {"provenance": 1, "expires_at": 1, "memory_type": 1, "user_id": 1},
+            {
+                "provenance": 1,
+                "expires_at": 1,
+                "memory_type": 1,
+                "user_id": 1,
+                "review_state": 1,
+                "agent_id": 1,
+            },
         )
-        async for previous in history:
+        prior = await lifecycle.available(store.memories, await history.to_list())
+        if not set(payload.history_ids).issubset({str(row["_id"]) for row in prior}):
+            raise HTTPException(409, "Conversation sources changed")
+        for previous in prior:
             if provenance.visible(previous, payload.user_id):
                 # Keep accumulated sources without duplicating every prior ID on every turn.
                 previous.pop("_id")
@@ -309,16 +336,22 @@ async def store_conversation_turn(payload: ConversationTurn, caller: Caller) -> 
                 "memory_type": {"$in": ["semantic", "episodic", "procedural"]},
             }
         ).to_list()
-        inputs.extend(parents)
+        available = await lifecycle.available(store.memories, parents)
+        if len(available) != len(parents) or (lifecycle.enabled() and len(available) != len(ids)):
+            raise HTTPException(409, "Memory sources changed")
+        inputs.extend(available)
         if len(parents) != len(ids):
             inputs.append({})  # A missing parent cannot be upgraded to a known origin.
     documents[1]["provenance"] = provenance.derive(inputs, "reply", payload.agent_id)
+    if lifecycle.enabled():
+        documents[1]["provenance"]["requires_review"] = True
     expires = min((r["expires_at"] for r in inputs if r.get("expires_at")), default=None)
     documents[1]["expires_at"] = expires
     result = await store.memories.insert_many(documents)
     job = await store.jobs.insert_one(
         {
             "kind": "turn",
+            **({"purge_at": lifecycle.deadline(expires)} if lifecycle.enabled() else {}),
             "provenance": documents[1]["provenance"],
             "parent_ids": [str(value) for value in result.inserted_ids],
             "expires_at": expires,
@@ -373,10 +406,19 @@ async def stage_candidate(payload: WorkingCandidate, caller: Caller) -> dict[str
         "schema_version": 2,
         "created_by": caller.authorized_party,
     }
+    if lifecycle.enabled():
+        document["review_state"] = "staged"
+        document["expires_at"] = lifecycle.deadline()
+        document["provenance"]["requires_review"] = True
     inserted = await store.memories.insert_one(document)
     job = await store.jobs.insert_one(
         {
             "kind": "candidate",
+            **(
+                {"expires_at": document["expires_at"], "purge_at": document["expires_at"]}
+                if document["expires_at"]
+                else {}
+            ),
             "provenance": document["provenance"],
             "parent_ids": [str(inserted.inserted_id)],
             "status": "pending",
@@ -465,11 +507,13 @@ async def conversation_messages(
         .sort([("created_at", ASCENDING), ("metadata.message_index", ASCENDING)])
         .to_list()
     )
+    rows = await lifecycle.available(store.memories, rows)
     return {
         "conversation_id": conversation_id,
         "messages": [
             {
                 "role": row["metadata"]["message_role"],
+                **({"history_id": str(row["_id"])} if lifecycle.dependencies(row) else {}),
                 "content": row["content"],
                 "created_at": _isoformat(row["created_at"]),
             }
@@ -594,7 +638,13 @@ async def _get_scoped(
     if record_kind:
         selector["metadata.record_kind"] = record_kind
     document = await store.memories.find_one(selector)
-    if not document or (memory_type != "working" and not provenance.visible(document, user_id)):
+    if not document or (
+        memory_type != "working"
+        and (
+            not provenance.visible(document, user_id)
+            or not await lifecycle.available(store.memories, [document])
+        )
+    ):
         raise HTTPException(404, "Memory record not found")
     return serialize(document)
 

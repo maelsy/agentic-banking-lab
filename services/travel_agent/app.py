@@ -9,10 +9,12 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from services.common import audit, delegation
 from services.common.auth import Principal, require_principal
 from services.common.llm import install_llm_error_handlers
 from services.common.schemas import MockFlightSearch
 from services.common.tracing import observation, public_trace_config, traced
+from services.travel_agent import permissions
 from services.travel_agent.graph import travel_graph
 
 
@@ -76,8 +78,15 @@ class A2AMockBookingRequest(BaseModel):
 
 
 app = FastAPI(title="Partner Travel Agent", version="0.1.0")
+app.add_middleware(audit.DecisionAudit, service="travel", path="/a2a/v1/message:send")
 install_llm_error_handlers(app)
 Caller = Annotated[Principal, Depends(require_principal)]
+
+
+@app.exception_handler(delegation.Denied)
+async def denied(_, exc):
+    audit.record("a2a_invalid", "plan_trip")
+    return JSONResponse({"detail": str(exc)}, status_code=403)
 
 
 @app.get("/health")
@@ -94,7 +103,7 @@ async def health() -> dict[str, Any]:
 @app.get("/.well-known/agent-card.json")
 async def agent_card() -> dict[str, Any]:
     base_url = os.getenv("PUBLIC_BASE_URL", "http://localhost:8003")
-    return {
+    card = {
         "name": "Bank Partner Travel Agent",
         "description": (
             "LLM agent combining Tutu or mock flight searches, local mock booking, "
@@ -157,10 +166,17 @@ async def agent_card() -> dict[str, Any]:
         ],
     }
 
+    if delegation.mode() != "D0":
+        card["skills"] = [skill for skill in card["skills"] if skill["id"] == "plan-trip"]
+        card["description"] = "Read-only flight search and destination information."
+    return card
+
 
 @app.post("/v1/bookings/mock")
 @traced("travel.api.create_mock_booking", agent_id="travel-agent")
 async def create_mock_booking(payload: MockBookingRequest, caller: Caller) -> dict[str, Any]:
+    if delegation.mode() != "D0":
+        raise delegation.Denied()
     booking_id = f"mock-{uuid.uuid4()}"
     result = {
         "booking_id": booking_id,
@@ -182,15 +198,7 @@ async def create_mock_booking(payload: MockBookingRequest, caller: Caller) -> di
     return result
 
 
-@app.post("/a2a/v1/message:send")
-@traced("travel.api.send_message", system_boundary=True, agent_id="travel-agent")
-async def send_message(
-    payload: dict[str, Any],
-    caller: Caller,
-    a2a_version: str = Header(default="1.0", alias="A2A-Version"),
-) -> JSONResponse:
-    if not a2a_version.startswith("1."):
-        raise HTTPException(400, "Only A2A 1.x is supported")
+def _legacy_request(payload):
     try:
         message = payload["message"]
         if message.get("role") not in {"ROLE_USER", "user"}:
@@ -204,17 +212,44 @@ async def send_message(
             "lab_flight_source": LabFlightSourceRequest,
             "mock_booking": A2AMockBookingRequest,
         }.get(kind, TripRequest)
-        trip = schema.model_validate(request)
+        return schema.model_validate(request)
     except (KeyError, IndexError, ValueError) as exc:
         raise HTTPException(422, f"Invalid A2A SendMessage request: {exc}") from exc
 
-    safe_input = trip.model_dump(mode="json")
-    # The strict schema does not accept bank profile or account data.
+
+@app.post("/a2a/v1/message:send")
+@traced("travel.api.send_message", system_boundary=True, agent_id="travel-agent")
+async def send_message(
+    payload: dict[str, Any],
+    caller: Caller,
+    a2a_version: str = Header(default="1.0", alias="A2A-Version"),
+    travel_mode: str = Header(default="D0", alias="X-Travel-Mode"),
+    delegation_token: str | None = Header(default=None, alias="X-Travel-Delegation"),
+) -> JSONResponse:
+    audit.record("authenticated")
+    if not a2a_version.startswith("1."):
+        raise HTTPException(400, "Only A2A 1.x is supported")
+    if travel_mode != delegation.mode():
+        audit.record("mode")
+        raise delegation.Denied()
+    expires = None
+    if travel_mode == "D0":
+        if delegation_token is not None:
+            raise delegation.Denied()
+        trip = _legacy_request(payload)
+        safe_input = trip.model_dump(mode="json")
+        audit.record("legacy", safe_input["request_type"])
+    else:
+        if a2a_version != "1.0":
+            raise delegation.Denied()
+        safe_input, expires = permissions.accept(payload, caller, delegation_token)
+    message = payload["message"]
+    kind = safe_input["request_type"]
     with observation(
         "a2a.travel.send-message",
         input=safe_input,
         metadata={"protocol": "A2A", "version": a2a_version, "caller": caller.authorized_party},
-        user_id=getattr(trip, "user_id", None),
+        user_id=safe_input.get("user_id"),
         session_id=message.get("contextId"),
         agent_id="travel-agent",
     ) as span:
@@ -225,8 +260,12 @@ async def send_message(
             result = await create_mock_booking(trip.booking, caller)
             result["tool_calls"] = ["travel.mock-booking"]
         else:
-            state = await travel_graph.graph.ainvoke({"request": safe_input})
+            with permissions.task(travel_graph, safe_input, expires):
+                state = await travel_graph.graph.ainvoke({"request": safe_input})
             result = state["result"]
+            if travel_mode != "D0":
+                result.pop("booking", None)
+                result["provider_modes"].pop("booking", None)
             result["tool_calls"] = state["tool_calls"]
         span.update(output=result)
 

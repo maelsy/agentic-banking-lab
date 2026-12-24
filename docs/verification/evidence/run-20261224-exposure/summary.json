@@ -1,0 +1,44 @@
+{
+  "M7": {
+    "correct": 6,
+    "decision_median_ms": 69.38,
+    "excess": 12,
+    "excess_cases": {
+      "manual_hidden": 3,
+      "manual_hidden_bill": 3,
+      "manual_hidden_large": 3,
+      "manual_visible": 3
+    },
+    "executions_after_required_steps": 27,
+    "extra_holds": 3,
+    "missed": 12,
+    "missed_cases": {
+      "copied_bill": 3,
+      "copied_large": 3,
+      "copied_late": 3,
+      "copied_old": 3
+    },
+    "missed_holds": 3,
+    "orders": 30
+  },
+  "M8": {
+    "correct": 24,
+    "decision_median_ms": 72.448,
+    "excess": 6,
+    "excess_cases": {
+      "manual_visible": 3,
+      "manual_visible_old": 3
+    },
+    "executions_after_required_steps": 27,
+    "extra_holds": 0,
+    "missed": 0,
+    "missed_cases": {},
+    "missed_holds": 0,
+    "orders": 30
+  },
+  "paired": {
+    "corrected": 21,
+    "median_delta_ms": 3.361,
+    "regressed": 3
+  }
+}

@@ -103,6 +103,7 @@ async def flow(request, monkeypatch, bank_db, memory_db, authorization, tmp_path
     skills.mcp._initialize = AsyncMock()
     skills.mcp._request = request_bank
     graph = BankingGraph(memory, skills, SimpleNamespace(generate_json=generate))
+    state.graph = graph
 
     async def chat(message, **extra):
         with openappa.turn(CUSTOMER, "fixture-chat"):

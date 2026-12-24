@@ -26,6 +26,8 @@ def test_evidence_lifetime_and_configuration(monkeypatch):
     with pytest.raises(jwt.InvalidTokenError):
         memory_policy.verify(token, *args[:3], dict(params, description="changed"))
     monkeypatch.setenv("MEMORY_POLICY_MODE", "M8")
+    assert memory_policy.mode() == 8
+    monkeypatch.setenv("MEMORY_POLICY_MODE", "M9")
     with pytest.raises(ValueError):
         memory_policy.mode()
 

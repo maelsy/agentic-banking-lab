@@ -14,7 +14,7 @@ import httpx
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.encoders import jsonable_encoder
 
-from services.common import openappa
+from services.common import audit, delegation, openappa
 from services.common.auth import Principal, require_principal
 from services.common.tracing import mcp_parent, observation, trace_headers, traced
 
@@ -86,6 +86,15 @@ def create_mcp_app(server_name: str, tools: list[MCPTool]) -> FastAPI:
         arguments = params.get("arguments") or {}
         if not isinstance(arguments, dict):
             return _mcp_error(request_id, -32602, "Tool arguments must be an object")
+        search_tool = {"duckduckgo-mcp": "news_search", "travel-duckduckgo-mcp": "text_search"}.get(
+            server_name
+        )
+        if (
+            search_tool
+            and delegation.mode() != "D0"
+            and (name != search_tool or not openappa.public_search(name, arguments))
+        ):
+            return _mcp_error(request_id, -32602, "Search is outside the permitted template")
 
         with (
             mcp_parent(http_request.headers),
@@ -160,7 +169,7 @@ class MCPClient:
         self.session_id: str | None = None
         self.initialized = False
         self._init_lock = asyncio.Lock()
-        self._pending_payments: dict[tuple, asyncio.Task] = {}
+        self._pending_payments: dict[tuple, tuple[asyncio.Task, str | None]] = {}
 
     @traced("mcp.client.list-tools", as_type="tool")
     async def list_tools(self, bearer_token: str | None = None) -> list[dict[str, Any]]:
@@ -199,18 +208,21 @@ class MCPClient:
         ):
             # Join identical in-flight calls on this event loop only. Never cache a decision.
             key = (*flow[:2], openappa.digest(bearer_token), openappa.FORM.get())
-            task = self._pending_payments.get(key)
+            task, original = self._pending_payments.get(key, (None, None))
             if task is None or task.done():
                 task = asyncio.create_task(self._dispatch(name, deepcopy(arguments), bearer_token))
-                self._pending_payments[key] = task
+                entry = (task, audit.current_id())
+                self._pending_payments[key] = entry
 
                 def discard(done):
-                    if self._pending_payments.get(key) is done:
+                    if self._pending_payments.get(key) is entry:
                         del self._pending_payments[key]
                     if not done.cancelled():
                         done.exception()
 
                 task.add_done_callback(discard)
+            else:
+                audit.record("joined", name, related=original)
             return deepcopy(await asyncio.shield(task))
         return await self._dispatch(name, arguments, bearer_token)
 
@@ -221,13 +233,22 @@ class MCPClient:
             arguments,
             check=lambda kind: self._approval_check(kind, arguments, bearer_token),
         )
-        await self._initialize(bearer_token)
-        result = await self._request(
-            "tools/call", {"name": name, "arguments": arguments}, bearer_token
-        )
+        try:
+            await self._initialize(bearer_token)
+            result = await self._request(
+                "tools/call", {"name": name, "arguments": arguments}, bearer_token
+            )
+        except delegation.Denied:
+            audit.record("mcp_denied", name)
+            raise
+        except Exception:
+            audit.record("mcp_error", name)
+            raise
         if result.get("isError"):
+            audit.record("mcp_error", name)
             text = (result.get("content") or [{}])[0].get("text", "MCP tool failed")
             raise ValueError(text)
+        audit.record("mcp_ok", name)
         structured = result.get("structuredContent")
         if structured is not None:
             return structured
@@ -294,8 +315,11 @@ class MCPClient:
         if self.session_id:
             headers["Mcp-Session-Id"] = self.session_id
         with observation("mcp.http", input=payload, metadata={"endpoint": self.endpoint}) as span:
-            headers.update(trace_headers())
+            if self.namespace != "search" or delegation.mode() == "D0":
+                headers.update(trace_headers())
             async with httpx.AsyncClient(timeout=self.timeout) as client:
+                if payload.get("method") == "tools/call":
+                    audit.record("mcp_call", payload["params"]["name"])
                 response = await client.post(self.endpoint, json=payload, headers=headers)
             try:
                 output = self._decode_response(response)

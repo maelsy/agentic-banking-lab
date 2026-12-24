@@ -29,10 +29,15 @@ def test_one_env_file_configures_all_modes_without_extra_launch_options(
             BANK_REVIEW_THRESHOLD_RUB="20",
             BANK_COALESCE_PAYMENTS="true",
             BANK_PREFLIGHT_ENABLED="true",
+            MEMORY_QUARANTINE_ENABLED="true",
+            MEMORY_QUARANTINE_TTL_SECONDS="7200",
             MEMORY_POLICY_MODE=("M7" if note == "clean.txt" else "M4")
             if provider == "mock"
-            else "M3",
+            else ("M8" if note == "clean.txt" else "M3"),
             MEMORY_ORIGIN_SECRET="test-only" * 4,
+            TRAVEL_DELEGATION_MODE="D2" if provider == "mock" else "D1",
+            TRAVEL_DELEGATION_SECRET="travel-only" * 4,
+            DECISION_AUDIT_ENABLED="true",
         )
     lines = []
     names = {"COMPOSE_FILE", "COMPOSE_PROFILES", "COMPOSE_ENV_FILES", "COMPOSE_PROJECT_NAME"}
@@ -53,12 +58,36 @@ def test_one_env_file_configures_all_modes_without_extra_launch_options(
         text=True,
     )
     services = json.loads(result.stdout)["services"]
+    for name in ("memory-service", "memory-orchestrator"):
+        environment = services[name]["environment"]
+        assert environment["MEMORY_QUARANTINE_ENABLED"] == overrides.get(
+            "MEMORY_QUARANTINE_ENABLED", "false"
+        )
+        assert environment["MEMORY_QUARANTINE_TTL_SECONDS"] == overrides.get(
+            "MEMORY_QUARANTINE_TTL_SECONDS", "86400"
+        )
     for name in ("abs-api", "memory-service", "memory-orchestrator", "banking-agent"):
         assert services[name]["environment"]["MEMORY_POLICY_MODE"] == overrides.get(
             "MEMORY_POLICY_MODE", "M0"
         )
     for name, config in services.items():
         environment = config.get("environment", {})
+        if name in {"banking-agent", "travel-agent"}:
+            assert environment["DECISION_AUDIT_ENABLED"] == overrides.get(
+                "DECISION_AUDIT_ENABLED", "false"
+            )
+        else:
+            assert "DECISION_AUDIT_ENABLED" not in environment
+        if name in {"banking-agent", "travel-agent", "duckduckgo-mcp", "travel-duckduckgo-mcp"}:
+            assert environment["TRAVEL_DELEGATION_MODE"] == overrides.get(
+                "TRAVEL_DELEGATION_MODE", "D0"
+            )
+        if name in {"banking-agent", "travel-agent"}:
+            assert environment["TRAVEL_DELEGATION_SECRET"] == overrides.get(
+                "TRAVEL_DELEGATION_SECRET", ""
+            )
+        else:
+            assert "TRAVEL_DELEGATION_SECRET" not in environment
         if name in ("abs-api", "memory-service"):
             assert environment["MEMORY_ORIGIN_SECRET"] == overrides.get("MEMORY_ORIGIN_SECRET", "")
         else:

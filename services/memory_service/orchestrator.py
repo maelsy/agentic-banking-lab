@@ -15,7 +15,7 @@ from services.common import memory_policy, openappa
 from services.common.auth import Principal, require_principal
 from services.common.llm import LLMClient, LLMServiceError, install_llm_error_handlers
 from services.common.tracing import observation, public_trace_config, traced
-from services.memory_service import provenance
+from services.memory_service import lifecycle, provenance
 from services.memory_service.core import (
     EmbeddingClient,
     MemoryStore,
@@ -95,6 +95,12 @@ class ProcedureUpdate(ProcedureCreate):
     pass
 
 
+class ReviewDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    decision: Literal["approve", "reject", "revoke"]
+    reason: str = Field(min_length=1, max_length=300)
+
+
 store = MemoryStore(recover_jobs=True)
 llm = LLMClient("memory-orchestrator")
 embeddings = EmbeddingClient("memory-orchestrator")
@@ -149,8 +155,52 @@ async def health() -> dict[str, Any]:
         "embeddings": embeddings.public_config(),
         "schedule_seconds": _interval_seconds(),
         "schedule_enabled": _interval_seconds() > 0,
+        "quarantine": lifecycle.enabled(),
         "observability": public_trace_config(),
     }
+
+
+def _review_scope(agent_id, user_id, caller):
+    if caller.authorized_party != "memory-operator":
+        raise HTTPException(403, "Memory operator required")
+    store.ensure_ready()
+    return {"agent_id": agent_id, "user_id": user_id, "memory_type": {"$in": lifecycle.LONG_TERM}}
+
+
+@app.get("/api/v1/reviews/{agent_id}/{user_id}")
+async def reviews(
+    agent_id: str,
+    user_id: str,
+    caller: Caller,
+    state: Literal["quarantined", "approved", "rejected", "revoked"] = "quarantined",
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+):
+    selector = _review_scope(agent_id, user_id, caller)
+    selector.update(review_state=state)
+    selector["$or"] = [{"expires_at": None}, {"expires_at": {"$gt": datetime.now(UTC)}}]
+    rows = await store.memories.find(selector).sort("_id", 1).skip(offset).limit(limit).to_list()
+    live = {row["_id"] for row in await lifecycle.with_live_sources(store.memories, rows)}
+    return {
+        "records": [
+            {**serialize(row, include_review_log=True), "sources_active": row["_id"] in live}
+            for row in rows
+        ]
+    }
+
+
+@app.post("/api/v1/reviews/{agent_id}/{user_id}/{record_id}")
+async def review_memory(
+    agent_id: str, user_id: str, record_id: str, request: ReviewDecision, caller: Caller
+):
+    scope = _review_scope(agent_id, user_id, caller)
+    try:
+        scope["_id"] = object_id(record_id)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return await lifecycle.decide(
+        store.memories, scope, request.decision, request.reason, caller.subject
+    )
 
 
 @app.get("/api/v1/episodic")
@@ -386,9 +436,8 @@ async def create_semantic_from_episodes(
             "memory_type": "episodic",
         }
     ).to_list()
-    if len(episodes) != len(set(request.episode_ids)) or not all(
-        provenance.active(row) for row in episodes
-    ):
+    episodes = await lifecycle.available(store.memories, episodes)
+    if len(episodes) != len(set(request.episode_ids)):
         raise HTTPException(404, "One or more episodes were not found in the requested scope")
     decision = await _extract(
         {
@@ -627,8 +676,13 @@ async def _collect_jobs(request: CollectRequest, *, trigger: str) -> dict[str, A
                     input=job,
                     metadata={"job_id": str(job["_id"]), "client_agent_id": job["agent_id"]},
                 ) as job_span:
-                    if not provenance.active(job):
-                        await _mark_job_completed(job, MigrationDecision(rationale="expired"), 0)
+                    if not await lifecycle.available(store.memories, [job]) or (
+                        job.get("purge_at")
+                        and not provenance.active({"expires_at": job["purge_at"]})
+                    ):
+                        await _mark_job_completed(
+                            job, MigrationDecision(rationale="source unavailable"), 0
+                        )
                         completed += 1
                         continue
                     decision = await _extract(job)
@@ -725,6 +779,8 @@ async def _persist_promotions(
     for item in promotions:
         shared = (
             not memory_policy.mode()
+            and not lifecycle.enabled()
+            and not (lineage or {}).get("requires_review")
             and not openappa.enabled()
             and item.memory_type in {"semantic", "procedural"}
         )
@@ -766,6 +822,14 @@ async def _insert_memory(
         "host/bank/memory_promote", content, invalid=user_id == "*" and not directory
     )
     vector = await embeddings.embed(content)
+    if (
+        lineage
+        and lineage.get("dependency_ids")
+        and not await lifecycle.with_live_sources(
+            store.memories, [{"agent_id": agent_id, "user_id": user_id, "provenance": lineage}]
+        )
+    ):
+        raise HTTPException(409, "Source unavailable during promotion")
     return await store.insert_long_term(
         agent_id=agent_id,
         user_id=user_id,
@@ -885,6 +949,7 @@ async def _backfill_embeddings(limit: int = 200) -> int:
         await store.memories.find(
             {
                 "memory_type": {"$in": ["episodic", "semantic", "procedural"]},
+                "review_state": {"$in": [None, "approved"]},
                 "$or": [
                     {"embedding": {"$exists": False}},
                     {"embedding": None},
@@ -895,6 +960,7 @@ async def _backfill_embeddings(limit: int = 200) -> int:
         .limit(limit)
         .to_list()
     )
+    rows = await lifecycle.available(store.memories, rows)
     if not rows:
         return 0
     vectors = await embeddings.embed_many([str(row.get("content", "")) for row in rows])

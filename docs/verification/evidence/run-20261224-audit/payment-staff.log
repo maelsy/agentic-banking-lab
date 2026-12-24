@@ -1,0 +1,17 @@
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.330+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 1, "target": "-", "rule": "begin", "outcome": "start"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.331+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 2, "target": "-", "rule": "authenticated", "outcome": "allow"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.332+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 3, "target": "-", "rule": "financial_context", "outcome": "skip"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.332+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 4, "target": "memory_recall", "rule": "policy_off", "outcome": "skip"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.332+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 5, "target": "memory_recall", "rule": "memory_call", "outcome": "call"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.332+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 6, "target": "memory_recall", "rule": "memory_ok", "outcome": "ok"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.332+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 7, "target": "get_customer_info", "rule": "policy_off", "outcome": "skip"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.336+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 8, "target": "get_customer_info", "rule": "mcp_call", "outcome": "call"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.336+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 9, "target": "get_customer_info", "rule": "mcp_ok", "outcome": "ok"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.336+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 10, "target": "-", "rule": "profile_ok", "outcome": "allow"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.337+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 11, "target": "action", "rule": "route_direct", "outcome": "route"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.339+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 12, "target": "memory_get_action", "rule": "policy_off", "outcome": "skip"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.339+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 13, "target": "memory_get_action", "rule": "memory_call", "outcome": "call"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.339+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 14, "target": "memory_get_action", "rule": "memory_ok", "outcome": "ok"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.339+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 15, "target": "create_transfer", "rule": "form_ok", "outcome": "allow"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.339+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 16, "target": "create_transfer", "rule": "bank_staff", "outcome": "deny"}
+ABL_DECISION {"v": 1, "at": "2026-12-24T00:53:25.339+00:00", "service": "bank", "id": "ccbff7f695814bb19b508c41205bd610", "seq": 17, "target": "-", "rule": "rejected", "outcome": "end"}

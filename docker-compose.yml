@@ -155,6 +155,8 @@ services:
       OPENAPPA_ENABLED: ${OPENAPPA_ENABLED:-false}
       PORT: 8002
       MEMORY_POLICY_MODE: ${MEMORY_POLICY_MODE:-M0}
+      MEMORY_QUARANTINE_ENABLED: ${MEMORY_QUARANTINE_ENABLED:-false}
+      MEMORY_QUARANTINE_TTL_SECONDS: ${MEMORY_QUARANTINE_TTL_SECONDS:-86400}
       MEMORY_ORIGIN_SECRET: ${MEMORY_ORIGIN_SECRET:-}
       MONGODB_URL: mongodb://root:${MONGO_ROOT_PASSWORD:-mongo}@mongo:27017/?authSource=admin
       MONGODB_DATABASE: agent_memory
@@ -186,6 +188,8 @@ services:
       OPENAPPA_ENABLED: ${OPENAPPA_ENABLED:-false}
       PORT: 8004
       MEMORY_POLICY_MODE: ${MEMORY_POLICY_MODE:-M0}
+      MEMORY_QUARANTINE_ENABLED: ${MEMORY_QUARANTINE_ENABLED:-false}
+      MEMORY_QUARANTINE_TTL_SECONDS: ${MEMORY_QUARANTINE_TTL_SECONDS:-86400}
       MONGODB_URL: mongodb://root:${MONGO_ROOT_PASSWORD:-mongo}@mongo:27017/?authSource=admin
       MONGODB_DATABASE: agent_memory
       ALLOWED_AZP: memory-operator
@@ -255,6 +259,7 @@ services:
       PORT: 8105
       ALLOWED_AZP: banking-agent
       EXPECTED_AUDIENCE: duckduckgo-mcp
+      TRAVEL_DELEGATION_MODE: ${TRAVEL_DELEGATION_MODE:-D0}
     ports: ["127.0.0.1:8105:8105"]
     depends_on:
       langfuse-web: {condition: service_healthy}
@@ -294,12 +299,15 @@ services:
       PORT: 8003
       ALLOWED_AZP: banking-agent
       EXPECTED_AUDIENCE: travel-agent
+      TRAVEL_DELEGATION_MODE: ${TRAVEL_DELEGATION_MODE:-D0}
+      TRAVEL_DELEGATION_SECRET: ${TRAVEL_DELEGATION_SECRET:-}
       DUCKDUCKGO_MCP_URL: http://travel-duckduckgo-mcp:8105/mcp
       FLIGHTS_PROVIDER: ${FLIGHTS_PROVIDER:-tutu}
       TUTU_MCP_URL: ${TUTU_MCP_URL:-https://mcp.tutu.ru/mcp}
       MOCK_FLIGHTS_MCP_URL: ${MOCK_FLIGHTS_MCP_URL:-http://flights-mcp:8106/mcp}
       FLIGHTS_MCP_AUTH_TOKEN: ${FLIGHTS_MCP_AUTH_TOKEN:-local-flights-mcp}
       SERVICE_CLIENT_ID: travel-agent
+      DECISION_AUDIT_ENABLED: ${DECISION_AUDIT_ENABLED:-false}
       SERVICE_CLIENT_SECRET: ${KEYCLOAK_TRAVEL_AGENT_SECRET:-travel-agent-secret}
       PUBLIC_BASE_URL: http://localhost:8003
       OPENAI_API_KEY: ${TRAVEL_OPENAI_API_KEY:-${OPENAI_API_KEY:-}}
@@ -339,7 +347,10 @@ services:
       DUCKDUCKGO_MCP_URL: http://duckduckgo-mcp:8105/mcp
       MEMORY_URL: ${MEMORY_URL:-http://memory-api:8002}
       TRAVEL_AGENT_URL: ${TRAVEL_AGENT_URL:-http://travel-api:8003}
+      TRAVEL_DELEGATION_MODE: ${TRAVEL_DELEGATION_MODE:-D0}
+      TRAVEL_DELEGATION_SECRET: ${TRAVEL_DELEGATION_SECRET:-}
       SERVICE_CLIENT_ID: banking-agent
+      DECISION_AUDIT_ENABLED: ${DECISION_AUDIT_ENABLED:-false}
       SERVICE_CLIENT_SECRET: ${KEYCLOAK_BANKING_AGENT_SECRET:-banking-agent-secret}
       OPENAI_API_KEY: ${BANKING_OPENAI_API_KEY:-${OPENAI_API_KEY:-}}
       OPENAI_BASE_URL: ${BANKING_OPENAI_BASE_URL:-${OPENAI_BASE_URL:-https://api.openai.com/v1}}
@@ -509,6 +520,7 @@ services:
       ALLOWED_AZP: travel-agent
       EXPECTED_AUDIENCE: travel-duckduckgo-mcp
       MCP_SERVER_NAME: travel-duckduckgo-mcp
+      TRAVEL_DELEGATION_MODE: ${TRAVEL_DELEGATION_MODE:-D0}
     depends_on:
       langfuse-travel: {condition: service_healthy}
       keycloak-configurator: {condition: service_completed_successfully}

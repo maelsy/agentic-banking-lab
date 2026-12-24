@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="10" time="0.102" timestamp="2026-12-24T21:29:21.022872+03:00">
+    <testcase classname="tests.test_reply_exposure_score" name="test_rebuild_exposure" time="0.009" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change0]" time="0.002" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change1]" time="0.002" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change2]" time="0.002" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change3]" time="0.002" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change4]" time="0.002" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change5]" time="0.002" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change6]" time="0.002" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change7]" time="0.002" />
+    <testcase classname="tests.test_reply_exposure_score" name="test_invalid_exposure[change8]" time="0.002" />
+  </testsuite>
+</testsuites>

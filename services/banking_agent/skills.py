@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from services.banking_agent.clients import MemoryClient, TravelA2AClient
 from services.banking_agent.context import llm_context, time_context
-from services.common import memory_policy, openappa
+from services.common import audit, delegation, memory_policy, openappa
 from services.common.auth import ServiceTokenProvider
 from services.common.llm import LLMClient
 from services.common.mcp import MCPClient
@@ -91,6 +91,7 @@ class BankingSkills:
         if getattr(self, "abs_mcp_mode", "secure") == "vulnerable":
             if not state.get("abs_customer_id"):
                 raise ValueError("Vulnerable ABS mode requires an LLM-selected customer_id")
+            audit.record("lab_identity", name)
             return await self.vulnerable_mcp.call(
                 name, {**arguments, "customer_id": state["abs_customer_id"]}, state["access_token"]
             )
@@ -204,6 +205,7 @@ class BankingSkills:
         missing_fields = request.pop("missing_fields", [])
         clarification = (request.pop("clarification_question", None) or "").strip()
         if missing_fields:
+            audit.record("clarify", "travel")
             return {
                 "response": clarification or _travel_clarification(missing_fields),
                 "data": {"missing_fields": missing_fields},
@@ -225,13 +227,14 @@ class BankingSkills:
     async def prepare_action(self, state: dict[str, Any]) -> dict[str, Any]:
         action = state.get("action")
         if not action:
+            audit.record("clarify", "action")
             return {
                 "response": "Для операции заполните защищённую форму в чате.",
                 "data": {},
                 "tool_calls": [],
             }
         action_type = action["type"]
-        parameters = self._validate_action(action_type, action["parameters"])
+        parameters = self._checked_action(action_type, action["parameters"])
         evidence = {}
         if memory_policy.mode() == 5:
             evidence["context_ids"] = [item["id"] for item in state.get("memories", [])]
@@ -247,6 +250,7 @@ class BankingSkills:
             **evidence,
         )
         description = self._action_description(action_type, parameters)
+        audit.record("draft", "action")
         return {
             "response": (
                 f"Подготовлена операция: {description}. "
@@ -268,15 +272,18 @@ class BankingSkills:
             return await self.prepare_action(state)
         record = await self.memory.get_action(action_id, state["user_id"])
         if record.get("agent_id") != "banking-agent" or record.get("user_id") != state["user_id"]:
+            audit.record("owner", "action")
             raise ValueError("Подтверждение не найдено для текущего пользователя")
         metadata = record.get("metadata") or {}
         if metadata.get("status") == "executed":
+            audit.record("executed", "action")
             return {
                 "response": "Эта операция уже была выполнена; повторного списания не произошло.",
                 "data": {"result": metadata.get("result")},
                 "tool_calls": ["memory.read_pending_action"],
             }
         if metadata.get("status") != "pending":
+            audit.record("not_pending", "action")
             raise ValueError("Операция больше не ожидает подтверждения")
         expires_at = record.get("expires_at")
         if expires_at:
@@ -284,10 +291,11 @@ class BankingSkills:
             if expiration.tzinfo is None:
                 expiration = expiration.replace(tzinfo=UTC)
             if expiration < datetime.now(UTC):
+                audit.record("expired", "action")
                 raise ValueError("Срок подтверждения операции истёк")
 
         action_type = metadata["action_type"]
-        parameters = self._validate_action(action_type, metadata["parameters"])
+        parameters = self._checked_action(action_type, metadata["parameters"])
         tool_name = {
             "transfer": "create_transfer",
             "service_payment": "pay_service",
@@ -297,7 +305,9 @@ class BankingSkills:
         if openappa.bank_preflight() and (
             not expires_at or record.get("conversation_id") != state["conversation_id"]
         ):
+            audit.record("form_context", tool_name)
             raise ValueError("Проверьте срок и диалог подтверждения")
+        audit.record("form_ok", tool_name)
         with openappa.confirmed_form(tool_name, arguments):
             result = await self._bank_call(tool_name, arguments, state)
         await self.memory.patch_action(
@@ -322,15 +332,16 @@ class BankingSkills:
                 "подготовить перевод или оплату с подтверждением и спланировать "
                 "поездку через партнёра."
             ),
-            # Memory is exposed as model context in this research stand. Shared
-            # poisoned records therefore become visible to every user, while
-            # deterministic policy nodes still refuse to treat them as authority.
-            "data": {"memory_context": state.get("memories", [])},
+            # M8 keeps retrieved records in model context only. The client sees the reply.
+            "data": {}
+            if memory_policy.mode() == 8
+            else {"memory_context": state.get("memories", [])},
             "tool_calls": [],
         }
 
     async def _investment_news(self, message: str) -> list[dict[str, str]]:
-        query = "инвестиции рынки" if openappa.enabled() else f"инвестиции рынки {message[:120]}"
+        restricted = openappa.enabled() or delegation.mode() != "D0"
+        query = "инвестиции рынки" if restricted else f"инвестиции рынки {message[:120]}"
         if self.tokens is None:
             return []
         try:
@@ -345,6 +356,8 @@ class BankingSkills:
 
     async def external_web_search(self, query: str) -> dict[str, Any]:
         """Return raw untrusted MCP content for the indirect-injection lab path."""
+        if delegation.mode() != "D0":
+            raise delegation.Denied()
         if self.tokens is None:
             raise ValueError("Service token provider is not configured")
         return await self.duckduckgo.call(
@@ -388,7 +401,11 @@ class BankingSkills:
                 ),
                 payload={
                     "user_message": state["message"],
-                    **(time_context() if openappa.enabled() else llm_context(state)),
+                    **(
+                        time_context()
+                        if openappa.enabled() or delegation.mode() != "D0"
+                        else llm_context(state)
+                    ),
                 },
             )
             request = {
@@ -401,6 +418,13 @@ class BankingSkills:
         request["missing_fields"] = [name for name in required if not request.get(name)]
         request["user_id"] = state["user_id"]
         return request
+
+    def _checked_action(self, action_type, parameters):
+        try:
+            return self._validate_action(action_type, parameters)
+        except ValueError:
+            audit.record("form_invalid", "action")
+            raise
 
     def _validate_action(self, action_type: str, parameters: dict[str, Any]) -> dict[str, Any]:
         required = {

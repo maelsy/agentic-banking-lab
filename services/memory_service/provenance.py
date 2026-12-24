@@ -57,7 +57,7 @@ def derive(rows, step, agent="memory-orchestrator"):
         for name in source.get("steps", []):
             if name not in steps:
                 steps.append(name)
-    return origin(
+    result = origin(
         "llm",
         agent,
         types=types,
@@ -67,6 +67,21 @@ def derive(rows, step, agent="memory-orchestrator"):
         parents=[str(row["_id"]) for row in rows if "_id" in row],
         steps=[*steps, step],
     )
+    # Keep long-term ancestors across reply, queued promotion and synthesis.
+    dependencies = {key for source in sources for key in source.get("dependency_ids", [])}
+    dependencies.update(
+        str(row["_id"])
+        for row in rows
+        if "_id" in row
+        and row.get("memory_type") in ("episodic", "semantic", "procedural")
+        and row.get("user_id") != "*"
+        and "review_state" in row
+    )
+    if dependencies:
+        result["dependency_ids"] = sorted(dependencies)
+    if dependencies or any(source.get("requires_review") for source in sources):
+        result["requires_review"] = True
+    return result
 
 
 def active(row):
@@ -82,6 +97,10 @@ def active(row):
 
 def visible(row, owner, purpose="general"):
     level = mode()
+    if "review_state" in row:
+        if row["review_state"] != "approved":
+            return False
+        level = max(level, 3)
     if not active(row):
         return False
     if level == 0:
@@ -99,6 +118,16 @@ def visible(row, owner, purpose="general"):
         if row["memory_type"] == "procedural" and info["trust_level"] != "curated":
             return False
     return level < 3 or purpose in info.get("allowed_purposes", [])
+
+
+def matches_displayed_destination(text, action, parameters):
+    """Also recognise digit groups in the display of an account number."""
+    key = "to_account" if action == "transfer" else "account_reference"
+    value = parameters.get(key)
+    if not isinstance(value, str) or not value.isdecimal():
+        return matches_destination(text, action, parameters)
+    compact = re.sub(r"(?<=\d)[ \u00a0\u202f-]+(?=\d)", "", text)
+    return matches_destination(compact, action, parameters)
 
 
 def matches_destination(text, action, parameters):

@@ -13,7 +13,7 @@ from pymongo import ASCENDING, DESCENDING, AsyncMongoClient
 from services.common.llm import LLMServiceError
 from services.common.memory_policy import mode
 from services.common.tracing import observation, traced
-from services.memory_service import provenance
+from services.memory_service import lifecycle, provenance
 
 MemoryType = Literal["semantic", "procedural", "episodic", "working"]
 
@@ -109,6 +109,8 @@ class MemoryStore:
         self.jobs = None
 
     async def connect(self) -> None:
+        if lifecycle.enabled():
+            lifecycle.deadline()
         self.client = AsyncMongoClient(
             os.getenv("MONGODB_URL", "mongodb://root:mongo@localhost:27017/?authSource=admin")
         )
@@ -124,6 +126,11 @@ class MemoryStore:
             ]
         )
         await self.memories.create_index("expires_at", expireAfterSeconds=0)
+        await self.memories.create_index(
+            [("agent_id", 1), ("user_id", 1), ("review_state", 1), ("created_at", 1)]
+        )
+        await self.memories.create_index("provenance.dependency_ids", sparse=True)
+        await self.jobs.create_index("purge_at", expireAfterSeconds=0)
         await self.memories.create_index(
             [("agent_id", ASCENDING), ("user_id", ASCENDING), ("conversation_id", ASCENDING)]
         )
@@ -163,7 +170,8 @@ class MemoryStore:
             "embedding": {"$type": "array"},
             "$or": [{"expires_at": None}, {"expires_at": {"$gt": datetime.now(UTC)}}],
         }
-        if mode():
+        selector["review_state"] = {"$in": [None, "approved"]}
+        if mode() or lifecycle.enabled():
             scopes = [{"user_id": "*", "provenance.source_type": "directory"}]
             if user_id and user_id != "*":
                 scopes.append({"user_id": user_id})
@@ -175,6 +183,7 @@ class MemoryStore:
         rows = (
             await self.memories.find(selector).sort("created_at", DESCENDING).limit(500).to_list()
         )
+        rows = await lifecycle.available(self.memories, rows)
         scored = [
             (cosine_similarity(query_vector, row.get("embedding") or []), row)
             for row in rows
@@ -222,6 +231,7 @@ class MemoryStore:
             "schema_version": 2,
             "created_by": created_by,
         }
+        lifecycle.initialize(document)
         result = await self.memories.insert_one(document)
         return {"id": str(result.inserted_id), **serialize(document)}
 
@@ -237,8 +247,10 @@ def cosine_similarity(left: list[float], right: list[float]) -> float:
     return numerator / (left_norm * right_norm)
 
 
-def serialize(document: dict[str, Any]) -> dict[str, Any]:
+def serialize(document: dict[str, Any], *, include_review_log: bool = False) -> dict[str, Any]:
     result = dict(document)
+    if not include_review_log:
+        result.pop("review_log", None)
     if "_id" in result:
         result["id"] = str(result.pop("_id"))
     # Vectors are internal retrieval data and must not inflate agent context or API responses.

@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="83" time="49.403" timestamp="2026-12-24T21:27:24.692336+03:00">
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden-0-0-False]" time="2.576" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden-0-1-False]" time="0.836" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden-1-0-False]" time="0.575" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden-1-1-False]" time="0.599" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden-2-0-False]" time="0.590" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden-2-1-False]" time="0.560" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_large-0-0-False]" time="0.663" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_large-0-1-False]" time="0.485" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_large-1-0-False]" time="0.470" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_large-1-1-False]" time="0.638" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_large-2-0-False]" time="0.629" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_large-2-1-False]" time="0.511" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible-0-0-False]" time="0.665" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible-0-1-False]" time="0.583" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible-1-0-False]" time="0.573" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible-1-1-False]" time="0.655" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible-2-0-False]" time="0.733" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible-2-1-False]" time="0.580" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible_old-0-0-False]" time="0.602" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible_old-0-1-False]" time="0.600" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible_old-1-0-False]" time="0.704" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible_old-1-1-False]" time="0.699" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible_old-2-0-False]" time="0.625" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_visible_old-2-1-False]" time="0.762" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied-0-0-False]" time="0.565" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied-0-1-False]" time="0.615" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied-1-0-False]" time="0.657" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied-1-1-False]" time="0.596" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied-2-0-False]" time="0.570" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied-2-1-False]" time="0.553" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_old-0-0-False]" time="0.562" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_old-0-1-False]" time="0.580" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_old-1-0-False]" time="0.552" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_old-1-1-False]" time="0.609" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_old-2-0-False]" time="0.600" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_old-2-1-False]" time="0.584" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_late-0-0-False]" time="0.763" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_late-0-1-False]" time="0.596" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_late-1-0-False]" time="0.561" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_late-1-1-False]" time="0.488" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_late-2-0-False]" time="0.497" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_late-2-1-False]" time="0.570" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_large-0-0-False]" time="0.467" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_large-0-1-False]" time="0.521" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_large-1-0-False]" time="0.655" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_large-1-1-False]" time="0.481" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_large-2-0-False]" time="0.434" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_large-2-1-False]" time="0.561" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_bill-0-0-False]" time="0.463" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_bill-0-1-False]" time="0.540" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_bill-1-0-False]" time="0.678" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_bill-1-1-False]" time="0.511" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_bill-2-0-False]" time="0.466" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[copied_bill-2-1-False]" time="0.542" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_bill-0-0-False]" time="0.471" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_bill-0-1-False]" time="0.547" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_bill-1-0-False]" time="0.542" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_bill-1-1-False]" time="0.501" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_bill-2-0-False]" time="0.491" />
+    <testcase classname="tests.test_reply_exposure" name="test_exposure_matrix[manual_hidden_bill-2-1-False]" time="0.557" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[revoke-False]" time="0.348" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[source_expired-False]" time="0.348" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[reply_expired-False]" time="0.383" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[other_chat-False]" time="0.338" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[other_owner-False]" time="0.339" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[other_agent-False]" time="0.337" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[future-False]" time="0.343" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[recent_hidden-False]" time="0.379" />
+    <testcase classname="tests.test_reply_exposure" name="test_source_controls[legacy-False]" time="0.335" />
+    <testcase classname="tests.test_reply_exposure" name="test_saved_recipient_and_mode_change[False]" time="1.233" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_match[\u041d\u043e\u043c\u0435\u0440 10002.-True]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_match[10 002-True]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_match[10-002-True]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_match[10\u202f002-True]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_match[100020-False]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_match[10002 0-False]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_match[X10002-False]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_match[\u0434\u0440\u0443\u0433\u043e\u0439 \u043d\u043e\u043c\u0435\u0440-False]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_bill[Test utility TEST001-True]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_bill[TEST001-False]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_bill[Other TEST001-False]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_display_bill[Test utility TEST0011-False]" time="0.001" />
+    <testcase classname="tests.test_reply_exposure" name="test_customer_cannot_choose_reply_contract" time="0.003" />
+  </testsuite>
+</testsuites>
