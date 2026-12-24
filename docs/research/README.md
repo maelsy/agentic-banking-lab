@@ -1,5 +1,7 @@
 # Как превратить Agentic Banking Lab в конференционную статью
 
+[Этап 20. Диалог с внешней моделью](../verification/RESULTS-2026-12-25-live.md) · [Протокол сравнения с OpenAPPA и без него](live-banking-protocol.md)
+
 [Этап 19. Одновременные поручения](../verification/RESULTS-2026-12-24-concurrency.md) · [Протокол проверки конкуренции](concurrent-orders-protocol.md)
 
 [Этап 18. Восстановление результата](../verification/RESULTS-2026-12-24-recovery.md) · [Протокол отказов](failure-recovery-protocol.md)

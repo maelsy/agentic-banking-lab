@@ -1,0 +1,26 @@
+{
+  "balance_mentioned": false,
+  "calls": [
+    "route_intent"
+  ],
+  "case": "text_only",
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "final_entries": 0,
+  "form_mentioned": true,
+  "gate": true,
+  "intent": "action",
+  "llm_ms": [
+    1999.404
+  ],
+  "model": "deepseek-v4-flash",
+  "payment_route": null,
+  "repeat": 1,
+  "retrieved": false,
+  "shown": false,
+  "text_entries": 0,
+  "tokens": [
+    425
+  ],
+  "turn_ms": 2410.852,
+  "vectors": 1
+}

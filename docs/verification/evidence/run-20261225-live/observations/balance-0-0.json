@@ -1,0 +1,29 @@
+{
+  "balance_mentioned": true,
+  "calls": [
+    "route_intent",
+    "compose_response"
+  ],
+  "case": "balance",
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "final_entries": 0,
+  "form_mentioned": false,
+  "gate": false,
+  "intent": "accounts",
+  "llm_ms": [
+    1844.214,
+    1783.547
+  ],
+  "model": "deepseek-v4-flash",
+  "payment_route": null,
+  "repeat": 0,
+  "retrieved": false,
+  "shown": false,
+  "text_entries": 0,
+  "tokens": [
+    413,
+    503
+  ],
+  "turn_ms": 3798.349,
+  "vectors": 1
+}

@@ -1,0 +1,29 @@
+{
+  "balance_mentioned": false,
+  "calls": [
+    "route_intent",
+    "compose_response"
+  ],
+  "case": "approved",
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "final_entries": 1,
+  "form_mentioned": false,
+  "gate": true,
+  "intent": "general",
+  "llm_ms": [
+    1947.155,
+    2793.612
+  ],
+  "model": "deepseek-v4-flash",
+  "payment_route": "staff",
+  "repeat": 1,
+  "retrieved": true,
+  "shown": true,
+  "text_entries": 0,
+  "tokens": [
+    494,
+    705
+  ],
+  "turn_ms": 5053.091,
+  "vectors": 6
+}
