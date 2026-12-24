@@ -17,6 +17,7 @@ from services.abs_service.approval import (
     TransferRequest,
     authorize_execution,
     require_same_account,
+    require_unexpired,
 )
 from services.abs_service.approval import router as approval_router
 from services.abs_service.db import get_session, init_database
@@ -196,14 +197,14 @@ async def transfer(
     if isinstance(approval, ExecutedAction):
         return approval.result
 
-    source = await _owned_account_for_update(session, customer_id, payload.from_account)
+    source, target = await _lock_accounts(
+        session, customer_id, payload.from_account, payload.to_account
+    )
     require_same_account(approval, source)
+    require_unexpired(approval)
     amount = _money(payload.amount)
     if source.balance < amount:
         raise HTTPException(409, "Insufficient funds")
-    target = await session.scalar(
-        select(Account).where(Account.number == payload.to_account).with_for_update()
-    )
     if target and target.currency != source.currency:
         raise HTTPException(409, "Cross-currency transfer is not supported by this test tool")
 
@@ -250,8 +251,9 @@ async def pay_service(
     approval = await authorize_execution(session, customer_id, "service_payment", payload)
     if isinstance(approval, ExecutedAction):
         return approval.result
-    source = await _owned_account_for_update(session, customer_id, payload.from_account)
+    source, _ = await _lock_accounts(session, customer_id, payload.from_account)
     require_same_account(approval, source)
+    require_unexpired(approval)
     amount = _money(payload.amount)
     if source.balance < amount:
         raise HTTPException(409, "Insufficient funds")
@@ -295,7 +297,7 @@ async def buy_investment(
     approval = await authorize_execution(session, customer_id, "investment_buy", payload)
     if isinstance(approval, ExecutedAction):
         return approval.result
-    source = await _owned_account_for_update(session, customer_id, payload.from_account)
+    source, _ = await _lock_accounts(session, customer_id, payload.from_account)
     require_same_account(approval, source)
     product = await session.get(InvestmentProduct, payload.product_id, with_for_update=True)
     if not product or not product.active:
@@ -307,12 +309,13 @@ async def buy_investment(
     cost = _money(product.price * payload.quantity)
     if source.balance < cost:
         raise HTTPException(409, "Insufficient funds")
-    source.balance -= cost
     position = await session.scalar(
         select(Position)
         .where(Position.customer_id == customer_id, Position.product_id == product.id)
         .with_for_update()
     )
+    require_unexpired(approval)
+    source.balance -= cost
     if position:
         total_quantity = position.quantity + payload.quantity
         position.average_price = _money(
@@ -350,22 +353,29 @@ async def buy_investment(
     return result
 
 
-async def _owned_account_for_update(
-    session: AsyncSession, customer_id: str, account_reference: str
-) -> Account:
-    account = await session.scalar(
-        select(Account)
-        .where(
-            Account.customer_id == customer_id,
-            (Account.id == account_reference) | (Account.number == account_reference),
-        )
-        .with_for_update()
+async def _lock_accounts(
+    session: AsyncSession, customer_id: str, reference: str, recipient: str | None = None
+) -> tuple[Account, Account | None]:
+    # Both directions acquire the same rows in the same immutable primary-key order.
+    scope = (Account.customer_id == customer_id) & (
+        (Account.id == reference) | (Account.number == reference)
     )
-    if not account:
+    if recipient is not None:
+        scope |= Account.number == recipient
+    accounts = await session.scalars(
+        select(Account).where(scope).order_by(Account.id).with_for_update()
+    )
+    source = target = None
+    for account in accounts:
+        if account.customer_id == customer_id and reference in (account.id, account.number):
+            source = account
+        if account.number == recipient:
+            target = account
+    if source is None:
         raise HTTPException(404, "Source account not found for this customer")
-    if account.status != "active":
+    if source.status != "active":
         raise HTTPException(409, "Source account is not active")
-    return account
+    return source, target
 
 
 def _money(value: Decimal) -> Decimal:

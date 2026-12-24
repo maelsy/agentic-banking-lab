@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="4" time="2.443" timestamp="2026-12-24T23:47:29.730162+03:00">
+    <testcase classname="tests.test_concurrent_orders" name="test_opposite_directions" time="0.380" />
+    <testcase classname="tests.test_concurrent_orders" name="test_expiry_while_waiting[0]" time="0.338" />
+    <testcase classname="tests.test_concurrent_orders" name="test_expiry_while_waiting[1]" time="0.358" />
+    <testcase classname="tests.test_concurrent_orders" name="test_expiry_while_waiting[2]" time="0.352" />
+  </testsuite>
+</testsuites>

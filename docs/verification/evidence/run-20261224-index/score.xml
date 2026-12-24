@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="16" time="0.114" timestamp="2026-12-24T23:22:04.042830+03:00">
+    <testcase classname="tests.test_indexed_score" name="test_rebuild_indexed" time="0.006" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change0]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change1]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change2]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change3]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change4]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change5]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change6]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change7]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_decision[change8]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_time[nan]" time="0.001" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_time[inf]" time="0.001" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_time[True]" time="0.001" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_time[-1]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_invalid_index_time[0]" time="0.002" />
+    <testcase classname="tests.test_indexed_score" name="test_index_percentiles" time="0.001" />
+  </testsuite>
+</testsuites>

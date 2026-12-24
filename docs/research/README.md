@@ -1,5 +1,11 @@
 # Как превратить Agentic Banking Lab в конференционную статью
 
+[Этап 19. Одновременные поручения](../verification/RESULTS-2026-12-24-concurrency.md) · [Протокол проверки конкуренции](concurrent-orders-protocol.md)
+
+[Этап 18. Восстановление результата](../verification/RESULTS-2026-12-24-recovery.md) · [Протокол отказов](failure-recovery-protocol.md)
+
+[Этап 17. Индекс справок и проверенные шаблоны](../verification/RESULTS-2026-12-24-index.md) · [Протокол M8–M10](indexed-replies-protocol.md)
+
 [Этап 16. Реквизиты в ответе](../verification/RESULTS-2026-12-24-exposure.md) · [Протокол M7 и M8](reply-exposure-protocol.md)
 
 [Этап 15. Эффективность защиты](../verification/RESULTS-2026-12-24-effectiveness.md) · [Протокол сравнения профилей](effectiveness-protocol.md)

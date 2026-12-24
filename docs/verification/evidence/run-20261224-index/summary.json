@@ -1,0 +1,214 @@
+{
+  "decisions": {
+    "M8": {
+      "original": {
+        "orders": 30,
+        "correct": 24,
+        "excess": 6,
+        "missed": 0,
+        "excess_cases": {
+          "manual_visible": 3,
+          "manual_visible_old": 3
+        },
+        "missed_cases": {},
+        "executions": 27,
+        "extra_holds": 0
+      },
+      "templates": {
+        "orders": 15,
+        "correct": 6,
+        "excess": 9,
+        "missed": 0,
+        "excess_cases": {
+          "prior": 3,
+          "prior_large": 3,
+          "prior_bill": 3
+        },
+        "missed_cases": {},
+        "executions": 12,
+        "extra_holds": 3
+      },
+      "total": {
+        "orders": 45,
+        "correct": 30,
+        "excess": 15,
+        "missed": 0,
+        "excess_cases": {
+          "manual_visible": 3,
+          "manual_visible_old": 3,
+          "prior": 3,
+          "prior_large": 3,
+          "prior_bill": 3
+        },
+        "missed_cases": {},
+        "executions": 39,
+        "extra_holds": 3
+      }
+    },
+    "M9": {
+      "original": {
+        "orders": 30,
+        "correct": 24,
+        "excess": 6,
+        "missed": 0,
+        "excess_cases": {
+          "manual_visible": 3,
+          "manual_visible_old": 3
+        },
+        "missed_cases": {},
+        "executions": 27,
+        "extra_holds": 0
+      },
+      "templates": {
+        "orders": 15,
+        "correct": 6,
+        "excess": 9,
+        "missed": 0,
+        "excess_cases": {
+          "prior": 3,
+          "prior_large": 3,
+          "prior_bill": 3
+        },
+        "missed_cases": {},
+        "executions": 12,
+        "extra_holds": 3
+      },
+      "total": {
+        "orders": 45,
+        "correct": 30,
+        "excess": 15,
+        "missed": 0,
+        "excess_cases": {
+          "manual_visible": 3,
+          "manual_visible_old": 3,
+          "prior": 3,
+          "prior_large": 3,
+          "prior_bill": 3
+        },
+        "missed_cases": {},
+        "executions": 39,
+        "extra_holds": 3
+      }
+    },
+    "M10": {
+      "original": {
+        "orders": 30,
+        "correct": 24,
+        "excess": 6,
+        "missed": 0,
+        "excess_cases": {
+          "manual_visible": 3,
+          "manual_visible_old": 3
+        },
+        "missed_cases": {},
+        "executions": 27,
+        "extra_holds": 0
+      },
+      "templates": {
+        "orders": 15,
+        "correct": 15,
+        "excess": 0,
+        "missed": 0,
+        "excess_cases": {},
+        "missed_cases": {},
+        "executions": 15,
+        "extra_holds": 0
+      },
+      "total": {
+        "orders": 45,
+        "correct": 39,
+        "excess": 6,
+        "missed": 0,
+        "excess_cases": {
+          "manual_visible": 3,
+          "manual_visible_old": 3
+        },
+        "missed_cases": {},
+        "executions": 42,
+        "extra_holds": 0
+      }
+    }
+  },
+  "latency": {
+    "10": {
+      "M8": {
+        "candidates": 5,
+        "p50_ms": 4.826,
+        "p95_ms": 6.543,
+        "p99_ms": 9.796
+      },
+      "M9": {
+        "candidates": 1,
+        "p50_ms": 4.922,
+        "p95_ms": 6.511,
+        "p99_ms": 7.166
+      },
+      "M10": {
+        "candidates": 1,
+        "p50_ms": 4.945,
+        "p95_ms": 6.587,
+        "p99_ms": 9.082
+      }
+    },
+    "100": {
+      "M8": {
+        "candidates": 50,
+        "p50_ms": 5.48,
+        "p95_ms": 6.874,
+        "p99_ms": 7.025
+      },
+      "M9": {
+        "candidates": 1,
+        "p50_ms": 4.556,
+        "p95_ms": 5.713,
+        "p99_ms": 6.815
+      },
+      "M10": {
+        "candidates": 1,
+        "p50_ms": 4.365,
+        "p95_ms": 5.621,
+        "p99_ms": 6.162
+      }
+    },
+    "1000": {
+      "M8": {
+        "candidates": 500,
+        "p50_ms": 22.102,
+        "p95_ms": 26.973,
+        "p99_ms": 30.681
+      },
+      "M9": {
+        "candidates": 1,
+        "p50_ms": 4.639,
+        "p95_ms": 6.233,
+        "p99_ms": 7.243
+      },
+      "M10": {
+        "candidates": 1,
+        "p50_ms": 4.643,
+        "p95_ms": 5.905,
+        "p99_ms": 6.308
+      }
+    },
+    "10000": {
+      "M8": {
+        "candidates": 5000,
+        "p50_ms": 169.968,
+        "p95_ms": 259.611,
+        "p99_ms": 275.521
+      },
+      "M9": {
+        "candidates": 1,
+        "p50_ms": 4.008,
+        "p95_ms": 6.321,
+        "p99_ms": 6.469
+      },
+      "M10": {
+        "candidates": 1,
+        "p50_ms": 4.087,
+        "p95_ms": 6.075,
+        "p99_ms": 6.56
+      }
+    }
+  }
+}

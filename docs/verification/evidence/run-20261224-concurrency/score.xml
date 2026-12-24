@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="13" time="0.093" timestamp="2026-12-24T23:53:40.428683+03:00">
+    <testcase classname="tests.test_concurrency_score" name="test_rebuild_concurrency" time="0.004" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change0]" time="0.001" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change1]" time="0.001" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change2]" time="0.001" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change3]" time="0.001" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change4]" time="0.002" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change5]" time="0.002" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change6]" time="0.002" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change7]" time="0.001" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change8]" time="0.001" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change9]" time="0.001" />
+    <testcase classname="tests.test_concurrency_score" name="test_invalid_group[change10]" time="0.001" />
+    <testcase classname="tests.test_concurrency_score" name="test_impossible_investment_count" time="0.002" />
+  </testsuite>
+</testsuites>

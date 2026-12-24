@@ -285,13 +285,15 @@ async def store_conversation_turn(payload: ConversationTurn, caller: Caller) -> 
     ]
     if payload.reply_only:
         if (
-            memory_policy.mode() != 8
+            memory_policy.mode() < 8
             or payload.intent != "general"
             or payload.agent_id != "banking-agent"
             or caller.authorized_party != "banking-agent"
         ):
             raise HTTPException(409, "Incompatible reply contract")
         documents[1]["metadata"]["reply_only"] = True
+        if memory_policy.mode() >= 9:
+            documents[1][provenance.REPLY_INDEX] = provenance.reply_keys(payload.assistant_message)
     inputs = [documents[0]]
     if payload.intent == "travel":
         inputs.append({"provenance": provenance.origin("travel_a2a", "travel-agent")})

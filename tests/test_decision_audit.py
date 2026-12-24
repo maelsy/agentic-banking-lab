@@ -79,6 +79,9 @@ def chat(lab, monkeypatch):
                 "expires_at": (datetime.now(UTC) + timedelta(minutes=5)).isoformat(),
                 "metadata": {
                     "status": state.form_status,
+                    "result": {"status": "completed", "operation_id": PRIVATE}
+                    if state.form_status == "executed"
+                    else None,
                     "parameters": PARAMS,
                     "action_type": "transfer",
                 },
@@ -87,7 +90,7 @@ def chat(lab, monkeypatch):
 
     async def bank_tool(arguments, caller):
         state.calls.append(arguments)
-        return {"status": "executed", "id": PRIVATE}
+        return {"status": "completed", "operation_id": PRIVATE}
 
     async def check(*args):
         return state.bank_status

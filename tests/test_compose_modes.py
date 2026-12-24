@@ -33,7 +33,7 @@ def test_one_env_file_configures_all_modes_without_extra_launch_options(
             MEMORY_QUARANTINE_TTL_SECONDS="7200",
             MEMORY_POLICY_MODE=("M7" if note == "clean.txt" else "M4")
             if provider == "mock"
-            else ("M8" if note == "clean.txt" else "M3"),
+            else ("M10" if note == "clean.txt" else "M9"),
             MEMORY_ORIGIN_SECRET="test-only" * 4,
             TRAVEL_DELEGATION_MODE="D2" if provider == "mock" else "D1",
             TRAVEL_DELEGATION_SECRET="travel-only" * 4,

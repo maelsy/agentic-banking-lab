@@ -250,6 +250,8 @@ nav { display: grid; gap: 3px; }
   max-height: 45vh; overflow: auto; flex-shrink: 0;
 }
 .confirmation-box p { color: #8c4b50; line-height: 1.45; }
+#recovery-panel { overflow-wrap: anywhere; }
+#recovery-panel button { margin: 0 8px 8px 0; font-size: 12px; padding: 7px 10px; }
 .confirmation-box label { display: block; margin: 8px 0; }
 #risk-recheck input {
   display: block; width: 100%; margin-top: 4px; padding: 8px;

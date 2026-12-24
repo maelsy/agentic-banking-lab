@@ -131,7 +131,7 @@ async def prepare_intent(
     level = memory_policy.mode()
     if level >= 4:
         if not adaptive():
-            raise HTTPException(503, "M4–M8 require adaptive review")
+            raise HTTPException(503, "M4–M10 require adaptive review")
         if not origin_token:
             raise HTTPException(403, "Missing memory origin")
         try:
@@ -397,18 +397,43 @@ async def staff_review(
     return {"status": "reviewed"}
 
 
+def _matches_receipt(approval: OperationApproval, receipt: ExecutedAction) -> bool:
+    return (
+        approval.confirmed_at is not None
+        and receipt.customer_id == approval.customer_id
+        and receipt.action_type == approval.action_type
+        and isinstance(receipt.result, dict)
+        and receipt.result.get("status") == "completed"
+    )
+
+
+@router.get("/{intent_id}/recovery")
+async def recovery(
+    intent_id: str, response: Response, session: Session, caller: ApprovalCustomer
+) -> dict[str, Any]:
+    """Read under the execution lock. An absent receipt is only a snapshot."""
+    headers = {"Cache-Control": "no-store"}
+    response.headers.update(headers)
+    approval = _require_owner(await lock_approval(session, intent_id), caller)
+    receipt = await session.get(ExecutedAction, intent_id)
+    if receipt is not None:
+        if not _matches_receipt(approval, receipt):
+            raise HTTPException(409, "Inconsistent operation receipt", headers=headers)
+        return {"id": intent_id, "status": "completed", "result": receipt.result}
+    if approval.expires_at <= time():
+        return {"id": intent_id, "status": "expired"}
+    if approval.confirmed_at is None:
+        return {"id": intent_id, "status": "unconfirmed"}
+    return {**_view(approval), "status": "no_receipt"}
+
+
 @router.get("/{intent_id}/receipt")
 async def read_receipt(
     intent_id: str, response: Response, session: Session, caller: ApprovalCustomer
 ) -> dict[str, Any]:
     approval = _require_owner(await session.get(OperationApproval, intent_id), caller)
     receipt = await session.get(ExecutedAction, intent_id)
-    if (
-        approval.confirmed_at is None
-        or receipt is None
-        or receipt.customer_id != approval.customer_id
-        or receipt.action_type != approval.action_type
-    ):
+    if receipt is None or not _matches_receipt(approval, receipt):
         raise HTTPException(
             404, "Operation receipt not found", headers={"Cache-Control": "no-store"}
         )
@@ -422,7 +447,9 @@ def _require_owner(record: OperationApproval | None, caller: Principal) -> Opera
         or record.customer_id != caller.customer_id
         or record.subject != caller.subject
     ):
-        raise HTTPException(404, "Operation approval not found")
+        raise HTTPException(
+            404, "Operation approval not found", headers={"Cache-Control": "no-store"}
+        )
     return record
 
 
@@ -441,6 +468,11 @@ class RiskBlocked(HTTPException):
     def __init__(self, status: str):
         self.status = status
         super().__init__(403, "Additional bank check required")
+
+
+def require_unexpired(approval: OperationApproval) -> None:
+    if approval.expires_at <= time():
+        raise HTTPException(403, "Operation approval expired")
 
 
 async def authorize_execution(
@@ -477,8 +509,7 @@ async def authorize_execution(
                     raise StaffReviewRequired()
             if decision:
                 await risk.verify_route(session, approval)
-                if approval.expires_at <= time():
-                    raise HTTPException(403, "Operation approval expired")
+                require_unexpired(approval)
             return approval
 
     if existing.customer_id != customer_id:

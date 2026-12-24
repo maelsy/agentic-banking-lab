@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="8.250" timestamp="2026-12-24T23:36:42.652274+03:00">
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_waits_for_execution[True]" time="0.491" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_waits_for_execution[False]" time="0.405" />
+    <testcase classname="tests.test_failure_recovery" name="test_corrupt_cached_result_is_not_a_receipt[False]" time="0.420" />
+  </testsuite>
+</testsuites>

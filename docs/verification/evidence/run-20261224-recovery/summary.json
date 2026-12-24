@@ -1,0 +1,16 @@
+{
+  "actions": {
+    "service_payment": 19,
+    "transfer": 20
+  },
+  "attempts": 39,
+  "extra_entries": 0,
+  "final_entries": 39,
+  "first_entries": 15,
+  "reads": 78,
+  "recovery": {
+    "completed": 15,
+    "no_receipt": 24
+  },
+  "same_receipt": 39
+}

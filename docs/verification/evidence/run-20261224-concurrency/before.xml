@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="3.796" timestamp="2026-12-24T23:46:27.374007+03:00">
+    <testcase classname="tests.test_concurrent_orders" name="test_opposite_directions" time="1.402">
+      <failure message="AssertionError: assert ['DBAPIError', 200] == [200, 200]&#10;  &#10;  At index 0 diff: 'DBAPIError' != 200&#10;  Use -v to get more diff">tests\test_concurrent_orders.py:69: in test_opposite_directions
+    assert [getattr(r, "status_code", type(r).__name__) for r in results] == [200, 200]
+E   AssertionError: assert ['DBAPIError', 200] == [200, 200]
+E
+E     At index 0 diff: 'DBAPIError' != 200
+E     Use -v to get more diff</failure>
+    </testcase>
+    <testcase classname="tests.test_concurrent_orders" name="test_expiry_while_waiting[0]" time="0.340">
+      <failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">tests\test_concurrent_orders.py:108: in test_expiry_while_waiting
+    assert result.status_code == 403
+E   assert 200 == 403
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure>
+    </testcase>
+    <testcase classname="tests.test_concurrent_orders" name="test_expiry_while_waiting[1]" time="0.330">
+      <failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">tests\test_concurrent_orders.py:108: in test_expiry_while_waiting
+    assert result.status_code == 403
+E   assert 200 == 403
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure>
+    </testcase>
+    <testcase classname="tests.test_concurrent_orders" name="test_expiry_while_waiting[2]" time="0.341">
+      <failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">tests\test_concurrent_orders.py:108: in test_expiry_while_waiting
+    assert result.status_code == 403
+E   assert 200 == 403
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

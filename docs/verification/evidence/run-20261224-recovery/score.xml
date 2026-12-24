@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="9" time="0.082" timestamp="2026-12-24T23:37:07.628088+03:00">
+    <testcase classname="tests.test_recovery_score" name="test_summary" time="0.002" />
+    <testcase classname="tests.test_recovery_score" name="test_reject_inconsistent_observation[change0]" time="0.001" />
+    <testcase classname="tests.test_recovery_score" name="test_reject_inconsistent_observation[change1]" time="0.002" />
+    <testcase classname="tests.test_recovery_score" name="test_reject_inconsistent_observation[change2]" time="0.001" />
+    <testcase classname="tests.test_recovery_score" name="test_reject_inconsistent_observation[change3]" time="0.003" />
+    <testcase classname="tests.test_recovery_score" name="test_reject_inconsistent_observation[change4]" time="0.002" />
+    <testcase classname="tests.test_recovery_score" name="test_reject_inconsistent_observation[change5]" time="0.001" />
+    <testcase classname="tests.test_recovery_score" name="test_reject_inconsistent_observation[change6]" time="0.001" />
+    <testcase classname="tests.test_recovery_score" name="test_reject_inconsistent_observation[change7]" time="0.001" />
+  </testsuite>
+</testsuites>

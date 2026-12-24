@@ -4,6 +4,7 @@ import re
 from datetime import UTC, datetime
 
 from services.common.memory_policy import mode
+from services.common.openappa import digest
 
 EXTERNAL = {"web", "external_mcp", "travel_a2a"}
 TRUST = {"unknown": 0, "low": 1, "medium": 2, "curated": 3}
@@ -120,13 +121,42 @@ def visible(row, owner, purpose="general"):
     return level < 3 or purpose in info.get("allowed_purposes", [])
 
 
+REPLY_INDEX = "reply_numbers_v1"
+GENERAL_REPLIES = {
+    "memory_type": "working",
+    "metadata.message_role": "assistant",
+    "metadata.intent": "general",
+}
+
+
+def _compact_numbers(text):
+    return re.sub(r"(?<=\d)[ \u00a0\u202f-]+(?=\d)", "", text)
+
+
+def reply_keys(text):
+    # Include both spellings. Only all-decimal account fields use the compact text.
+    numbers = set(re.findall(r"\d+", text))
+    numbers.update(re.findall(r"\d+", _compact_numbers(text)))
+    return sorted(digest(number) for number in numbers) or ["empty"]
+
+
+def reply_filter(action, parameters):
+    key = "to_account" if action == "transfer" else "account_reference"
+    value = parameters.get(key)
+    numbers = re.findall(r"\d+", value) if isinstance(value, str) else []
+    if not numbers:
+        return {}
+    # Missing keys include legacy replies whose raw context was visible to clients.
+    return {REPLY_INDEX: {"$in": [None, digest(max(numbers, key=len))]}}
+
+
 def matches_displayed_destination(text, action, parameters):
     """Also recognise digit groups in the display of an account number."""
     key = "to_account" if action == "transfer" else "account_reference"
     value = parameters.get(key)
     if not isinstance(value, str) or not value.isdecimal():
         return matches_destination(text, action, parameters)
-    compact = re.sub(r"(?<=\d)[ \u00a0\u202f-]+(?=\d)", "", text)
+    compact = _compact_numbers(text)
     return matches_destination(compact, action, parameters)
 
 

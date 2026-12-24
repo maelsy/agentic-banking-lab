@@ -28,6 +28,10 @@ def test_evidence_lifetime_and_configuration(monkeypatch):
     monkeypatch.setenv("MEMORY_POLICY_MODE", "M8")
     assert memory_policy.mode() == 8
     monkeypatch.setenv("MEMORY_POLICY_MODE", "M9")
+    assert memory_policy.mode() == 9
+    monkeypatch.setenv("MEMORY_POLICY_MODE", "M10")
+    assert memory_policy.mode() == 10
+    monkeypatch.setenv("MEMORY_POLICY_MODE", "M11")
     with pytest.raises(ValueError):
         memory_policy.mode()
 

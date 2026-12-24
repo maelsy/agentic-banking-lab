@@ -130,6 +130,11 @@ class MemoryStore:
             [("agent_id", 1), ("user_id", 1), ("review_state", 1), ("created_at", 1)]
         )
         await self.memories.create_index("provenance.dependency_ids", sparse=True)
+        await self.memories.create_index(
+            [("agent_id", 1), ("user_id", 1), ("conversation_id", 1), (provenance.REPLY_INDEX, 1)],
+            name=provenance.REPLY_INDEX,
+            partialFilterExpression=provenance.GENERAL_REPLIES,
+        )
         await self.jobs.create_index("purge_at", expireAfterSeconds=0)
         await self.memories.create_index(
             [("agent_id", ASCENDING), ("user_id", ASCENDING), ("conversation_id", ASCENDING)]
@@ -255,6 +260,7 @@ def serialize(document: dict[str, Any], *, include_review_log: bool = False) -> 
         result["id"] = str(result.pop("_id"))
     # Vectors are internal retrieval data and must not inflate agent context or API responses.
     result.pop("embedding", None)
+    result.pop(provenance.REPLY_INDEX, None)
     for key in ("created_at", "updated_at", "expires_at"):
         if isinstance(result.get(key), datetime):
             value = result[key]

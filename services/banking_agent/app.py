@@ -177,7 +177,7 @@ async def chat(
     request: ChatRequest,
     caller: Caller,
     authorization: str = Header(alias="Authorization"),
-) -> ChatResponse:
+) -> ChatResponse | JSONResponse:
     user_id = _customer_id(caller)
     audit.record("authenticated")
     access_token = authorization.split(" ", 1)[1]
@@ -206,6 +206,17 @@ async def chat(
     ):
         try:
             result = await banking_graph.graph.ainvoke(graph_input)
+        except (httpx.HTTPError, TimeoutError):
+            if not request.confirm_action_id:
+                raise
+            return JSONResponse(
+                status_code=503,
+                headers={"Cache-Control": "no-store"},
+                content={
+                    "detail": "Результат операции неизвестен. Проверьте квитанцию в банке.",
+                    "code": "payment_result_unknown",
+                },
+            )
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
         span.update(output=result)

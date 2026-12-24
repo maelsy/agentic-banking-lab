@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="4" time="35.749" timestamp="2026-12-24T23:21:09.377337+03:00">
+    <testcase classname="tests.test_indexed_replies" name="test_index_latency[10-False]" time="2.052" />
+    <testcase classname="tests.test_indexed_replies" name="test_index_latency[100-False]" time="2.113" />
+    <testcase classname="tests.test_indexed_replies" name="test_index_latency[1000-False]" time="3.952" />
+    <testcase classname="tests.test_indexed_replies" name="test_index_latency[10000-False]" time="21.607" />
+  </testsuite>
+</testsuites>

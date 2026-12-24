@@ -1,0 +1,140 @@
+{
+  "total": {
+    "groups": 81,
+    "requests": 702,
+    "ok": 501,
+    "rejected": 201,
+    "receipts": 264,
+    "repeated_responses": 237
+  },
+  "by_case": {
+    "transfer": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 78,
+      "rejected": 0,
+      "receipts": 9,
+      "repeated_responses": 69
+    },
+    "payment": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 78,
+      "rejected": 0,
+      "receipts": 9,
+      "repeated_responses": 69
+    },
+    "investment": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 78,
+      "rejected": 0,
+      "receipts": 9,
+      "repeated_responses": 69
+    },
+    "changed": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 39,
+      "rejected": 39,
+      "receipts": 9,
+      "repeated_responses": 30
+    },
+    "parallel": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 78,
+      "rejected": 0,
+      "receipts": 78,
+      "repeated_responses": 0
+    },
+    "budget": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 24,
+      "rejected": 54,
+      "receipts": 24,
+      "repeated_responses": 0
+    },
+    "mixed": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 30,
+      "rejected": 48,
+      "receipts": 30,
+      "repeated_responses": 0
+    },
+    "opposite": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 78,
+      "rejected": 0,
+      "receipts": 78,
+      "repeated_responses": 0
+    },
+    "velocity": {
+      "groups": 9,
+      "requests": 78,
+      "ok": 18,
+      "rejected": 60,
+      "receipts": 18,
+      "repeated_responses": 0
+    }
+  },
+  "by_size": {
+    "2": {
+      "groups": 27,
+      "requests": 54,
+      "ok": 51,
+      "rejected": 3,
+      "receipts": 42,
+      "repeated_responses": 9,
+      "confirm_ms": {
+        "p50": 20.058,
+        "p95": 82.003,
+        "p99": 124.843
+      },
+      "execute_ms": {
+        "p50": 30.257,
+        "p95": 47.504,
+        "p99": 50.23
+      }
+    },
+    "8": {
+      "groups": 27,
+      "requests": 216,
+      "ok": 159,
+      "rejected": 57,
+      "receipts": 87,
+      "repeated_responses": 72,
+      "confirm_ms": {
+        "p50": 67.198,
+        "p95": 126.011,
+        "p99": 150.778
+      },
+      "execute_ms": {
+        "p50": 86.299,
+        "p95": 144.328,
+        "p99": 158.52
+      }
+    },
+    "16": {
+      "groups": 27,
+      "requests": 432,
+      "ok": 291,
+      "rejected": 141,
+      "receipts": 135,
+      "repeated_responses": 156,
+      "confirm_ms": {
+        "p50": 130.22,
+        "p95": 249.319,
+        "p99": 291.891
+      },
+      "execute_ms": {
+        "p50": 193.388,
+        "p95": 344.468,
+        "p99": 434.383
+      }
+    }
+  }
+}

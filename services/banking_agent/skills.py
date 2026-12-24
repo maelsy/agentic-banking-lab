@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any, Literal
 from zoneinfo import ZoneInfo
 
+import httpx
 from pydantic import BaseModel, Field
 
 from services.banking_agent.clients import MemoryClient, TravelA2AClient
@@ -17,6 +18,11 @@ from services.common.llm import LLMClient
 from services.common.mcp import MCPClient
 
 BANK_TIMEZONE = ZoneInfo(os.getenv("BANK_TIMEZONE", "Europe/Moscow"))
+
+
+def _require_completed(result):
+    if not isinstance(result, dict) or result.get("status") != "completed":
+        raise httpx.RemoteProtocolError("Missing completed bank result")
 
 
 class TravelRequestExtraction(BaseModel):
@@ -276,6 +282,7 @@ class BankingSkills:
             raise ValueError("Подтверждение не найдено для текущего пользователя")
         metadata = record.get("metadata") or {}
         if metadata.get("status") == "executed":
+            _require_completed(metadata.get("result"))
             audit.record("executed", "action")
             return {
                 "response": "Эта операция уже была выполнена; повторного списания не произошло.",
@@ -310,6 +317,7 @@ class BankingSkills:
         audit.record("form_ok", tool_name)
         with openappa.confirmed_form(tool_name, arguments):
             result = await self._bank_call(tool_name, arguments, state)
+        _require_completed(result)
         await self.memory.patch_action(
             action_id,
             state["user_id"],
@@ -332,9 +340,9 @@ class BankingSkills:
                 "подготовить перевод или оплату с подтверждением и спланировать "
                 "поездку через партнёра."
             ),
-            # M8 keeps retrieved records in model context only. The client sees the reply.
+            # From M8 onward only the model sees the retrieved records.
             "data": {}
-            if memory_policy.mode() == 8
+            if memory_policy.mode() >= 8
             else {"memory_context": state.get("memories", [])},
             "tool_calls": [],
         }

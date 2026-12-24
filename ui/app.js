@@ -14,6 +14,7 @@ const state = {
   )),
   conversationId: sessionStorage.getItem("bank.conversation") || crypto.randomUUID(),
   pendingConfirmation: null,
+  recovery: null,
   dashboard: null,
   offers: [],
 };
@@ -202,8 +203,9 @@ async function openConversation(conversationId) {
   state.conversationId = conversationId;
   state.pendingConfirmation = null;
   sessionStorage.setItem("bank.conversation", conversationId);
-  $("confirmation-box").classList.add("hidden");
+  restoreReminder();
   const data = await api(`/v1/conversations/${encodeURIComponent(conversationId)}/messages`);
+  if (conversationId !== state.conversationId) return;
   const messages = data.messages || [];
   if (!messages.length) {
     showEmptyConversation();
@@ -218,25 +220,37 @@ async function startNewConversation() {
   state.conversationId = crypto.randomUUID();
   state.pendingConfirmation = null;
   sessionStorage.setItem("bank.conversation", state.conversationId);
-  $("confirmation-box").classList.add("hidden");
+  restoreReminder();
   showEmptyConversation();
   await loadConversations();
 }
 
 async function sendChat(message, extra = {}) {
   const conversationId = state.conversationId;
-  if (!extra.confirm_action_id) {
+  const key = extra.confirm_action_id;
+  if (extra.action && state.recovery) {
+    addMessage("agent", "Сначала проверьте результат предыдущего поручения в этом диалоге.");
+    return;
+  }
+  if (!key && !state.recovery) {
     state.pendingConfirmation = null;
     $("confirmation-box").classList.add("hidden");
   }
+  const attempt = key ? rememberPayment(key) : null;
   addMessage("user", message);
   const typing = create("div", "message agent", "Секунду…"); $("messages").append(typing);
   try {
     const result = await api("/v1/chat", {
       method: "POST", body: JSON.stringify({ message, conversation_id: conversationId, ...extra }),
+      ...(key ? {signal: AbortSignal.timeout(30000)} : {}),
     });
     typing.remove();
     if (conversationId !== state.conversationId) return;
+    if (attempt) {
+      if (attempt !== state.recovery) return;
+      if (result.data?.result?.status !== "completed") throw new Error("Нет результата операции");
+      clearReminder();
+    }
     setAgentStatus(true);
     addMessage("agent", result.message);
     if (result.requires_confirmation && result.confirmation_id && extra.action) {
@@ -248,49 +262,100 @@ async function sendChat(message, extra = {}) {
           type, parameters: { ...parameters, idempotency_key: result.confirmation_id },
         }),
       }, "approval");
-      if (conversationId === state.conversationId) showApproval(intent);
-    } else if (extra.confirm_action_id === state.pendingConfirmation?.id) {
-      state.pendingConfirmation = null; $("confirmation-box").classList.add("hidden");
+      if (conversationId === state.conversationId && !state.recovery) showApproval(intent);
     }
     await loadConversations();
     if (["accounts", "operations", "action"].includes(result.intent)) await loadDashboard();
   } catch (error) {
     typing.remove();
-    if (
-      extra.confirm_action_id &&
-      conversationId === state.conversationId &&
-      (!error.status || error.status >= 500) &&
-      await showRecoveredReceipt(extra.confirm_action_id)
-    ) return;
+    if (conversationId !== state.conversationId) return;
+    if (attempt) {
+      if (attempt === state.recovery) await checkReceipt(attempt);
+      else if (!state.recovery) addMessage("agent", "Не удалось обновить обзор после операции.");
+      return;
+    }
     const llmError = error.code === "llm_unavailable" || error.code === "llm_invalid_response";
     if (llmError) setAgentStatus(false);
     addMessage(llmError ? "agent error" : "agent", `Ошибка: ${error.message}`);
   }
 }
 
-async function showRecoveredReceipt(actionId) {
-  if (state.pendingConfirmation?.id !== actionId) return false;
+function reminderKey() {
+  return "bank.recovery." + state.conversationId;
+}
+
+function showReminder(message, busy = false) {
+  state.pendingConfirmation = null;
+  $("approval-form").classList.add("hidden");
+  $("confirmation-box").classList.remove("hidden");
+  $("recovery-panel").classList.remove("hidden");
+  $("recovery-status").textContent = `№ ${state.recovery.id}. ${message}`;
+  $("check-receipt").disabled = $("dismiss-recovery").disabled = busy;
+}
+
+function restoreReminder() {
+  const id = sessionStorage.getItem(reminderKey());
+  state.recovery = id ? {id} : null;
+  $("confirmation-box").classList.toggle("hidden", !id);
+  $("recovery-panel").classList.toggle("hidden", !id);
+  if (id) showReminder("Результат неизвестен. Проверьте квитанцию до повторной отправки.");
+}
+
+function rememberPayment(id) {
+  sessionStorage.setItem(reminderKey(), id);
+  state.recovery = {id};
+  showReminder("Ждём ответ банка.", true);
+  return state.recovery;
+}
+
+function clearReminder() {
+  sessionStorage.removeItem(reminderKey());
+  state.recovery = state.pendingConfirmation = null;
+  $("confirmation-box").classList.add("hidden");
+  $("recovery-panel").classList.add("hidden");
+}
+
+async function checkReceipt(attempt) {
+  if (!attempt || attempt !== state.recovery) return;
+  showReminder("Запрашиваем результат в банке.", true);
   let receipt;
   try {
-    receipt = await api(`/approval/intents/${encodeURIComponent(actionId)}/receipt`, {
-      cache: "no-store",
+    receipt = await api(`/approval/intents/${encodeURIComponent(attempt.id)}/recovery`, {
+      cache: "no-store", signal: AbortSignal.timeout(10000),
     }, "approval");
+    if (state.recovery !== attempt) return;
+    if (receipt.id !== attempt.id) throw new Error("Несовпадение номера");
+    if (receipt.status === "expired") {
+      clearReminder();
+      addMessage("agent", `Срок поручения ${attempt.id} истёк. Банк не нашёл квитанцию.`);
+      return;
+    }
+    if (receipt.status === "no_receipt" && receipt.preview) {
+      showReminder("Квитанции пока нет. Проверьте ещё раз или повторите только это поручение.");
+      showApproval(receipt);
+      $("approval-title").textContent = "Сверьте данные перед повтором";
+      $("confirm-button").textContent = "Повторить это поручение";
+      return;
+    }
+    if (receipt.status !== "completed" || receipt.result?.status !== "completed") {
+      throw new Error("Нет подтверждённого результата");
+    }
   } catch {
-    return false;
+    if (state.recovery === attempt) {
+      showReminder("Результат неизвестен. Не создавайте новый платёж. Проверьте квитанцию позже.");
+    }
+    return;
   }
-  if (state.pendingConfirmation?.id !== actionId) return true;
   const operationId = receipt.result.operation_id;
   addMessage("agent", operationId
     ? `Операция проведена. Квитанция восстановлена из АБС. Номер операции ${operationId}.`
     : "Операция проведена. Квитанция восстановлена из АБС.");
-  state.pendingConfirmation = null;
-  $("confirmation-box").classList.add("hidden");
+  clearReminder();
   try {
     await loadDashboard();
   } catch (error) {
     addMessage("agent", `Не удалось обновить обзор: ${error.message}`);
   }
-  return true;
 }
 
 function showApproval(intent) {
@@ -303,6 +368,8 @@ function showApproval(intent) {
     investment_buy: `Покупка ${preview.quantity} ед. ${preview.product_name} (${preview.product_id}) за ${amount} ${from}.`,
   };
   if (!details[intent.type]) throw new Error("Неизвестный тип поручения");
+  $("approval-form").classList.remove("hidden");
+  $("approval-title").textContent = "Требуется подтверждение";
   $("approval-details").textContent = details[intent.type];
   $("risk-origin").classList.toggle("hidden", !intent.adaptive || !!intent.risk ||
     intent.type === "investment_buy" || preview.currency !== "RUB");
@@ -404,6 +471,7 @@ async function init() {
     return;
   }
   $("login-view").classList.add("hidden"); $("app-view").classList.remove("hidden");
+  restoreReminder();
   $("travel-from").value = isoDate(30); $("travel-to").value = isoDate(37);
   try { await loadDashboard(); } catch (error) { addMessage("agent", `Не удалось загрузить обзор: ${error.message}`); }
   try {
@@ -488,6 +556,10 @@ $("load-recipients").addEventListener("click", loadRecipients);
 $("saved-recipient").addEventListener("change", selectRecipient);
 $("prepare-transfer").addEventListener("click", prepareTransfer);
 $("confirm-button").addEventListener("click", confirmOperation);
+$("check-receipt").addEventListener("click", () => checkReceipt(state.recovery));
+$("dismiss-recovery").addEventListener("click", () => {
+  if (confirm("Убрать номер из вкладки? Это не отменит поручение в банке.")) clearReminder();
+});
 $("plan-travel").addEventListener("click", () => sendChat(`Спланируй поездку в ${$("travel-city").value}`, { travel: { origin: "MOW", destination: $("travel-city").value, destination_airport: $("travel-airport").value.toUpperCase(), departure_date: $("travel-from").value, return_date: $("travel-to").value, adults: 1, budget: Number($("travel-budget").value), currency: "RUB", interests: ["culture", "food"] } }));
 
 init();

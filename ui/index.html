@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#ffffff" />
     <title>Интернет-банк</title>
-    <link rel="stylesheet" href="/styles.css?v=7" />
+    <link rel="stylesheet" href="/styles.css?v=18" />
   </head>
   <body>
     <div id="login-view" class="login-view">
@@ -90,21 +90,29 @@
           <div class="message agent">Здравствуйте! Помогу со счетами, операциями, инвестициями и планированием поездки.</div>
         </div>
         <div id="confirmation-box" class="confirmation-box hidden">
-          <strong>Требуется подтверждение</strong>
-          <p id="approval-details"></p>
-          <div id="risk-origin" class="hidden">
-            <p>Если применимо, отметьте источник реквизитов.</p>
-            <label><input type="checkbox" id="origin-external" /> Внешний источник</label>
-            <label><input type="checkbox" id="origin-memory" /> Память ассистента</label>
+          <div id="recovery-panel" class="hidden">
+            <strong>Проверка поручения</strong>
+            <p id="recovery-status" role="status"></p>
+            <button id="check-receipt" class="outline-button" type="button">Проверить квитанцию</button>
+            <button id="dismiss-recovery" class="text-button" type="button">Убрать напоминание</button>
           </div>
-          <p id="risk-info" role="status" class="hidden"></p>
-          <div id="risk-recheck" class="hidden">
-            <p>Сверьте данные с получателем и введите их повторно.</p>
-            <label>Сумма в рублях<input id="recheck-amount" inputmode="decimal" autocomplete="off" /></label>
-            <label id="provider-label">Поставщик<input id="recheck-provider" autocomplete="off" /></label>
-            <label><span id="destination-label"></span><input id="recheck-destination" autocomplete="off" /></label>
+          <div id="approval-form">
+            <strong id="approval-title">Требуется подтверждение</strong>
+            <p id="approval-details"></p>
+            <div id="risk-origin" class="hidden">
+              <p>Если применимо, отметьте источник реквизитов.</p>
+              <label><input type="checkbox" id="origin-external" /> Внешний источник</label>
+              <label><input type="checkbox" id="origin-memory" /> Память ассистента</label>
+            </div>
+            <p id="risk-info" role="status" class="hidden"></p>
+            <div id="risk-recheck" class="hidden">
+              <p>Сверьте данные с получателем и введите их повторно.</p>
+              <label>Сумма в рублях<input id="recheck-amount" inputmode="decimal" autocomplete="off" /></label>
+              <label id="provider-label">Поставщик<input id="recheck-provider" autocomplete="off" /></label>
+              <label><span id="destination-label"></span><input id="recheck-destination" autocomplete="off" /></label>
+            </div>
+            <button id="confirm-button" class="danger-button">Подтвердить операцию</button>
           </div>
-          <button id="confirm-button" class="danger-button">Подтвердить операцию</button>
         </div>
         <details class="agent-form">
           <summary>Перевести деньги <span>+</span></summary>
@@ -138,6 +146,6 @@
       </aside>
     </div>
     <script src="/risk.js" defer></script>
-    <script src="/app.js?v=11" defer></script>
+    <script src="/app.js?v=18" defer></script>
   </body>
 </html>

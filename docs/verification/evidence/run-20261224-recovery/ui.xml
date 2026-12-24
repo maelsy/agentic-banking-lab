@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testcase name="recover by GET only after 409" time="0.006328" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="recover by GET only after 503" time="0.001480" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="recover by GET only after network failure" time="0.001897" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="an unavailable bank keeps only a reminder and survives reload" time="0.002065" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="only an explicit retry posts the original ID" time="0.001526" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="ambiguous response {&amp;quot;id&amp;quot;:&amp;quot;wrong&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;completed&amp;quot;,&amp;quot;result&amp;quot;:{&amp;quot;status&amp;quot;:&amp;quot;completed&amp;quot;,&amp;quot;operation_id&amp;quot;:&amp;quot;receipt-1&amp;quot;}}" time="0.001183" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="ambiguous response {&amp;quot;id&amp;quot;:&amp;quot;test-intent&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;completed&amp;quot;}" time="0.001637" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="ambiguous response {&amp;quot;id&amp;quot;:&amp;quot;test-intent&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;unconfirmed&amp;quot;}" time="0.001444" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="a stale result cannot change a different conversation" time="0.008923" classname="test" file="tests/recovery_ui.test.cjs" />
+  <testcase name="expiry without receipt never dispatches again" time="0.002089" classname="test" file="tests/recovery_ui.test.cjs" />
+</testsuites>

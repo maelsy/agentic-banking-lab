@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="43" time="33.741" timestamp="2026-12-24T23:35:07.399262+03:00">
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-recall-False]" time="1.674" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-get_action-False]" time="0.587" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-profile-False]" time="0.660" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-preflight-False]" time="0.568" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-bad_status-False]" time="0.535" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-engine-True]" time="1.350" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-mcp-False]" time="0.574" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-rollback-False]" time="0.810" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-lost_reply-False]" time="0.604" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-bad_result-False]" time="0.544" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-mcp_error-False]" time="0.525" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-patch_action-False]" time="0.541" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[0-store_turn-False]" time="0.556" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-recall-False]" time="0.603" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-get_action-False]" time="0.717" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-profile-False]" time="0.531" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-preflight-False]" time="0.593" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-bad_status-False]" time="0.564" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-engine-True]" time="1.343" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-mcp-False]" time="0.524" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-rollback-False]" time="0.566" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-lost_reply-False]" time="0.500" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-bad_result-False]" time="0.499" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-mcp_error-False]" time="0.490" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-patch_action-False]" time="0.483" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[1-store_turn-False]" time="0.474" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-recall-False]" time="0.517" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-get_action-False]" time="0.640" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-profile-False]" time="0.493" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-preflight-False]" time="0.525" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-bad_status-False]" time="0.499" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-engine-True]" time="1.346" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-mcp-False]" time="0.674" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-rollback-False]" time="0.820" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-lost_reply-False]" time="0.662" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-bad_result-False]" time="0.696" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-mcp_error-False]" time="0.648" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-patch_action-False]" time="0.562" />
+    <testcase classname="tests.test_failure_recovery" name="test_recovery_matrix[2-store_turn-False]" time="0.539" />
+    <testcase classname="tests.test_failure_recovery" name="test_owner_recovery[0]" time="0.311" />
+    <testcase classname="tests.test_failure_recovery" name="test_owner_recovery[1]" time="0.261" />
+    <testcase classname="tests.test_failure_recovery" name="test_owner_recovery[2]" time="0.262" />
+    <testcase classname="tests.test_failure_recovery" name="test_read_does_not_release_review[False]" time="0.512" />
+  </testsuite>
+</testsuites>

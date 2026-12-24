@@ -309,7 +309,7 @@ class BankingGraph:
             r["history_id"] for r in state.get("conversation_history", []) if r.get("history_id")
         ]
         reply_only = (
-            memory_policy.mode() == 8
+            memory_policy.mode() >= 8
             and state["intent"] == "general"
             and "memory_context" not in state.get("data", {})
         )

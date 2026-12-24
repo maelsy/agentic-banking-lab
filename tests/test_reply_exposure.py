@@ -67,7 +67,7 @@ async def reply(flow, show, age):
     assert ("memory_context" in result["data"]) is (memory_policy.mode() == 7)
     turn = await flow.store.memories.find_one(ASSISTANT, sort=[("created_at", -1)])
     assert turn["content"] == result["response"]
-    assert turn["metadata"].get("reply_only", False) is (memory_policy.mode() == 8)
+    assert turn["metadata"].get("reply_only", False) is (memory_policy.mode() >= 8)
     await flow.store.memories.update_one(
         {"_id": turn["_id"]}, {"$set": {"created_at": datetime.now(UTC) - timedelta(minutes=age)}}
     )

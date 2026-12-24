@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="6" time="11.964" timestamp="2026-12-24T23:50:18.936544+03:00">
+    <testcase classname="tests.test_concurrent_orders" name="test_eight_chat_confirmations[0-False-False]" time="0.982" />
+    <testcase classname="tests.test_concurrent_orders" name="test_eight_chat_confirmations[0-True-False]" time="0.859" />
+    <testcase classname="tests.test_concurrent_orders" name="test_eight_chat_confirmations[1-False-False]" time="0.918" />
+    <testcase classname="tests.test_concurrent_orders" name="test_eight_chat_confirmations[1-True-False]" time="0.737" />
+    <testcase classname="tests.test_concurrent_orders" name="test_parallel_approval_steps[review]" time="0.635" />
+    <testcase classname="tests.test_concurrent_orders" name="test_parallel_approval_steps[recheck]" time="0.600" />
+  </testsuite>
+</testsuites>
